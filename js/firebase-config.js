@@ -6,7 +6,7 @@
                   থেকে আসে, login ছাড়া কেউ প্রশ্ন পাবে না।
                   (আগে admin-upload.html দিয়ে JSON Firestore-এ
                   তুলতে হবে, আর firestore.rules publish করতে হবে।) */
-window.ITQA_DATA_SOURCE = 'github';
+window.ITQA_DATA_SOURCE = 'firebase';
 
 /* তোমার নিজের Firebase project (turing-83b2b)।
    এই config গোপন নয়, site-এর code-এই থাকে; আসল সুরক্ষা
