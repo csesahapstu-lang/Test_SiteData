@@ -21,9 +21,14 @@ email দিয়ে login করলেই লেখা যাবে (firestore
 <p class="warn">আগে Firebase Console-এ firestore.rules publish করে নাও,
 আর rules ও js/firebase-config.js — দুই জায়গাতেই তোমার admin email বসাও।</p>
 
-<h2>১. Login</h2>
+<h2>১. Register / Login</h2>
+<p>প্রথমবার হলে admin email আর একটা password দিয়ে <b>Register করো</b> চাপো।
+তোমার email-এ একটা verification link যাবে — link-এ click করে email
+যাচাই করে, তারপর এখানে এসে <b>Login করো</b> চাপো। Email যাচাই না হলে
+Firebase-এ JSON তোলা যাবে না।</p>
 <input id="email" type="email" placeholder="Admin email" autocomplete="username"><br>
 <input id="pass" type="password" placeholder="Password" autocomplete="current-password"><br>
+<button id="registerBtn">Register করো</button>
 <button id="loginBtn">Login করো</button>
 <span id="who"></span>
 
@@ -38,7 +43,7 @@ email দিয়ে login করলেই লেখা যাবে (firestore
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import { getAuth, signInWithEmailAndPassword, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendEmailVerification, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import { getFirestore, doc, getDoc, writeBatch } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 /* তোমার নিজের Firebase project-এর config (গোপন নয়) */
@@ -65,14 +70,44 @@ function log(msg) {
   logEl.scrollTop = logEl.scrollHeight;
 }
 onAuthStateChanged(auth, (u) => {
-  document.getElementById("who").textContent = u ? ("Login হয়েছে: " + u.email) : "";
+  document.getElementById("who").textContent = u
+    ? ("Login হয়েছে: " + u.email + (u.emailVerified ? " (email যাচাই করা ✓)" : " (email যাচাই হয়নি ✗)"))
+    : "";
 });
+document.getElementById("registerBtn").onclick = async () => {
+  const email = document.getElementById("email").value.trim();
+  const pass = document.getElementById("pass").value;
+  if (!email || !pass) { log("আগে admin email আর password দাও, তারপর Register করো।"); return; }
+  try {
+    const cred = await createUserWithEmailAndPassword(auth, email, pass);
+    await sendEmailVerification(cred.user);
+    log("✓ Account তৈরি হয়েছে। " + email + "-এ verification link পাঠানো হয়েছে।");
+    log("Email-এর link-এ click করে যাচাই করো, তারপর এই page-এ ফিরে Login করো।");
+  } catch (e) {
+    if (e.code === "auth/email-already-in-use") {
+      log("এই email দিয়ে account আগেই আছে। সরাসরি Login করো।");
+      log("Login-এর পর email যাচাই করা না থাকলে, inbox-এর verification link-এ click করে আবার Login করো।");
+    } else if (e.code === "auth/weak-password") {
+      log("✗ Password খুব ছোট — অন্তত ৬ অক্ষরের password দাও।");
+    } else if (e.code === "auth/invalid-email") {
+      log("✗ Emailটা ঠিকমতো লেখা হয়নি, আবার দেখে দাও।");
+    } else {
+      log("✗ Register হয়নি: " + e.message);
+    }
+  }
+};
 document.getElementById("loginBtn").onclick = async () => {
   try {
-    await signInWithEmailAndPassword(auth,
+    const cred = await signInWithEmailAndPassword(auth,
       document.getElementById("email").value.trim(),
       document.getElementById("pass").value);
-    log("✓ Login সফল।");
+    if (cred.user.emailVerified) {
+      log("✓ Login সফল, email যাচাই করা আছে। এবার JSON তোলো।");
+    } else {
+      await sendEmailVerification(cred.user);
+      log("Login হয়েছে, কিন্তু email যাচাই হয়নি। Verification link আবার পাঠানো হয়েছে।");
+      log("Email-এর link-এ click করে যাচাই করে, তারপর আবার Login করো। যাচাই ছাড়া JSON উঠবে না।");
+    }
   } catch (e) { log("✗ Login হয়নি: " + e.message); }
 };
 
