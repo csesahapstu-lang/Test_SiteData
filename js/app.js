@@ -138,6 +138,13 @@ function jcRace(p,ms){
 function jcValid(n,t){try{var j=JSON.parse(t),has=function(a){return Array.isArray(a)&&a.length>0};
  if(n==='mcqs.json')return has(j)||has(j&&j.mcqs);return has(j&&j.questions)}catch(e){return false}}
 async function jcLoad(n){
+ if(window.ITQA_DATA_SOURCE==='firebase'&&window.ITQA_DATA_LOADER){
+  /* Firebase মোড: login-এর পর Firestore থেকে আসবে, cache encrypted
+     IndexedDB-তে থাকে (data-source.js)। Plaintext Cache Storage নয়। */
+  try{var ft=await window.ITQA_DATA_LOADER(n);
+   return ft!=null?{text:ft,from:'net'}:{text:null,from:'none',err:'net'}}
+  catch(e){return{text:null,from:'none',err:'net'}}
+ }
  var err=null,text=null;
  for(var a=0;a<2&&text==null&&err!=='http';a++){           /* নেটওয়ার্ক/টাইমআউটে একবার রিট্রাই; ৪০৪-এ নয় */
   try{text=await jcRace(fetchRemote(n),JC_TO);if(text==null)err='http'}
@@ -241,7 +248,9 @@ function jstDone(){
   })();
  }
 }
-async function fetchRemote(name){let r=null;
+async function fetchRemote(name){
+ if(window.ITQA_DATA_SOURCE==='firebase'&&window.ITQA_DATA_LOADER)return window.ITQA_DATA_LOADER(name);
+ let r=null;
  try{if(/\.github\.io$/.test(location.hostname)){const repo=location.pathname.split('/')[1];if(repo){const rr=await fetch('https://raw.githubusercontent.com/'+location.hostname.split('.')[0]+'/'+repo+'/main/'+name+'?t='+Date.now(),{cache:'no-store'});if(rr.ok)r=rr}}}catch(e){}
  if(!r)r=await fetch(name,{cache:'no-cache'});   /* অপরিবর্তিত হলে 304 — আবার ডাউনলোড হয় না */
  return r.ok?await r.text():null}

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turing — Firebase-এ JSON তোলা (Admin)</title>
+<style>
+  body{font-family:system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;line-height:1.6}
+  input,button{font-size:16px;padding:10px 14px;margin:4px 0;border-radius:10px;border:1px solid #999}
+  button{cursor:pointer}
+  #log{background:#111;color:#d6ffd6;padding:14px;border-radius:12px;white-space:pre-wrap;min-height:180px;font-size:14px}
+  .warn{background:#fff3cd;border:1px solid #e0c36a;padding:10px 14px;border-radius:12px}
+</style>
+</head>
+<body>
+<h1>Firebase-এ প্রশ্নের JSON তোলা</h1>
+<p>এই page দিয়ে questions-py.json, questions-cm.json, mcqs.json আর
+flashcards.json তোমার নিজের Firebase (Firestore)-এ উঠবে। শুধু admin
+email দিয়ে login করলেই লেখা যাবে (firestore.rules অনুযায়ী)।
+শুধু বদলানো অংশটুকুই (group) আবার উঠবে, পুরো file নয়।</p>
+<p class="warn">আগে Firebase Console-এ firestore.rules publish করে নাও,
+আর rules ও js/firebase-config.js — দুই জায়গাতেই তোমার admin email বসাও।</p>
+
+<h2>১. Login</h2>
+<input id="email" type="email" placeholder="Admin email" autocomplete="username"><br>
+<input id="pass" type="password" placeholder="Password" autocomplete="current-password"><br>
+<button id="loginBtn">Login করো</button>
+<span id="who"></span>
+
+<h2>২. JSON তোলো</h2>
+<button id="fromGithubBtn">GitHub থেকে এনে Firebase-এ তোলো</button>
+<p>অথবা নিজের computer/phone থেকে file বেছে নাও:</p>
+<input id="files" type="file" accept=".json" multiple>
+<button id="fromFilesBtn">বেছে নেওয়া file তোলো</button>
+
+<h2>অগ্রগতি</h2>
+<div id="log">প্রস্তুত।</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, doc, getDoc, writeBatch } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+/* তোমার নিজের Firebase project-এর config (গোপন নয়) */
+const firebaseConfig = {
+  apiKey: "AIzaSyBARgdotD27hrFV20Iru79fq0YOoQPWN28",
+  authDomain: "turing-83b2b.firebaseapp.com",
+  projectId: "turing-83b2b",
+  storageBucket: "turing-83b2b.firebasestorage.app",
+  messagingSenderId: "618423845316",
+  appId: "1:618423845316:web:b547fd0756500b35ef6491"
+};
+const FILES = ["questions-py.json", "questions-cm.json", "mcqs.json", "flashcards.json"];
+const RAW = "https://raw.githubusercontent.com/csesahapstu-lang/Test_SiteData/main/";
+const GROUP_MAX_ITEMS = 25;      /* প্রতি group-এ সর্বোচ্চ 25টি item */
+const GROUP_MAX_BYTES = 700000;  /* Firestore-এর 1 MiB সীমার নিরাপদে নিচে */
+const EXTRA_INLINE_MAX = 200000; /* এর বড় top-level array-ও group হবে */
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const logEl = document.getElementById("log");
+function log(msg) {
+  logEl.textContent += "\n" + msg;
+  logEl.scrollTop = logEl.scrollHeight;
+}
+onAuthStateChanged(auth, (u) => {
+  document.getElementById("who").textContent = u ? ("Login হয়েছে: " + u.email) : "";
+});
+document.getElementById("loginBtn").onclick = async () => {
+  try {
+    await signInWithEmailAndPassword(auth,
+      document.getElementById("email").value.trim(),
+      document.getElementById("pass").value);
+    log("✓ Login সফল।");
+  } catch (e) { log("✗ Login হয়নি: " + e.message); }
+};
+
+/* একই JSON সবসময় একই hash দেবে, তাই key গুলো সাজিয়ে নেওয়া হয় */
+function canonical(v) {
+  if (Array.isArray(v)) return "[" + v.map(canonical).join(",") + "]";
+  if (v && typeof v === "object") {
+    return "{" + Object.keys(v).sort().map(k => JSON.stringify(k) + ":" + canonical(v[k])).join(",") + "}";
+  }
+  return JSON.stringify(v);
+}
+async function sha256(text) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+}
+function docId(name) { return name.replace(/\./g, "_"); }
+
+/* item গুলোকে group-এ ভাগ করা: সর্বোচ্চ 25টি, আবার আকারেও সীমার মধ্যে */
+async function makeGroups(prefix, items) {
+  const groups = [];
+  let cur = [], curBytes = 2;
+  for (const item of items) {
+    const size = new TextEncoder().encode(JSON.stringify(item)).length + 1;
+    if (cur.length && (cur.length >= GROUP_MAX_ITEMS || curBytes + size > GROUP_MAX_BYTES)) {
+      groups.push(cur); cur = []; curBytes = 2;
+    }
+    cur.push(item); curBytes += size;
+  }
+  if (cur.length) groups.push(cur);
+  const out = [];
+  for (let i = 0; i < groups.length; i++) {
+    out.push({
+      id: prefix + String(i).padStart(4, "0"),
+      hash: await sha256(canonical(groups[i])),
+      count: groups[i].length,
+      items: groups[i]
+    });
+  }
+  return out;
+}
+
+/* একটা file-কে meta + group আকারে সাজানো (data-source.js যেভাবে পড়ে) */
+async function planFile(name, parsed) {
+  if (name === "flashcards.json") {
+    return { extra: { value: parsed }, groups: [], extraGroups: {}, extraGroupMeta: [] };
+  }
+  let items, extra = {};
+  if (name === "mcqs.json") {
+    if (Array.isArray(parsed)) { items = parsed; extra.shape = "array"; }
+    else { items = parsed.mcqs || []; extra = { ...parsed }; delete extra.mcqs; }
+  } else {
+    items = parsed.questions || [];
+    extra = { ...parsed }; delete extra.questions;
+  }
+  const groups = await makeGroups("g", items);
+  const extraGroups = {}, extraGroupMeta = [];
+  for (const key of Object.keys(extra)) {
+    const v = extra[key];
+    if (Array.isArray(v) && JSON.stringify(v).length > EXTRA_INLINE_MAX) {
+      const gs = await makeGroups("x-" + key + "-", v);
+      extraGroups[key] = gs.map(g => g.id);
+      gs.forEach(g => { extraGroupMeta.push({ id: g.id, hash: g.hash, count: g.count }); groups.push(g); });
+      delete extra[key];
+    }
+  }
+  return { extra, groups, extraGroups, extraGroupMeta };
+}
+
+async function uploadOne(name, text) {
+  const parsed = JSON.parse(text);
+  const plan = await planFile(name, parsed);
+  const metaRef = doc(db, "content", docId(name));
+  const oldSnap = await getDoc(metaRef);
+  const old = oldSnap.exists() ? oldSnap.data() : null;
+  const oldHash = {};
+  if (old) [...(old.groups || []), ...(old.extraGroupMeta || [])].forEach(g => { oldHash[g.id] = g.hash; });
+
+  const changed = plan.groups.filter(g => oldHash[g.id] !== g.hash);
+  log(name + ": মোট " + plan.groups.length + " group, বদলেছে " + changed.length + "টি।");
+
+  /* Firestore batch-এ সর্বোচ্চ 500টি লেখা; নিরাপদে 400 করে পাঠানো হয় */
+  for (let i = 0; i < changed.length; i += 400) {
+    const batch = writeBatch(db);
+    changed.slice(i, i + 400).forEach(g => {
+      batch.set(doc(db, "content", docId(name), "parts", g.id),
+        { hash: g.hash, items: g.items });
+    });
+    await batch.commit();
+    log("  …" + Math.min(i + 400, changed.length) + "/" + changed.length + " group উঠেছে");
+  }
+  const meta = {
+    name: name,
+    version: (old && old.version ? old.version : 0) + 1,
+    updatedAt: Date.now(),
+    extra: plan.extra,
+    extraGroups: plan.extraGroups,
+    extraGroupMeta: plan.extraGroupMeta,
+    groups: plan.groups
+      .filter(g => g.id.startsWith("g"))
+      .map(g => ({ id: g.id, hash: g.hash, count: g.count }))
+  };
+  const batch = writeBatch(db);
+  batch.set(metaRef, meta);
+  await batch.commit();
+  log("✓ " + name + " শেষ (version " + meta.version + ")।");
+}
+
+async function run(getText) {
+  if (!auth.currentUser) { log("আগে login করো।"); return; }
+  for (const name of FILES) {
+    try {
+      const text = await getText(name);
+      if (text == null) { log("— " + name + " পাওয়া যায়নি, বাদ দেওয়া হলো।"); continue; }
+      await uploadOne(name, text);
+    } catch (e) { log("✗ " + name + ": " + e.message); }
+  }
+  log("সব শেষ। এবার js/firebase-config.js-এ ITQA_DATA_SOURCE = 'firebase' করে দিলেই site Firebase থেকে চলবে।");
+}
+document.getElementById("fromGithubBtn").onclick = () => run(async (name) => {
+  const r = await fetch(RAW + name + "?t=" + Date.now(), { cache: "no-store" });
+  if (!r.ok) throw new Error("GitHub থেকে আসেনি (" + r.status + ")");
+  return r.text();
+});
+document.getElementById("fromFilesBtn").onclick = () => {
+  const picked = {};
+  [...document.getElementById("files").files].forEach(f => { picked[f.name] = f; });
+  run(async (name) => picked[name] ? await picked[name].text() : null);
+};
+</script>
+</body>
+</html>

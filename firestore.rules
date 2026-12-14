@@ -1,0 +1,43 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+    function isAdmin() {
+      // এখানে তোমার নিজের admin email বসাও
+      // (js/firebase-config.js-এর ITQA_ADMINS-এও একই email থাকতে হবে)
+      return signedIn() && request.auth.token.email == 'cse.saha.pstu@gmail.com';
+    }
+
+    // প্রশ্নের JSON (group করে রাখা):
+    // - শুধু login করা (যাচাই করা email) user পড়তে পারবে
+    // - শুধু admin লিখতে/বদলাতে পারবে
+    // - বাইরের কেউ, login ছাড়া, কোনোভাবেই access পাবে না
+    match /content/{docId} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+
+      match /parts/{partId} {
+        allow read: if signedIn();
+        allow write: if isAdmin();
+      }
+    }
+
+    // প্রত্যেক user-এর নিজের data (marks, sync, report file):
+    // নিজে পড়তে/লিখতে পারবে, admin সব দেখতে/মুছতে পারবে।
+    match /users/{uid} {
+      allow read, write: if signedIn() && (request.auth.uid == uid || isAdmin());
+
+      match /{document=**} {
+        allow read, write: if signedIn() && (request.auth.uid == uid || isAdmin());
+      }
+    }
+
+    // উপরের বাইরে সবকিছু বন্ধ
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

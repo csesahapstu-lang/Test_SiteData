@@ -37,6 +37,15 @@ function tryFetch(url){
 }
 function load(){
   if(loadP)return loadP;
+  if(window.ITQA_DATA_SOURCE==='firebase'&&window.ITQA_DATA_LOADER){
+    /* Firebase মোড: login-এর পর আসবে, cache encrypted (data-source.js);
+       localStorage-এ plaintext রাখা হবে না। */
+    loadP=window.ITQA_DATA_LOADER(SRC).then(function(t){
+      if(t==null)throw new Error('no-data');
+      apply(JSON.parse(t));
+    }).catch(function(){apply(SEED)});
+    return loadP;
+  }
   var urls=[SRC];
   try{if(/\.github\.io$/.test(location.hostname)){var repo=location.pathname.split('/')[1];if(repo)urls.unshift('https://raw.githubusercontent.com/'+location.hostname.split('.')[0]+'/'+repo+'/main/'+SRC+'?t='+Date.now())}}catch(e){}
   var p=Promise.reject();
