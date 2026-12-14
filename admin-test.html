@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JSON Test — Turing IT Job Solution</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Georgia, 'Noto Serif Bengali', serif; background:#f7f4ee; color:#1c2433; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 28px 18px 60px; }
+  h1 { font-size: 26px; letter-spacing:.14em; text-transform: uppercase; font-weight: 600; margin: 0 0 4px; }
+  .sub { color:#8a6d2f; letter-spacing:.28em; font-size:11px; text-transform:uppercase; margin-bottom:22px; }
+  .note { background:#fffdf7; border:1px solid #e3d9c2; border-left:3px solid #b08d3e; padding:14px 16px; line-height:1.7; font-size:15px; }
+  .note a { color:#8a6d2f; }
+  .pick { display:block; margin:22px 0 8px; padding:26px 16px; text-align:center; border:1.5px dashed #b08d3e;
+          border-radius:10px; background:#fff; cursor:pointer; font-size:17px; }
+  .pick small { display:block; color:#6b7280; margin-top:6px; font-size:13px; }
+  input[type=file] { display:none; }
+  .card { background:#fff; border:1px solid #e5e0d2; border-radius:10px; padding:18px; margin-top:18px; }
+  .card h2 { margin:0 0 6px; font-size:18px; word-break:break-all; }
+  .meta { color:#555; font-size:14px; line-height:1.8; }
+  .ok { color:#1e7a34; } .bad { color:#b3261e; } .warn { color:#9a6a00; }
+  .checks { margin:10px 0 0; padding-left:20px; line-height:1.8; font-size:15px; }
+  .search { width:100%; padding:12px 14px; font-size:16px; border:1px solid #cfc7ae; border-radius:8px; margin-top:14px; font-family:inherit; }
+  .count { color:#555; font-size:14px; margin:10px 2px; }
+  .item { border-top:1px solid #eee6d2; padding:14px 2px; }
+  .item .q { font-weight:600; line-height:1.6; }
+  .item .id { color:#8a6d2f; font-size:12px; letter-spacing:.08em; }
+  .opts { margin:8px 0 0; padding-left:22px; line-height:1.7; }
+  .opts .right { color:#1e7a34; font-weight:700; }
+  .exp { color:#444; font-size:14.5px; line-height:1.7; margin-top:8px; white-space:pre-wrap; word-break:break-word; }
+  .err { background:#fdf1f0; border:1px solid #eec5c1; color:#7c1d17; border-radius:10px; padding:16px; margin-top:18px; line-height:1.7; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>JSON Test</h1>
+  <div class="sub">Turing · IT Job Solution</div>
+
+  <div class="note">
+    এটা শুধু test — কিছুই upload হচ্ছে না। Fileগুলো শুধু তোমার এই device-এর browser-এই খুলবে।
+    সব ঠিক হলে <a href="admin-upload.html">admin-upload.html</a> দিয়ে Firebase-এ তোলো।
+  </div>
+
+  <label class="pick" for="files">
+    JSON file বেছে নাও
+    <small>questions-py.json, questions-cm.json, mcqs.json, flashcards.json — একসাথে কয়েকটাও বেছে নিতে পারো</small>
+  </label>
+  <input type="file" id="files" accept=".json,application/json" multiple>
+
+  <div id="out"></div>
+</div>
+
+<script>
+"use strict";
+const out = document.getElementById("out");
+
+function esc(s) {
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+function stripTags(s) {
+  const d = document.createElement("div");
+  d.innerHTML = String(s == null ? "" : s);
+  return (d.textContent || "").replace(/\s+/g, " ").trim();
+}
+function fmtSize(n) {
+  if (n < 1024) return n + " B";
+  if (n < 1024 * 1024) return (n / 1024).toFixed(1) + " KB";
+  return (n / 1024 / 1024).toFixed(2) + " MB";
+}
+
+/* item array খোঁজা: top-level array, অথবা পরিচিত key, অথবা সবচেয়ে বড় list */
+function findItems(data) {
+  if (Array.isArray(data)) return { key: "(top-level array)", items: data };
+  if (data && typeof data === "object") {
+    for (const k of ["questions", "mcqs", "flashcards", "items", "data"]) {
+      if (Array.isArray(data[k])) return { key: k, items: data[k] };
+    }
+    let best = null;
+    for (const k of Object.keys(data)) {
+      if (Array.isArray(data[k]) && (!best || data[k].length > data[best].length)) best = k;
+    }
+    if (best) return { key: best, items: data[best] };
+  }
+  return { key: null, items: [] };
+}
+
+function qText(it) {
+  return it.q || it.question || it.term || it.title || "";
+}
+
+function checkItems(items) {
+  const problems = { noQ: [], noOpts: [], badAns: [], noAnsText: [], noDef: [] };
+  items.forEach((it, i) => {
+    if (!it || typeof it !== "object") { problems.noQ.push(i); return; }
+    const isCard = ("term" in it) || ("definition" in it);
+    if (isCard) {
+      if (!String(it.term || "").trim()) problems.noQ.push(i);
+      if (!String(it.definition || "").trim()) problems.noDef.push(i);
+      return;
+    }
+    if (!String(qText(it)).trim()) problems.noQ.push(i);
+    const opts = it.opts || it.options;
+    if (Array.isArray(opts)) {
+      if (opts.length < 2 || opts.some(o => !String(o).trim())) problems.noOpts.push(i);
+      const ans = (it.ans !== undefined) ? it.ans : it.answer;
+      if (!Number.isInteger(ans) || ans < 0 || ans >= opts.length) problems.badAns.push(i);
+    } else if ("a" in it || "answer" in it || "exp" in it) {
+      const a = it.a !== undefined ? it.a : (it.answer !== undefined ? it.answer : it.exp);
+      if (!stripTags(a)) problems.noAnsText.push(i);
+    }
+  });
+  return problems;
+}
+
+function problemLine(label, list) {
+  if (!list.length) return '<li class="ok">✓ ' + label + ': ঠিক আছে</li>';
+  const shown = list.slice(0, 8).map(i => "#" + (i + 1)).join(", ");
+  return '<li class="bad">✗ ' + label + ': ' + list.length + 'টিতে সমস্যা (' + shown +
+         (list.length > 8 ? ", …" : "") + ')</li>';
+}
+
+function renderItem(it, idx) {
+  let h = '<div class="item"><div class="id">#' + (idx + 1) +
+          (it && it.id ? " · " + esc(it.id) : "") +
+          (it && it.chapter ? " · " + esc(it.chapter) : "") +
+          (it && it.cat ? " · " + esc(it.cat) : "") + '</div>';
+  h += '<div class="q">' + esc(qText(it) || "(প্রশ্ন নেই)") + '</div>';
+  const opts = it && (it.opts || it.options);
+  if (Array.isArray(opts)) {
+    const ans = (it.ans !== undefined) ? it.ans : it.answer;
+    h += '<ol class="opts" type="a">' + opts.map((o, i) =>
+      '<li class="' + (i === ans ? "right" : "") + '">' + esc(o) +
+      (i === ans ? " ✓" : "") + '</li>').join("") + '</ol>';
+  }
+  const exp = it && (it.exp || it.explanation || it.definition || it.a);
+  if (exp) h += '<div class="exp">' + esc(stripTags(exp).slice(0, 600)) + '</div>';
+  if (it && Array.isArray(it.points) && it.points.length) {
+    h += '<div class="exp">' + it.points.map(p => "• " + esc(stripTags(p))).join("<br>") + '</div>';
+  }
+  return h + '</div>';
+}
+
+function renderFile(file, text) {
+  const box = document.createElement("div");
+  let data;
+  try {
+    data = JSON.parse(text);
+  } catch (e) {
+    box.className = "err";
+    box.innerHTML = "<b>" + esc(file.name) + "</b> — JSONটা ঠিক নেই, পড়া যাচ্ছে না।<br>" +
+      "সম্ভবত কোথাও comma, bracket বা quote-এর ভুল আছে।<br><small>" + esc(e.message) + "</small>";
+    out.appendChild(box);
+    return;
+  }
+  const found = findItems(data);
+  const items = found.items;
+  const topKeys = (data && typeof data === "object" && !Array.isArray(data))
+    ? Object.keys(data).join(", ") : "(array)";
+  const p = checkItems(items);
+  const totalProblems = p.noQ.length + p.noOpts.length + p.badAns.length + p.noAnsText.length + p.noDef.length;
+
+  box.className = "card";
+  box.innerHTML =
+    "<h2>" + esc(file.name) + "</h2>" +
+    '<div class="meta">Size: ' + fmtSize(file.size) +
+    " · Item: <b>" + items.length + "</b>" +
+    (found.key ? " (" + esc(found.key) + ")" : "") +
+    "<br>Top-level keys: " + esc(topKeys) +
+    '<br>JSON: <span class="ok">✓ ঠিক আছে</span>' +
+    (totalProblems
+      ? ' · <span class="warn">⚠ ' + totalProblems + "টি জায়গায় সমস্যা পাওয়া গেছে</span>"
+      : ' · <span class="ok">✓ কোনো সমস্যা পাওয়া যায়নি</span>') +
+    "</div>" +
+    '<ul class="checks">' +
+      problemLine("প্রশ্ন/term আছে কিনা", p.noQ) +
+      problemLine("Options ঠিক আছে কিনা", p.noOpts) +
+      problemLine("সঠিক উত্তরের নম্বর ঠিক আছে কিনা", p.badAns) +
+      problemLine("উত্তর/ব্যাখ্যা আছে কিনা", p.noAnsText) +
+      problemLine("Definition আছে কিনা", p.noDef) +
+    "</ul>" +
+    '<input class="search" type="search" placeholder="খুঁজে দেখো… (প্রশ্নের লেখা লিখলেই মিলিয়ে দেখাবে)">' +
+    '<div class="count"></div><div class="list"></div>';
+  out.appendChild(box);
+
+  const search = box.querySelector(".search");
+  const count = box.querySelector(".count");
+  const list = box.querySelector(".list");
+
+  function show() {
+    const needle = search.value.trim().toLowerCase();
+    const matches = [];
+    items.forEach((it, i) => {
+      if (!needle || JSON.stringify(it).toLowerCase().includes(needle)) matches.push(i);
+    });
+    count.textContent = "মোট " + matches.length + "টি মিলেছে" +
+      (matches.length > 50 ? " — প্রথম ৫০টি দেখাচ্ছি" : "");
+    list.innerHTML = matches.slice(0, 50).map(i => renderItem(items[i], i)).join("") ||
+      '<div class="exp">কিছু পাওয়া যায়নি।</div>';
+  }
+  search.addEventListener("input", show);
+  show();
+}
+
+document.getElementById("files").addEventListener("change", async (ev) => {
+  out.innerHTML = "";
+  for (const file of ev.target.files) {
+    try {
+      renderFile(file, await file.text());
+    } catch (e) {
+      const box = document.createElement("div");
+      box.className = "err";
+      box.textContent = file.name + " — fileটা পড়া যাচ্ছে না: " + e.message;
+      out.appendChild(box);
+    }
+  }
+});
+</script>
+</body>
+</html>
