@@ -1,0 +1,1 @@
+{"hosting":{"cleanUrls":false,"headers":[{"headers":[{"key":"Cache-Control","value":"no-cache"}],"source":"**/*.html"},{"headers":[{"key":"Cache-Control","value":"public, max-age=3600"}],"source":"**/*.@(js|css)"}],"ignore":["firebase.json",".firebaserc","firestore.rules","README-TEST.md","PATCHES.md",".github/**","**/node_modules/**"],"public":"."}}
