@@ -1159,7 +1159,7 @@ h1 #appName{min-width:0}
 .modesw{position:relative;display:grid;grid-template-columns:1fr 1fr;max-width:380px;margin:0 auto;padding:4px;border-radius:999px;background:var(--acc-soft);border:1.5px solid var(--border);box-shadow:var(--shadow);user-select:none;-webkit-user-select:none;touch-action:pan-y}
 .modesw .thumb{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:var(--grad,var(--acc));box-shadow:0 4px 12px rgba(31,106,165,.28);transition:transform .32s cubic-bezier(.4,0,.2,1)}
 .modesw.mcq .thumb{transform:translateX(100%)}
-.modesw button{position:relative;z-index:1;background:none!important;border:0!important;box-shadow:none!important;transform:none!important;padding:9px 8px;border-radius:999px;font-size:14px;font-weight:700;color:var(--mut);cursor:pointer;transition:color .25s;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.modesw button{position:relative;z-index:1;min-width:0;background:none!important;border:0!important;box-shadow:none!important;transform:none!important;padding:9px 8px;border-radius:999px;font-size:14px;font-weight:700;color:var(--mut);cursor:pointer;transition:color .25s;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
 .modesw button.on{color:#fff}
 .modesw button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.modesw .thumb{transition:none}}
@@ -1215,11 +1215,12 @@ h1 #appName{min-width:0}
 .ctl .ic{position:absolute;left:7px;top:50%;transform:translateY(-50%);font-size:13px;pointer-events:none;line-height:1}
 .ctl select{width:100%;min-width:0;margin:0;-webkit-appearance:none;appearance:none;background-image:none;padding:8px 2px 8px 23px;font-size:12px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
 /* ===== Sub tabs / misc ===== */
-.subtabs{display:flex;gap:6px;max-width:380px;margin:0 auto 10px}
-.subtabs button{flex:1;padding:8px 6px;font-size:13px;border-radius:12px;white-space:nowrap}
+.subtabs{display:flex;gap:6px;width:100%;max-width:380px;margin:0 auto 10px;box-sizing:border-box}
+.subtabs button{flex:1 1 0;min-width:0;padding:8px 6px;font-size:13px;border-radius:12px;white-space:normal;overflow-wrap:break-word;line-height:1.3;text-align:center;box-sizing:border-box}
 .subtabs[hidden]{display:none}
 .subtabs.sec{margin-top:-4px}
 .subtabs.sec button{font-size:12px;padding:6px 6px;border-radius:10px}
+@media(max-width:480px){.subtabs{gap:5px}.subtabs button{font-size:12px;padding:8px 3px}.subtabs.sec button{font-size:11.5px;padding:6px 3px}}
 .qmeta .exm{all:unset;box-sizing:border-box;cursor:pointer;display:inline-block;font-size:10px;line-height:1.5;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--acc-soft);color:var(--acc);letter-spacing:.2px}
 .mcq-toolbar{flex-wrap:nowrap!important;gap:6px!important}
 .mcq-toolbar select{min-width:0!important;font-size:13px;text-overflow:ellipsis;touch-action:manipulation}
