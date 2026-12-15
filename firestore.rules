@@ -103,6 +103,37 @@ service cloud.firestore {
       allow delete: if signedIn() && (request.auth.uid == uid || isAdmin());
     }
 
+
+    // ব্লগ (text-only আলোচনা, প্রতিটা লেখার মেয়াদ ২৪ ঘণ্টা):
+    // - login করা (যাচাই করা email) সবাই পড়তে পারবে; মেয়াদ শেষ
+    //   লেখা app-এ দেখানো হয় না, সুযোগমতো মুছে ফেলা হয়
+    // - নিজের নামে শুধু লেখা পাঠানো যাবে: সর্বোচ্চ ৫০০ অক্ষর,
+    //   ছবি/ফাইল রাখার কোনো field-ই চলবে না
+    // - expireAt হতে হবে createdAt-এর ঠিক ২৪ ঘণ্টা পর
+    // - বদলানো (update) যাবে না; নিজেরটা, admin সব, আর মেয়াদ
+    //   শেষ হয়ে যাওয়া লেখা যেকোনো login করা user মুছতে পারবে
+    match /blogMessages/{docId} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['uid', 'name', 'text', 'createdAt', 'expireAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 2
+        && request.resource.data.name.size() <= 30
+        && request.resource.data.text is string
+        && request.resource.data.text.size() >= 1
+        && request.resource.data.text.size() <= 500
+        && request.resource.data.createdAt is timestamp
+        && request.resource.data.createdAt <= request.time + duration.value(5, 'm')
+        && request.resource.data.createdAt >= request.time - duration.value(5, 'm')
+        && request.resource.data.expireAt is timestamp
+        && request.resource.data.expireAt == request.resource.data.createdAt + duration.value(24, 'h');
+      allow update: if false;
+      allow delete: if isAdmin()
+        || (signedIn() && resource.data.uid == request.auth.uid)
+        || (signedIn() && resource.data.expireAt <= request.time);
+    }
+
     // উপরের বাইরে সবকিছু বন্ধ
     match /{document=**} {
       allow read, write: if false;
