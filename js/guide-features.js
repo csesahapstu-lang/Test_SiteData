@@ -164,6 +164,7 @@ en:'<h3>🏠 Home &amp; sidebar — what is where</h3>'+
 '<li><b>Reminisce</b> — today’s study log; <b>Day to day progress</b> — last 7 days.</li>'+
 '<li><b>Recent circulars &amp; exams</b> — government circulars and bank exam news.</li>'+
 '<li><b>Theme, language &amp; font</b> — appearance; <b>Help &amp; Support</b> — this guide; <b>Account / Sync</b> — login, user panel, sync.</li></ul>'+
+'<p>সাইডবারে এখন শুধু <b>রঙিন আইকন</b> — কোনো বর্ডার বা টাইল নেই, প্রতিটা মডিউলের নিজের রঙ; যেটা খোলা আছে তার আইকন গাঢ় রঙে দেখাবে আর নিচে ছোট্ট dot থাকবে।</p>'+
 '<p><b>Search the guide:</b> type a word in <b>Search the guide…</b> at the top (e.g. “video”, “circular”, “visualization”) to jump to that section. <b>Expand all</b> opens every section.</p>'});
 
 /* ---------- ৯. প্রশ্নের পার্ট: Previous / Custom / Website ---------- */
@@ -230,8 +231,9 @@ bn:'<h3>✍️ ব্লগ — সবার আলোচনা (নতুন)</
 '<p>সাইডবারের <b>ব্লগ</b> হলো সব ইউজারের আলোচনার জায়গা — পড়া, পরীক্ষা বা যেকোনো বিষয়ে লিখতে পারবেন।</p><ol>'+
 '<li>সাইডবারের <b>ব্লগ</b> খুলুন। সর্বশেষ ৩০টা লেখা দেখা যাবে, আরো পুরনো দেখতে নিচের <b>আরো পুরনো দেখুন</b> চাপুন।</li>'+
 '<li>নিচের বাক্সে লিখে <b>পাঠান</b> চাপুন। <b>শুধু লেখা</b> পাঠানো যায় — ছবি, ফাইল বা ভিডিও নয়। একবারে সর্বোচ্চ <b>৫০০ অক্ষর</b>।</li>'+
-'<li>কাউকে ডাকতে লেখার মধ্যে <b>@</b> লিখুন — সাম্প্রতিক লেখকদের নামের তালিকা আসবে, নাম বেছে নিলেই <b>@নাম</b> বসে যাবে। যাকে mention করবেন, ব্লগ/সাইট খোলা থাকলে তিনি ভাসমান notification পাবেন।</li>'+
+'<li>কাউকে ডাকতে লেখার মধ্যে <b>@</b> লিখুন — সব user-এর নামের সাজেশন আসবে (নাম লিখতে থাকলে তালিকা ছোট হবে), নাম বেছে নিলেই <b>@নাম</b> বসে যাবে। যাকে mention করবেন, ব্লগ/সাইট খোলা থাকলে তিনি ভাসমান notification পাবেন।</li>'+
 '<li>প্রতিটা লেখা <b>২৪ ঘণ্টা</b> পর নিজে থেকে মুছে যায়। লেখার পাশে কতক্ষণ থাকবে তা দেখা যায়, তাই দরকারি কিছু থাকলে নিজের কাছে রেখে দিন।</li>'+
+'<li>নাম set করা না থাকলে আপনার <b>Gmail মিলিয়ে একটা নাম automatic</b> বসে যাবে, যাতে ব্লগে নাম দেখায় আর mention করা যায় — পরে <b>Account / Sync</b> প্যানেল থেকে যেকোনো সময় বদলাতে পারবেন। পুরনো নামহীন লেখায় <b>Anonymous</b> নাম দেখাবে।</li>'+
 '<li>অন্যরা শুধু আপনার <b>নাম ও ছবি</b> দেখবেন, Gmail নয়। নামের পাশে সবুজ ডট থাকলে তিনি এখনই অ্যাক্টিভ।</li>'+
 '<li>নিজের লেখা 🗑 চেপে মুছতে পারবেন। ভিড় এড়াতে দুটো লেখার মাঝে ১০ সেকেন্ড বিরতি থাকে, দিনে একজন সর্বোচ্চ ৫০টা লেখা পাঠাতে পারবেন।</li>'+
 '<li>ব্লগ আইকনে আবার চাপ দিলে ব্লগ বন্ধ হয়ে যাবে।</li></ol>',
@@ -239,8 +241,9 @@ en:'<h3>✍️ Blog — community discussion (new)</h3>'+
 '<p>The sidebar <b>ব্লগ</b> (Blog) is where all users discuss study, exams and anything else.</p><ol>'+
 '<li>Open <b>ব্লগ</b> in the sidebar. The latest 30 posts show first; tap <b>আরো পুরনো দেখুন</b> (Show older) for more.</li>'+
 '<li>Type in the box below and tap <b>পাঠান</b> (Send). <b>Text only</b> — no photos, files or videos. Maximum <b>500 characters</b> per post.</li>'+
-'<li>Type <b>@</b> to mention someone — pick from the recent authors list and <b>@name</b> is inserted. They get a floating notification while the blog/site is open.</li>'+
+'<li>Type <b>@</b> to mention someone — pick from the username suggestions (keep typing to narrow the list) and <b>@name</b> is inserted. They get a floating notification while the blog/site is open.</li>'+
 '<li>Every post is deleted automatically after <b>24 hours</b>. Each post shows how long it will stay, so keep your own copy of anything important.</li>'+
+'<li>If you never set a name, one is <b>created automatically from your Gmail</b> so your blog posts show a name and you can be mentioned — change it any time in <b>Account / Sync</b>. Old nameless posts show as <b>Anonymous</b>.</li>'+
 '<li>Others see only your <b>name and photo</b>, never your Gmail. A green dot beside a name means that user is active now.</li>'+
 '<li>Delete your own post with 🗑. To avoid flooding there is a 10-second gap between posts and a limit of 50 posts per person per day.</li>'+
 '<li>Tap the Blog icon again to close the blog.</li></ol>'});
@@ -291,5 +294,116 @@ en:'<h3>🏅 Topic Badges — study earns a badge beside your name (new)</h3><ol
 '<li>Your <b>top 3 badges</b> show as a small pill beside your name for other users too — in the blog, the daily-exam dashboard and the user list — so everyone can see who has studied what. Your Gmail stays hidden as before.</li>' +
 '<li>See all your badges and how far the next one is in <b>Account / Sync</b> under <b>🏅 আমার টপিক ব্যাজ</b> (My topic badges), with a progress bar and criteria per topic.</li>' +
 '<li>Each badge is <b>valid for 30 days</b> — this small record (which badge you earned) is kept in the cloud for 30 days. Keep studying that topic and the validity renews; with no progress for 30 days the badge stops showing beside your name until you earn it again. Badges update by themselves.</li></ol>'});
+
+
+/* ---------- ১৭. নতুন ফিচারে গাইড আইকন জ্বলজ্বল ---------- */
+window.addGuideFeature({id:'guide-glow-guide',
+bn:'<h3>✨ নতুন ফিচার এলে গাইড আইকন জ্বলজ্বল করবে (নতুন)</h3><ol>' +
+'<li>যখনই নতুন ফিচার বা মোড চালু হবে, তার বিবরণ এই <b>গাইড</b> সেকশনেই লেখা থাকবে — কী, কোথায় চাপতে হবে, ধাপে ধাপে নিয়ম আর সীমা।</li>' +
+'<li>নতুন কিছু এলে সাইডবার ও উপরের <b>গাইড আইকন জ্বলজ্বল করবে</b> আর পাশে ছোট <b>NEW</b> চিহ্ন দেখাবে, যাতে সহজেই বোঝা যায় নতুন কিছু চালু হয়েছে।</li>' +
+'<li>গাইড খুললেই জ্বলজ্বল থেমে যাবে। গাইডের ভিতরে নতুন সেকশনগুলো <b>✨ নতুন</b> চিহ্ন দিয়ে আলাদা করে দেখানো হবে।</li>' +
+'<li>এই "দেখা হয়েছে" তথ্যটা শুধু আপনার ডিভাইসেই থাকে, cloud-এ যায় না। পরেরবার নতুন ফিচার এলে আইকন আবার জ্বলজ্বল করবে।</li></ol>',
+en:'<h3>✨ The Guide icon glows when a new feature arrives (new)</h3><ol>' +
+'<li>Whenever a new feature or mode launches, its explanation is written here in the <b>Guide</b> — what it is, where to tap, step by step, and its limits.</li>' +
+'<li>When something new arrives, the <b>Guide icon glows</b> in the sidebar and at the top, with a small <b>NEW</b> badge, so it is easy to notice.</li>' +
+'<li>Opening the Guide stops the glow. Inside, the new sections are marked <b>✨ NEW</b>.</li>' +
+'<li>This “seen” marker stays only on your device, never in the cloud. The icon glows again at the next new feature.</li></ol>'});
+
+/* নতুন গাইড এন্ট্রির version — নতুন ফিচার যোগ হলেই version বাড়াতে হবে,
+   তাহলেই গাইড আইকন আবার জ্বলজ্বল করবে। */
+/* ---------- আইকন সেট (থিম সেটিংসে ৫টা সেট) ---------- */
+window.addGuideFeature({id:'icon-sets-guide',
+bn:'<h3>🎨 আইকন সেট — ৫টা সেট থেকে বেছে নিন (নতুন)</h3>'+
+'<p>সাইডবারের আইকনগুলোর চেহারা এখন নিজে বেছে নেওয়া যায়। কোনো সেটেই আইকনের চারপাশে বর্ডার বা বাক্স থাকে না — শুধু আইকন।</p><ul>'+
+'<li>যেখানে যাবেন: সাইডবারে <b>থিম, ভাষা ও ফন্ট</b> খুলুন, নিচে <b>🎨 আইকন সেট</b> অংশে ৫টা সেট দেখা যাবে, প্রতিটার ছোট্ট preview-সহ।</li>'+
+'<li>সেটগুলো সম্পূর্ণ ভিন্ন design-এর: <b>রঙিন ইমোজি</b> 🏠📚, <b>লাইন আইকন</b> (রঙিন outline), <b>ডুয়োটোন ভরা</b> (ভরা আকৃতি), <b>জ্যামিতিক আকৃতি</b> ◆▲●, <b>গ্লসি 3D</b> (gradient-ভরা আইকন, highlight আর নরম shadow-সহ)।</li>'+
+'<li>যেকোনো একটা সেটে <b>চাপ দিলেই</b> rail আর drawer — দুই জায়গার সব আইকন সঙ্গে সঙ্গে বদলে যাবে। বেছে নেওয়া সেটে <b>✓</b> চিহ্ন থাকবে।</li>'+
+'<li>পছন্দটা ডিভাইসে মনে থাকবে — অ্যাপ/সাইট আবার খুললেও একই সেট থাকবে। যেকোনো সময় আবার বদলানো যায়।</li></ul>',
+en:'<h3>🎨 Icon Sets — choose from 5 sets (new)</h3>'+
+'<p>You can now choose how the sidebar icons look. No set has borders or boxes around icons — just the icons.</p><ul>'+
+'<li>Where: open <b>Theme, Language &amp; Font</b> in the sidebar; below it, <b>🎨 Icon Set</b> shows 5 sets, each with a mini preview.</li>'+
+'<li>Five genuinely different designs: <b>Colourful Emoji</b>, <b>Line Icons</b> (coloured outlines), <b>Duotone Filled</b> (filled shapes), <b>Geometric Shapes</b>, <b>Glossy 3D</b> (gradient-filled icons with a highlight and soft shadow).</li>'+
+'<li><b>Tap any set</b> and every icon in both the rail and the drawer changes instantly. The chosen set shows a <b>✓</b>.</li>'+
+'<li>Your choice is remembered on the device — reopening the app/site keeps the same set. Change it any time.</li></ul>'});
+
+
+/* ---------- দুর্বলতা রাডার (Next Read-এর সঙ্গে) ---------- */
+window.addGuideFeature({id:'weakness-radar-guide',
+bn:'<h3>🎯 দুর্বলতা রাডার — কোন topic-এ দুর্বল, নিজেই বলবে (নতুন)</h3>'+
+'<p>MCQ অংশে Next Read বারের ঠিক নিচে <b>🎯 দুর্বলতা রাডার</b> দেখা যাবে। এটা নতুন করে কোনো data জমায় না — আপনার <b>Next Read-এ জমা ভুল</b> আর <b>MCQ progress</b> থেকেই হিসাব করে, ফোনেই। Cloud খরচ শূন্য।</p><ol>'+
+'<li>প্রতিটা topic-এর পাশে দেখাবে কতটা উত্তর দিয়েছেন, <b>সঠিক হার</b>, কতটা <b>কভার</b> হয়েছে, আর কয়টা ভুল <b>Next Read</b>-এ জমে আছে। সেই অনুযায়ী চিহ্ন: <b>দুর্বল / মাঝারি / শক্তিশালী / অজানা</b> (৫টার কম উত্তর দিলে অজানা)।</li>'+
+'<li>দুর্বল বা মাঝারি topic-এর পাশে <b>▶ এখন এই ২০টা পড়ো</b> চাপলেই ওই topic-এর প্রশ্ন খুলবে — আগে Next Read-এর ভুলগুলো, তারপর না-পড়া প্রশ্ন।</li>'+
+'<li>সেই প্রশ্নে <b>সঠিক উত্তর</b> দিলে ওটা Next Read থেকে নিজে সরে যাবে, রাডারেও topic-টা ভালো হতে থাকবে। ভুল হলে Next Read-এই থেকে যাবে।</li>'+
+'<li>নতুন user বা data কম থাকলে <b>🧪 ২০ প্রশ্নের diagnostic</b> বাটন আসবে — সব topic মিলিয়ে ২০টা প্রশ্ন, ভুলগুলো Next Read-এ জমবে আর রাডার চালু হয়ে যাবে। Diagnostic চাপলে Wrong ট্র্যাকিং নিজে চালু হয়ে যায়।</li></ol>',
+en:'<h3>🎯 Weakness Radar — it tells you your weak topics (new)</h3>'+
+'<p>In the MCQ section, right below the Next Read bar, you will see the <b>🎯 Weakness Radar</b>. It collects no new data — it calculates from your <b>Next Read wrong answers</b> and <b>MCQ progress</b>, on the phone itself. Zero cloud cost.</p><ol>'+
+'<li>Each topic shows how many you attempted, your <b>accuracy</b>, <b>coverage</b>, and how many wrong answers sit in <b>Next Read</b> — labelled <b>Weak / Medium / Strong / Unknown</b> (under 5 attempts is Unknown).</li>'+
+'<li>Tap <b>▶ Study these 20 now</b> beside a weak or medium topic to open its questions — Next Read wrong ones first, then unread ones.</li>'+
+'<li>Answer <b>correctly</b> and that question leaves Next Read by itself; the topic improves on the radar. Answer wrongly and it stays in Next Read.</li>'+
+'<li>New users, or anyone with little data, get a <b>🧪 20-question diagnostic</b> button — 20 questions across topics; wrong ones land in Next Read and the radar wakes up. Starting it turns Wrong tracking on.</li></ol>'});
+
+
+/* ---------- সার্কুলার থেকে প্ল্যান ---------- */
+window.addGuideFeature({id:'circular-plan-guide',
+bn:'<h3>📢 সার্কুলার থেকে প্ল্যান — পরীক্ষা পর্যন্ত countdown প্ল্যান (নতুন)</h3><ol>' +
+'<li>সাইডবারের <b>স্টাডি প্ল্যান</b> খুলুন। <b>📢 সার্কুলার থেকে প্ল্যান</b> কার্ডে সাম্প্রতিক সার্কুলার/পরীক্ষার তালিকা থেকে একটা বেছে নিন (IT-সংশ্লিষ্টগুলো আগে, 💻 চিহ্নসহ)।</li>' +
+'<li>কার্ডেই দেখা যাবে তারিখটা কীসের — <b>পরীক্ষার তারিখ</b> হলে সেটাই, আর সার্কুলার হলে পরীক্ষার তারিখ এখনো জানা নেই বলে <b>আবেদনের শেষ তারিখ</b> ধরে প্ল্যান হবে, সেটা পরিষ্কার লেখা থাকবে। আর কত দিন বাকি তাও দেখাবে।</li>' +
+'<li>প্রতিদিনের শুরুর সময়, কতক্ষণ পড়বেন আর রিমাইন্ডার কত মিনিট আগে — বেছে <b>📢 এই সার্কুলার থেকে প্ল্যান বানান</b> চাপুন।</li>' +
+'<li>তারিখ <b>৩০ দিনের মধ্যে</b> হলে প্রতিদিনের টার্গেট তৈরি হবে; বেশি হলে <b>সাপ্তাহিক milestone + শেষ ৭ দিন প্রতিদিন</b> (শেষ দিনগুলোতে মক টেস্ট আর রিভিশন)। দুর্বলতা রাডারে data থাকলে <b>দুর্বল topic বেশি বার</b> আসবে।</li>' +
+'<li>তৈরি টার্গেটগুলো সাধারণ স্টাডি প্ল্যানেরই টার্গেট — <b>বদলানো, সম্পন্ন করা, রিমাইন্ডার, সময় পেরোলে ❌ ফেইল marking</b> সব আগের নিয়মেই চলবে। প্ল্যানের উপরে countdown আর official notice-এর link-ও থাকবে। আবেদন/পরীক্ষার আগে official notice-এ তারিখ যাচাই করে নিন।</li></ol>',
+en:'<h3>📢 Circular-to-Plan — countdown plan to your exam (new)</h3><ol>' +
+'<li>Open <b>স্টাডি প্ল্যান</b> (Study Plan) in the sidebar. In the <b>📢 সার্কুলার থেকে প্ল্যান</b> card, pick a recent circular/exam (IT-related ones first, marked 💻).</li>' +
+'<li>The card says what the date is — the <b>exam date</b>, or for a circular the <b>application deadline</b> (exam date not known yet), clearly labelled, with days left.</li>' +
+'<li>Choose daily start time, minutes per day and reminder minutes, then tap <b>📢 এই সার্কুলার থেকে প্ল্যান বানান</b>.</li>' +
+'<li>Within <b>30 days</b> you get daily targets; further away, <b>weekly milestones + daily targets in the final 7 days</b> (mock tests and revision at the end). Weak topics from the Weakness Radar appear more often.</li>' +
+'<li>The targets are normal study-plan targets — <b>editing, done marking, reminders and ❌ failed marking</b> all work as before, with a countdown and the official notice link on top. Always verify the date on the official notice.</li></ol>'});
+
+window.GUIDE_LATEST={version:'2026.12.16w',
+ ids:['circular-plan-guide','weakness-radar-guide','icon-sets-guide','mood-study-plan-guide','topic-badges-guide','blog-guide','guide-glow-guide'],
+ titles:['সার্কুলার থেকে প্ল্যান','Circular-to-Plan','দুর্বলতা রাডার','Weakness Radar','আইকন সেট','Icon Sets','মুড অনুযায়ী','Mood-based','টপিক ব্যাজ','Topic Badges','ব্লগ —','Blog —','জ্বলজ্বল','glows when']};
+(function(){
+ var KEY='turingGuideSeen_v1',L=window.GUIDE_LATEST,unseen=false;
+ try{unseen=localStorage.getItem(KEY)!==L.version}catch(e){unseen=true}
+ function btns(){return document.querySelectorAll('[data-go="help"],#helpBtn')}
+ function apply(){
+  btns().forEach(function(b){
+   b.classList.toggle('guide-glow',unseen);
+   var d=b.querySelector('.guide-new-dot');
+   if(unseen&&!d){d=document.createElement('span');d.className='guide-new-dot';d.textContent='NEW';b.appendChild(d)}
+   if(!unseen&&d)d.remove();
+   if(unseen)b.setAttribute('aria-label',(b.getAttribute('aria-label')||b.title||'Guide')+' — নতুন ফিচার এসেছে / new feature');
+  });
+ }
+ function markSeen(){
+  if(!unseen)return;unseen=false;
+  try{localStorage.setItem(KEY,L.version)}catch(e){}
+  apply();
+ }
+ function highlight(){
+  var gr=document.getElementById('guideRoot');if(!gr)return;
+  gr.querySelectorAll('.gd-sec').forEach(function(sec){
+   if(sec.classList.contains('gd-new-sec'))return;
+   var sum=sec.querySelector('summary');if(!sum)return;
+   var hit=L.titles.some(function(t){return sum.textContent.indexOf(t)>-1});
+   if(!hit)return;
+   sec.classList.add('gd-new-sec');
+   var bd=document.createElement('span');bd.className='gd-new-badge';bd.textContent='✨ নতুন / NEW';
+   sum.appendChild(bd);
+  });
+ }
+ function init(){
+  apply();
+  document.addEventListener('click',function(e){
+   var t=e.target.closest&&e.target.closest('[data-go="help"],#helpBtn');
+   if(t){highlight();setTimeout(markSeen,60)}
+  },true);
+  var gr=document.getElementById('guideRoot');
+  if(gr&&window.MutationObserver){
+   new MutationObserver(function(){if(!gr.hidden){highlight();markSeen()}}).observe(gr,{attributes:true,attributeFilter:['hidden'],childList:true});
+  }
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+ window.GuideGlow={isUnseen:function(){return unseen},markSeen:markSeen,refresh:apply,version:L.version};
+})();
 
 })();

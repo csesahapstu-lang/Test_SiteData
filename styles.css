@@ -2104,7 +2104,7 @@ header .mcq-toolbar select,header .book-toolbar select{width:100%!important;min-
 #sideHandle{display:none}
 @media(min-width:1100px){
   body #railPeek,body.side-off.rail-gone #railPeek{display:none!important}
-  #sideHandle{display:flex;position:fixed;z-index:65;top:50%;transform:translateY(-50%);left:calc(var(--rail-w) + var(--rail-gap)*2 + var(--pin-w));width:18px;height:52px;padding:0;margin:0;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1px solid rgba(255,255,255,.2);border-left:0;border-radius:0 12px 12px 0;background:linear-gradient(180deg,#2a2d33,#1a1c20);box-shadow:2px 0 12px rgba(0,0,0,.25);cursor:pointer}
+  #sideHandle{display:flex;position:fixed;z-index:65;top:50%;transform:translateY(-50%);left:calc(var(--rail-w) + var(--rail-gap)*2 + var(--pin-w));width:18px;height:52px;padding:0;margin:0;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:0;border-radius:0 12px 12px 0;background:linear-gradient(180deg,#2a2d33,#1a1c20);box-shadow:none;cursor:pointer}
   #sideHandle span{display:block;width:8px;height:2px;border-radius:2px;background:#c9cdd3}
   body.side-off #sideHandle{left:calc(var(--rail-w) + var(--rail-gap)*2)}
   body.side-off.rail-gone #sideHandle{left:0}
@@ -2188,3 +2188,18 @@ img.sa-ava{object-fit:cover}
 .pres-dot{position:absolute;right:-1px;bottom:-1px;width:10px;height:10px;border-radius:50%;background:#22c55e;border:2px solid var(--card);box-sizing:border-box}
 .sa-user{display:flex;align-items:center;gap:8px;min-width:0}
 .sa-user>span:last-child{overflow-wrap:anywhere}
+
+/* Guide glow: নতুন ফিচার এলে গাইড আইকন জ্বলজ্বল (v=2026.12.16e) */
+[data-go="help"],#helpBtn{position:relative}
+.guide-glow{animation:guideGlow 1.6s ease-in-out infinite}
+@keyframes guideGlow{0%,100%{box-shadow:0 0 0 0 rgba(250,204,21,.0),0 0 6px 1px rgba(250,204,21,.45);filter:brightness(1)}50%{box-shadow:0 0 0 3px rgba(250,204,21,.35),0 0 16px 4px rgba(250,204,21,.85);filter:brightness(1.25)}}
+.guide-new-dot{position:absolute;top:-5px;right:-5px;z-index:3;background:linear-gradient(135deg,#f59e0b,#eab308);color:#1c1206;font-size:8px;font-weight:800;letter-spacing:.4px;line-height:1;padding:3px 5px;border-radius:999px;box-shadow:0 2px 8px rgba(234,179,8,.55);pointer-events:none}
+.gn-item .guide-new-dot{top:6px;right:10px}
+.gd-new-sec{border:1px solid rgba(234,179,8,.65)!important;box-shadow:0 0 0 1px rgba(234,179,8,.25),0 4px 18px rgba(234,179,8,.14)}
+.gd-new-badge{display:inline-block;margin-left:8px;background:linear-gradient(135deg,#f59e0b,#eab308);color:#1c1206;font-size:10px;font-weight:800;padding:2px 8px;border-radius:999px;vertical-align:middle}
+@media (prefers-reduced-motion:reduce){.guide-glow{animation:none;box-shadow:0 0 0 2px rgba(250,204,21,.7),0 0 12px 3px rgba(250,204,21,.6)}}
+
+/* আইকন glyph: চারপাশে border/tile/box নয় — শুধু আইকন। Theme bar/drawer/rail container আগের design-ই (v=2026.12.16r) */
+#appRail button.ri:not(.rail-brand),.gn-ico,.gn-ico.gi{background:transparent!important;border:0!important;box-shadow:none!important;outline:none!important}
+#appRail button.ri.active,.gn-item.active .gn-ico.gi{background:transparent!important;border:0!important;box-shadow:none!important}
+.guide-glow{box-shadow:none!important;filter:drop-shadow(0 0 6px rgba(250,204,21,.9))}

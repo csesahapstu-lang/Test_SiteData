@@ -30,6 +30,10 @@
   }
   /* quota হিসাব (simulation/report-এর জন্য): users জন, প্রত্যেকে দিনে
      posts টা পাঠায়, opens বার ব্লগ খোলে, প্রতিবার page টা message পড়ে */
+  function filterNames(names, q) {
+    q = String(q || '').toLowerCase();
+    return (names || []).filter(function (n) { return n && n.toLowerCase().indexOf(q) >= 0; }).slice(0, 8);
+  }
   function quotaModel(users, posts, opens, page) {
     page = page || PAGE;
     var writes = users * posts;
@@ -40,7 +44,7 @@
 
   if (typeof document === 'undefined') {
     if (typeof module !== 'undefined' && module.exports) {
-      module.exports = { bn: bn, esc: esc, cleanText: cleanText, timeText: timeText, leftText: leftText, quotaModel: quotaModel, PAGE: PAGE, MAXLEN: MAXLEN };
+      module.exports = { bn: bn, esc: esc, cleanText: cleanText, timeText: timeText, leftText: leftText, quotaModel: quotaModel, filterNames: filterNames, PAGE: PAGE, MAXLEN: MAXLEN };
     }
     return;
   }
@@ -83,6 +87,14 @@
     var list = (window.ITQA_ADMINS || []).map(function (x) { return String(x).toLowerCase(); });
     return !!(C && C.email && list.indexOf(String(C.email).toLowerCase()) >= 0);
   }
+  /* নাম না থাকা পুরনো লেখাতেও নাম দেখাবে — Anonymous + uid-র ছোট অংশ,
+     যাতে mention করা যায় (full Gmail কখনো নয়) */
+  function displayName(m) {
+    var n = (profiles[m.uid] && profiles[m.uid].name) || m.name || '';
+    n = String(n).replace(/\s+/g, ' ').trim();
+    if (!n || n === 'পরীক্ষার্থী') n = 'Anonymous ' + String(m.uid || '').slice(0, 4);
+    return n.slice(0, 30);
+  }
   function myName() {
     var P = window.ITQA_PROFILE;
     var n = P && P.examName ? String(P.examName() || '') : '';
@@ -115,7 +127,7 @@
     var out = esc(text);
     var names = [];
     msgs.concat(older).forEach(function (m) {
-      var n = (profiles[m.uid] && profiles[m.uid].name) || m.name;
+      var n = displayName(m);
       if (n && names.indexOf(n) < 0) names.push(n);
     });
     names.sort(function (a, b) { return b.length - a.length; });
@@ -126,7 +138,7 @@
   }
   function msgHTML(m) {
     var C = cloud(), p = profiles[m.uid] || {};
-    var name = p.name || m.name || 'পরীক্ষার্থী';
+    var name = displayName(m);
     var P = window.ITQA_PRESENCE;
     var ava = P ? P.avatarHTML(name, p.photo || '', p.lastActive || 0)
                 : '<span class="pres-ava">' + esc(name.charAt(0).toUpperCase()) + '</span>';
@@ -263,34 +275,61 @@
     }).catch(function () { loadingOlder = false; err = 'আরো পুরনো লেখা আনা যায়নি।'; render(true); });
   }
 
-  var mSel = 0, mItems = [], seenIds = null;
+  var mSel = 0, mItems = [], seenIds = null, dirNames = null, dirLoading = false;
+  /* @mention সাজেশনের উৎস: সাম্প্রতিক লেখক + cache করা profile +
+     নিজের নাম + (প্রথম @-এ একবার) publicProfiles থেকে সর্বোচ্চ
+     ৩০ জন user — session-এ cache, তাই বারবার read খরচ হয় না।
+     আগে শুধু সাম্প্রতিক লেখক ছিল বলে ব্লগ খালি/নিজের লেখা
+     থাকলেই সাজেশন আসত না। */
   function mentionNames() {
-    var seen = {}, out = [], me = myName();
-    msgs.concat(older).forEach(function (m) {
-      var n = (profiles[m.uid] && profiles[m.uid].name) || m.name;
-      if (n && n !== me && !seen[n]) { seen[n] = 1; out.push(n); }
-    });
-    return out.slice(0, 40);
+    var seen = {}, out = [];
+    function add(n) {
+      n = String(n || '').replace(/\s+/g, ' ').trim().slice(0, 30);
+      if (n && n !== 'পরীক্ষার্থী' && !seen[n]) { seen[n] = 1; out.push(n); }
+    }
+    msgs.concat(older).forEach(function (m) { add(displayName(m)); });
+    Object.keys(profiles).forEach(function (u) { add(profiles[u] && profiles[u].name); });
+    (dirNames || []).forEach(add);
+    add(myName());
+    return out.slice(0, 60);
+  }
+  function ensureDirectory() {
+    var C = cloud();
+    if (!C || dirNames || dirLoading) return;
+    dirLoading = true;
+    var F = C.M.fs;
+    F.getDocs(F.query(F.collection(C.fdb, 'publicProfiles'), F.limit(30))).then(function (snap) {
+      dirNames = [];
+      snap.forEach(function (d) {
+        var x = d.data() || {};
+        var n = String(x.name || '').replace(/\s+/g, ' ').trim().slice(0, 30);
+        if (n.length >= 2) dirNames.push(n);
+        if (!profiles[d.id]) profiles[d.id] = { name: n, photo: x.photo || '', lastActive: x.lastActive || 0, badges: x.badges };
+      });
+      dirLoading = false;
+      if (ov) showMention();
+    }).catch(function () { dirLoading = false; dirNames = []; if (ov) showMention(); });
   }
   function mentionQuery(ta) {
     var upto = ta.value.slice(0, ta.selectionStart);
-    var m = upto.match(/@([^@\s]{0,30})$/);
-    return m ? { q: m[1], start: upto.length - m[0].length } : null;
+    var m = upto.match(/(?:^|\s)@([\p{L}\p{M}\p{N}._-]*(?: [\p{L}\p{M}\p{N}._-]+)*)$/u);
+    return m ? { q: m[1], start: upto.length - m[1].length - 1 } : null;
   }
   function hideMention() { var d = ov && ov.querySelector('.mdd'); if (d) d.remove(); mItems = []; }
   function showMention() {
+    if (!ov) return;
     var ta = ov.querySelector('#blogText'); var mq = mentionQuery(ta);
     hideMention();
     if (!mq) return;
-    var q = mq.q.toLowerCase();
-    mItems = mentionNames().filter(function (n) { return n.toLowerCase().indexOf(q) >= 0; }).slice(0, 8);
-    if (!mItems.length) return;
+    ensureDirectory();
+    mItems = filterNames(mentionNames(), mq.q);
     mSel = 0;
+    var me = myName();
     var d = document.createElement('div'); d.className = 'mdd';
-    d.innerHTML = mItems.map(function (n, i) {
-      return '<button type="button" data-mi="' + i + '" class="' + (i === 0 ? 'on' : '') + '">@' + esc(n) + '</button>';
-    }).join('');
-    d.addEventListener('mousedown', function (e) {
+    d.innerHTML = mItems.length ? mItems.map(function (n, i) {
+      return '<button type="button" data-mi="' + i + '" class="' + (i === 0 ? 'on' : '') + '">@' + esc(n) + (n === me ? ' <span style="color:var(--mut)">(আপনি)</span>' : '') + '</button>';
+    }).join('') : '<button type="button" disabled style="color:var(--mut)">' + (dirLoading ? 'নাম খোঁজা হচ্ছে…' : 'কোনো user পাওয়া যায়নি') + '</button>';
+    d.addEventListener('pointerdown', function (e) {
       var b = e.target.closest('[data-mi]'); if (!b) return;
       e.preventDefault(); pickMention(+b.getAttribute('data-mi'));
     });
@@ -306,7 +345,7 @@
   }
   function notifyMention(m) {
     var t = document.createElement('div');
-    t.textContent = '🔔 ' + (m.name || 'কেউ') + ' ব্লগে আপনাকে mention করেছেন';
+    t.textContent = '🔔 ' + displayName(m) + ' ব্লগে আপনাকে mention করেছেন';
     t.style.cssText = 'position:fixed;left:50%;top:calc(16px + env(safe-area-inset-top,0px));transform:translateX(-50%);background:rgba(20,20,25,.94);color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;z-index:2147483000;max-width:90vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.35)';
     document.body.appendChild(t);
     setTimeout(function () { t.remove(); }, 4500);
@@ -355,7 +394,7 @@
       '<div class="ch"><b>✍️ ব্লগ</b><button type="button" id="blogX" aria-label="বন্ধ করুন">✕</button></div>' +
       '<p class="sub">সবার আলোচনার জায়গা — শুধু লেখা, ছবি/ফাইল নয়। প্রতিটা লেখা <b>২৪ ঘণ্টা</b> পর নিজে থেকে মুছে যায়। অন্যরা শুধু আপনার নাম ও ছবি দেখবেন, Gmail নয়।</p>' +
       '<div class="list"></div>' +
-      '<div class="comp"><textarea id="blogText" maxlength="' + MAXLEN + '" placeholder="কিছু লিখুন… @ দিলে কাউকে mention করতে পারবেন (সর্বোচ্চ ' + bn(MAXLEN) + ' অক্ষর)"></textarea>' +
+      '<div class="comp"><textarea id="blogText" maxlength="' + MAXLEN + '" placeholder="কিছু লিখুন… @ দিলে কাউকে mention করতে পারবেন (সর্বোচ্চ  (সর্বোচ্চ ' + bn(MAXLEN) + ' অক্ষর)"></textarea>' +
       '<div class="crow"><span class="cnt" id="blogCnt"></span>' +
       '<button type="button" class="send" id="blogSend">পাঠান</button></div></div>';
     document.body.appendChild(ov);

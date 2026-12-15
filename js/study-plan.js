@@ -55,9 +55,14 @@
   }
   function cleanPlan(p) {
     if (!p || typeof p !== 'object') return null;
-    var days = Math.min(7, Math.max(1, +p.days || 1));
+    var kind = p.kind === 'circular' ? 'circular' : '';
+    var days = Math.min(kind ? 180 : 7, Math.max(1, +p.days || 1));
     return {
-      id: String(p.id || ''), title: String(p.title || 'স্টাডি প্ল্যান').slice(0, 60),
+      id: String(p.id || ''), title: String(p.title || 'স্টাডি প্ল্যান').slice(0, 80),
+      kind: kind, srcId: String(p.srcId || '').slice(0, 80),
+      srcDate: /^\d{4}-\d{2}-\d{2}$/.test(p.srcDate || '') ? p.srcDate : '',
+      srcLabel: String(p.srcLabel || '').slice(0, 40),
+      srcLink: /^https:\/\//.test(p.srcLink || '') ? String(p.srcLink).slice(0, 500) : '',
       startDate: /^\d{4}-\d{2}-\d{2}$/.test(p.startDate || '') ? p.startDate : dateStr(new Date()),
       days: days, remindMin: [0, 5, 10, 15, 30].indexOf(+p.remindMin) >= 0 ? +p.remindMin : 10,
       targets: (Array.isArray(p.targets) ? p.targets : []).slice(0, 200).map(function (t) {
@@ -65,11 +70,87 @@
           date: /^\d{4}-\d{2}-\d{2}$/.test(t.date || '') ? t.date : dateStr(new Date()),
           time: /^\d{2}:\d{2}$/.test(t.time || '') ? t.time : '09:00',
           durMin: Math.min(600, Math.max(5, +t.durMin || 30)),
-          amount: String(t.amount || '').slice(0, 40), done: !!t.done, failed: !!t.failed };
+          amount: String(t.amount || '').slice(0, 60), done: !!t.done, failed: !!t.failed };
       }).filter(function (t) { return t.id && t.title; })
     };
   }
 
+
+
+  /* ---------- সার্কুলার থেকে প্ল্যান ----------
+     circulars.json-এর পরীক্ষা/সার্কুলার বেছে নিলে আজ থেকে ওই তারিখ
+     পর্যন্ত countdown প্ল্যান: ৩০ দিনের মধ্যে হলে প্রতিদিনের টার্গেট,
+     বেশি হলে সাপ্তাহিক milestone + শেষ ৭ দিন প্রতিদিন। Topic ঘূর্ণন
+     দুর্বলতা রাডারের ওজন অনুযায়ী (দুর্বল topic বেশি বার)। তৈরি
+     টার্গেটগুলো সাধারণ প্ল্যানেরই টার্গেট — edit/reminder/ফেইল সবই
+     একই নিয়মে চলবে। পরীক্ষার তারিখ না থাকলে (সার্কুলার) আবেদনের
+     শেষ তারিখ ধরা হয় এবং সেটা পরিষ্কার লিখে দেওয়া হয়। */
+  function dayDiff(a, b) {
+    var pa = String(a).split('-'), pb = String(b).split('-');
+    return Math.round((new Date(+pb[0], +pb[1] - 1, +pb[2]) - new Date(+pa[0], +pa[1] - 1, +pa[2])) / 86400000);
+  }
+  var CIRC_TYPES = { circular: 'সার্কুলার', exam: 'পরীক্ষা', viva: 'ভাইভা', admit: 'অ্যাডমিট কার্ড' };
+  function circDateLabel(it) {
+    return it && it.type === 'circular' ? 'আবেদনের শেষ তারিখ (পরীক্ষার তারিখ এখনো জানা নেই)'
+      : it && it.type === 'admit' ? 'অ্যাডমিট কার্ডের শেষ তারিখ' : 'পরীক্ষার তারিখ';
+  }
+  /* কোন কোন তারিখে টার্গেট বসবে: [{date, kind:'daily'|'weekly'|'final'|'day'}] */
+  function circSchedule(today, target) {
+    var left = dayDiff(today, target);
+    if (left < 0) return [];
+    var out = [];
+    if (left <= 30) {
+      for (var i = 0; i < left; i++) out.push({ date: addDays(today, i), kind: i >= left - 7 ? 'final' : 'daily' });
+    } else {
+      for (var w = 0; w < left - 7; w += 7) out.push({ date: addDays(today, w), kind: 'weekly' });
+      for (var f = left - 7; f < left; f++) out.push({ date: addDays(today, f), kind: 'final' });
+    }
+    out.push({ date: target, kind: 'day' });
+    return out;
+  }
+  var DEFAULT_TOPICS = ['ডেটাবেস', 'প্রোগ্রামিং', 'অপারেটিং সিস্টেম', 'নেটওয়ার্কিং', 'ডেটা স্ট্রাকচার', 'অ্যালগরিদম', 'ওয়েব টেকনোলজি', 'সাইবার সিকিউরিটি'];
+  /* topics: [{name, weight}] — ওজন অনুযায়ী ঘূর্ণন তালিকা */
+  function weightedRotation(topics) {
+    var list = (topics && topics.length ? topics : DEFAULT_TOPICS.map(function (n) { return { name: n, weight: 1 }; }))
+      .filter(function (t) { return t && t.name; }).slice(0, 14);
+    if (!list.length) list = DEFAULT_TOPICS.map(function (n) { return { name: n, weight: 1 }; });
+    var rot = [];
+    list.forEach(function (t) {
+      var w = Math.min(3, Math.max(1, Math.round(+t.weight || 1)));
+      for (var i = 0; i < w; i++) rot.push(t.name);
+    });
+    return rot;
+  }
+  function buildCircularTargets(item, today, topics, opt) {
+    opt = opt || {};
+    var time = /^\d{2}:\d{2}$/.test(opt.time || '') ? opt.time : '09:00';
+    var dur = Math.min(240, Math.max(15, +opt.durMin || 60));
+    var rot = weightedRotation(topics);
+    var sched = circSchedule(today, item.date);
+    var isCirc = item.type === 'circular';
+    return sched.map(function (s, i) {
+      var topic = rot[i % rot.length];
+      var left = dayDiff(s.date, item.date);
+      var title, amount, d = dur;
+      if (s.kind === 'day') {
+        title = isCirc ? '📝 আবেদন শেষ দিন — আবেদন জমা নিশ্চিত করুন' : '🎯 আজই পরীক্ষা — হালকা রিভিশন ও প্রস্তুতি';
+        amount = isCirc ? 'official link-এ আবেদন যাচাই' : 'অ্যাডমিট কার্ড + প্রয়োজনীয় কাগজ';
+        d = 30;
+      } else if (s.kind === 'weekly') {
+        title = '📚 সাপ্তাহিক milestone: ' + topic;
+        amount = 'এই সপ্তাহে ' + topic + ' শেষ করুন · ১০০ MCQ';
+        d = Math.min(240, dur * 2);
+      } else if (s.kind === 'final') {
+        title = (i % 2 ? '🧪 মক টেস্ট + ভুল ঝালাই' : '🔁 শেষ রিভিশন: ' + topic);
+        amount = i % 2 ? '১টা পূর্ণ মক টেস্ট' : '৫০টা MCQ + Next Read';
+      } else {
+        title = topic + ' পড়া + MCQ';
+        amount = '৫০টা MCQ';
+      }
+      return { title: title.slice(0, 80), date: s.date, time: time, durMin: d,
+        amount: (amount + ' · আর ' + bn(left) + ' দিন বাকি').slice(0, 60) };
+    });
+  }
 
   /* ---------- মুড-ভিত্তিক প্ল্যান: "আজ মন কেমন?" ----------
      ড্রপডাউনে ১০ ধরনের মনের অবস্থা; মুড অনুযায়ী ২–৪ ধাপের সেশন
@@ -130,7 +211,7 @@
 
   if (typeof document === 'undefined') {
     if (typeof module !== 'undefined' && module.exports) {
-      module.exports = { bn: bn, addDays: addDays, startTs: startTs, endTs: endTs, statusOf: statusOf, summary: summary, reminderDue: reminderDue, cleanPlan: cleanPlan, MOODS: MOODS, moodById: moodById, cleanMood: cleanMood };
+      module.exports = { bn: bn, addDays: addDays, startTs: startTs, endTs: endTs, statusOf: statusOf, summary: summary, reminderDue: reminderDue, cleanPlan: cleanPlan, dayDiff: dayDiff, circSchedule: circSchedule, circDateLabel: circDateLabel, weightedRotation: weightedRotation, buildCircularTargets: buildCircularTargets, MOODS: MOODS, moodById: moodById, cleanMood: cleanMood };
     }
     return;
   }
@@ -334,6 +415,70 @@
     if (!clickGo(go)) clickGo('home');
   }
 
+
+  /* ---------- সার্কুলার থেকে প্ল্যান (UI) ---------- */
+  var circState = { items: null, loading: false, err: '', pick: '' };
+  function loadCirc() {
+    if (circState.items || circState.loading) return;
+    circState.loading = true;
+    var d = new Date(), v = '' + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate());
+    fetch('circulars.json?v=' + v).then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (data) {
+        var today = dateStr(new Date());
+        circState.items = (Array.isArray(data.items) ? data.items : [])
+          .filter(function (x) { return x && CIRC_TYPES[x.type] && /^\d{4}-\d{2}-\d{2}$/.test(x.date || '') && x.date >= today; })
+          .sort(function (a, b) { return (b.it - a.it) || (a.date < b.date ? -1 : 1); })
+          .slice(0, 60);
+        circState.loading = false;
+        if (ov) render(true);
+      })
+      .catch(function () { circState.loading = false; circState.err = 'সার্কুলার আনা যায়নি। ইন্টারনেট দেখে আবার খুলুন।'; if (ov) render(true); });
+  }
+  /* রাডার data থাকলে দুর্বল topic-এ বেশি ওজন, না থাকলে default topic */
+  function radarTopics() {
+    try {
+      if (window.WeaknessRadar && typeof MCQ_DB !== 'undefined' && MCQ_DB.length) {
+        var done = {}, nr = {};
+        try { done = JSON.parse(localStorage.getItem('itqa_mcqdone') || '{}'); } catch (e) {}
+        try { nr = JSON.parse(localStorage.getItem('itqa_nr') || '{}'); } catch (e) {}
+        var topics = window.WeaknessRadar.compute(MCQ_DB, done, nr);
+        var att = topics.reduce(function (a, t) { return a + t.attempted; }, 0);
+        if (att >= 5) return topics.slice(0, 10).map(function (t) {
+          return { name: t.name, weight: t.level === 'weak' ? 3 : t.level === 'medium' ? 2 : 1 };
+        });
+      }
+    } catch (e) {}
+    return null;
+  }
+  function circHTML() {
+    loadCirc();
+    var h = '<div class="card"><h3>📢 সার্কুলার থেকে প্ল্যান</h3>' +
+      '<p class="sub" style="margin:0 0 4px">সাম্প্রতিক সার্কুলার/পরীক্ষা থেকে একটা বেছে নিন — আজ থেকে ওই তারিখ পর্যন্ত countdown প্ল্যান নিজে তৈরি হয়ে যাবে। ৩০ দিনের মধ্যে হলে প্রতিদিনের টার্গেট, বেশি হলে সাপ্তাহিক milestone + শেষ ৭ দিন প্রতিদিন। দুর্বল topic (রাডার অনুযায়ী) বেশি বার আসবে। টার্গেটগুলো পরে বদলানো যাবে, রিমাইন্ডার আর ❌ ফেইল marking আগের নিয়মেই চলবে।</p>';
+    if (circState.err) return h + '<p class="sub">' + esc(circState.err) + '</p></div>';
+    if (!circState.items) return h + '<p class="sub">সার্কুলার লোড হচ্ছে…</p></div>';
+    if (!circState.items.length) return h + '<p class="sub">এখন সামনে কোনো সার্কুলার/পরীক্ষার তারিখ নেই। নতুন এলে এখানেই দেখা যাবে।</p></div>';
+    if (!circState.items.some(function (x) { return x.id === circState.pick; })) circState.pick = circState.items[0].id;
+    var it = circState.items.filter(function (x) { return x.id === circState.pick; })[0];
+    var left = dayDiff(dateStr(new Date()), it.date);
+    h += '<label>সার্কুলার / পরীক্ষা বেছে নিন</label><select id="circPick">' +
+      circState.items.map(function (x) {
+        var l = dayDiff(dateStr(new Date()), x.date);
+        return '<option value="' + esc(x.id) + '"' + (x.id === circState.pick ? ' selected' : '') + '>' +
+          (x.it ? '💻 ' : '') + esc(CIRC_TYPES[x.type]) + ' · ' + esc(x.title.slice(0, 60)) + ' — আর ' + bn(l) + ' দিন</option>';
+      }).join('') + '</select>' +
+      '<p class="sub" style="margin:8px 0 0"><b>' + esc(it.title) + '</b>' + (it.org ? ' · ' + esc(it.org) : '') +
+      '<br>' + esc(circDateLabel(it)) + ': <b>' + bn(it.date) + '</b> · আর <b>' + bn(left) + ' দিন</b> বাকি' +
+      (left > 30 ? ' · সাপ্তাহিক milestone + শেষ ৭ দিন daily' : ' · প্রতিদিনের টার্গেট') +
+      (radarTopics() ? '<br>🎯 দুর্বল topic বেশি বার আসবে (রাডার অনুযায়ী)।' : '<br>Topic ঘূর্ণন সাধারণ ICT topic দিয়ে হবে (রাডারে data জমলে দুর্বল topic বেশি আসবে)।') + '</p>' +
+      '<div class="grid"><div><label>প্রতিদিন শুরুর সময়</label><input id="circTime" type="time" value="09:00"></div>' +
+      '<div><label>প্রতিদিন কতক্ষণ (মিনিট)</label><input id="circDur" type="number" min="15" max="240" step="15" value="60"></div></div>' +
+      '<label>রিমাইন্ডার কত মিনিট আগে</label><select id="circRemind">' +
+      [5, 10, 15, 30].map(function (m) { return '<option value="' + m + '"' + (m === 10 ? ' selected' : '') + '>' + bn(m) + ' মিনিট আগে</option>'; }).join('') +
+      '</select>' +
+      '<div class="row"><button type="button" class="pri" id="circCreate">📢 এই সার্কুলার থেকে প্ল্যান বানান</button></div></div>';
+    return h;
+  }
+
   function render(keepScroll) {
     if (!ov) return;
     var st = ov.scrollTop;
@@ -341,6 +486,7 @@
     var h = '<div class="ch"><b>🗓️ স্টাডি প্ল্যান</b><button type="button" id="planX" aria-label="বন্ধ করুন">✕</button></div>' +
       '<p class="sub">১ থেকে ৭ দিনের প্ল্যান বানান, প্রতিদিনের টার্গেটে সময় বসান। সময়ের আগে ভাসমান রিমাইন্ডার আসবে (সাইট/অ্যাপ খোলা থাকলে)। সময় পেরিয়ে গেলে টার্গেট <b>❌ ফেইল</b> marked হয়ে history-তে থেকে যাবে।</p>';
     h += moodHTML(o);
+    h += circHTML();
     /* নতুন প্ল্যান */
     h += '<div class="card"><h3>➕ নতুন প্ল্যান</h3>' +
       '<label>প্ল্যানের নাম</label><input id="npTitle" maxlength="60" placeholder="যেমন: ৭ দিনের ICT রিভিশন">' +
@@ -367,6 +513,8 @@
       h += '<div class="card"><h3>' + esc(p.title) + '</h3>' +
         '<div class="mt" style="color:var(--mut);font-size:13px;line-height:1.7">' +
         bn(p.startDate) + ' থেকে ' + bn(addDays(p.startDate, p.days - 1)) + ' · ' + bn(p.days) + ' দিন · রিমাইন্ডার ' + bn(p.remindMin) + ' মিনিট আগে<br>' +
+        (p.kind === 'circular' && p.srcDate ? '📢 ' + esc(p.srcLabel) + ': <b>' + bn(p.srcDate) + '</b> · আর <b>' + bn(Math.max(0, dayDiff(dateStr(new Date()), p.srcDate))) + ' দিন</b> বাকি' +
+          (p.srcLink ? ' · <a href="' + esc(p.srcLink) + '" target="_blank" rel="noopener noreferrer">official notice ↗</a>' : '') + '<br>' : '') +
         'মোট টার্গেট ' + bn(s.total) + ' · ✅ ' + bn(s.done) + ' · ❌ ' + bn(s.failed) + ' · ▶ ' + bn(s.running) + ' · ⏳ ' + bn(s.upcoming) +
         (s.done + s.failed ? ' · সাফল্য <b>' + bn(s.pct) + '%</b>' : '') + '</div>' +
         '<div class="row"><button type="button" id="planDel">🗑 এই প্ল্যান মুছুন</button></div></div>';
@@ -385,7 +533,9 @@
         var ds = addDays(p.startDate, d);
         var dayT = p.targets.filter(function (t) { return t.date === ds; })
           .sort(function (a, b) { return startTs(a) - startTs(b); });
-        h += '<div class="dayh">দিন ' + bn(d + 1) + ' · ' + bn(ds) + (ds === dateStr(new Date()) ? ' (আজ)' : '') + '</div>';
+        if (p.days > 14 && !dayT.length) continue; /* লম্বা countdown প্ল্যানে শুধু টার্গেটের দিন */
+        h += '<div class="dayh">দিন ' + bn(d + 1) + ' · ' + bn(ds) + (ds === dateStr(new Date()) ? ' (আজ)' : '') +
+          (p.kind === 'circular' && p.srcDate ? ' · আর ' + bn(Math.max(0, dayDiff(ds, p.srcDate))) + ' দিন বাকি' : '') + '</div>';
         h += dayT.length ? dayT.map(function (t) { return targetHTML(p, t); }).join('')
           : '<div class="sub">এই দিনে কোনো টার্গেট নেই।</div>';
       }
@@ -430,6 +580,25 @@
     var notif = ov.querySelector('#planNotif');
     if (notif) notif.onclick = function () {
       if (window.Notification) Notification.requestPermission().then(function () { render(true); });
+    };
+    var circPick = ov.querySelector('#circPick');
+    if (circPick) circPick.onchange = function () { circState.pick = circPick.value; render(true); };
+    var circCreate = ov.querySelector('#circCreate');
+    if (circCreate) circCreate.onclick = function () {
+      var it = (circState.items || []).filter(function (x) { return x.id === circState.pick; })[0];
+      if (!it) return;
+      var today = dateStr(new Date());
+      var existing = o.plans.filter(function (x) { return x.srcId && x.srcId === it.id; })[0];
+      if (existing && !window.confirm('এই সার্কুলারের প্ল্যান আগেই আছে। আরেকটা বানাবেন?')) { o.activeId = existing.id; save(o); render(false); return; }
+      var targets = buildCircularTargets(it, today, radarTopics(), {
+        time: ov.querySelector('#circTime').value, durMin: +ov.querySelector('#circDur').value
+      }).map(function (t) { return Object.assign({ id: uid(), done: false, failed: false }, t); });
+      var np = cleanPlan({ id: uid(), kind: 'circular', srcId: it.id, srcDate: it.date,
+        srcLabel: circDateLabel(it), srcLink: it.link,
+        title: '📢 ' + it.title, startDate: today,
+        days: Math.min(180, dayDiff(today, it.date) + 1),
+        remindMin: +ov.querySelector('#circRemind').value, targets: targets });
+      o.plans.unshift(np); o.activeId = np.id; save(o); render(false);
     };
     ov.querySelector('#npCreate').onclick = function () {
       var title = ov.querySelector('#npTitle').value.trim() || 'স্টাডি প্ল্যান';

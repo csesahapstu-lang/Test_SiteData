@@ -15,7 +15,7 @@
 (function () {
   'use strict';
   var LS_KEY = 'turingProfile_v1';   // itqa_* নয়, তাই cloud sync-এ আবার ওঠে না
-  var prof = { uid: '', name: '', photo: '', email: '', loaded: false };
+  var prof = { uid: '', name: '', photo: '', email: '', loaded: false, auto: false };
 
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>\"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -27,6 +27,13 @@
     var p = String(email || '').split('@')[0].replace(/[._\-+]+/g, ' ').replace(/[^A-Za-z\u0980-\u09FF ]/g, '').replace(/\s+/g, ' ').trim();
     p = p.split(' ').filter(Boolean).map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1); }).join(' ').slice(0, 30).trim();
     return p.length >= 2 ? p : 'পরীক্ষার্থী';
+  }
+  /* নাম set না থাকলে Gmail-এর prefix থেকে automatic নাম (পরে edit করা যাবে);
+     prefix থেকে নাম না হলে Anonymous + uid-র ছোট অংশ, যাতে mention কাজ করে */
+  function autoName(email, uid) {
+    var n = fallbackName(email);
+    if (n === 'পরীক্ষার্থী') n = 'Anonymous ' + String(uid || '').slice(0, 4);
+    return cleanName(n);
   }
   function examName() {
     var n = cleanName(prof.name);
@@ -136,6 +143,7 @@
         '<label class="o up-file">📷 ছবি যোগ / বদলান<input id="upPhoto" type="file" accept="image/*" hidden></label>' +
         '<button type="button" class="o dg" id="upPhotoDel" hidden>ছবি মুছুন</button>' +
       '</div>' +
+      '<div class="up-msg" id="upAuto" hidden>ℹ️ এই নামটা আপনার Gmail থেকে automatic বসানো হয়েছে — চাইলে উপরে বদলে নাম সেভ করুন।</div>' +
       '<div class="up-msg" id="upMsg" role="status"></div>';
     host.appendChild(d);
     $('upSave').onclick = saveName;
@@ -161,6 +169,7 @@
     var inp = $('upName');
     if (document.activeElement !== inp) inp.value = prof.name || '';
     $('upPhotoDel').hidden = !prof.photo;
+    var au = $('upAuto'); if (au) au.hidden = !prof.auto;
   }
 
   /* ---------------- save: name / photo ---------------- */
@@ -251,9 +260,13 @@
       if (!prof.name) {
         try {
           var legacy = cleanName(localStorage.getItem('itqa_daily_name'));
-          if (legacy.length >= 2) { prof.name = legacy; saveProfile({ name: legacy }); }
+          if (legacy.length >= 2) prof.name = legacy;
         } catch (e) {}
       }
+      /* নাম একদম না থাকলে Gmail মিলিয়ে automatic নাম বসিয়ে save —
+         ব্লগ/mention/dashboard-এ নাম দেখাবে, পরে Account panel থেকে edit করা যাবে */
+      if (!prof.name) { prof.name = autoName(prof.email || C.email, C.uid); prof.auto = true; }
+      if (prof.name && cleanName(x.name) !== prof.name) saveProfile({ name: prof.name });
       prof.loaded = true; cacheSave(); render(); announce(); startBeat(); beat(false);
     } catch (e) { /* অফলাইন/ভুল হলে cache-এর নাম/ছবিই চলবে */ render(); }
   }
@@ -262,7 +275,7 @@
     get name() { return prof.name; },
     get photo() { return prof.photo; },
     get email() { return prof.email; },
-    examName: examName,
+    examName: examName, autoName: autoName,
     refresh: load
   };
   window.addEventListener('itqa-auth', function () { prof.loaded = false; loadingUid = ''; load(); });
