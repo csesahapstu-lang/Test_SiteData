@@ -36,7 +36,7 @@
 
   var st = { armed: false, uid: null, email: '', status: 'idle', offline: false };
   var lastPushed = {};   // key -> শেষ পাঠানো মান
-  var remoteN = {};      // key -> রিমোটে কয়টি chunk আছে
+  var remoteN = (META.rn && typeof META.rn === 'object') ? META.rn : {};   // key -> রিমোটে কয়টি chunk আছে (pull বাদ গেলেও মনে থাকে)
   var lastRemote = {};   // key -> { v, t } (শেষ pull-এর ক্লাউড অবস্থা)
   var DAYMS = 864e5;
   var mig = { cands: [], busy: false, serving: false, recv: null, unsub: null };
@@ -103,6 +103,25 @@
   /* ---------------- Firebase handles (লোড হলে ভরে) ---------------- */
   var M = null, auth = null, fdb = null;
   function col() { return M.fs.collection(fdb, 'users', st.uid, 'data'); }
+  /* ---- read বাঁচানো: পুরো collection-এ real-time listener নয়, একটা ছোট meta doc ----
+     data বদলালে meta-র t বদলায়; অন্য ডিভাইস শুধু এই ১টা doc শোনে (১ read),
+     আর login-এ meta না বদলালে পুরো collection pull-ই হয় না। */
+  function syncMetaRef() { return M.fs.doc(fdb, 'users', st.uid, 'meta', 'sync'); }
+  var bumpTmr = null, bumpDev = null, pendingMetaKeys = {};
+  /* meta doc-এ প্রতিটি key-র {t,n,del} তালিকা (manifest) থাকে, যাতে অন্য
+     ডিভাইস শুধু বদলানো key-টুকুই টানে, পুরো collection নয়। */
+  function bumpSyncMeta(dev, key, entry) {
+    bumpDev = dev || DEV;
+    if (key && entry) pendingMetaKeys[key] = entry;
+    clearTimeout(bumpTmr);
+    bumpTmr = setTimeout(function () {
+      if (!M || !st.uid || st.offline) return;
+      var t = Date.now(); META.metaT = t; saveMeta();
+      var payload = { t: t, dev: bumpDev };
+      if (Object.keys(pendingMetaKeys).length) { payload.keys = pendingMetaKeys; pendingMetaKeys = {}; }
+      M.fs.setDoc(syncMetaRef(), payload, { merge: true }).catch(function () {});
+    }, 1500);
+  }
   /* অ্যাক্টিভিটি লগ + ইউজার প্রোফাইল (অ্যাডমিন প্যানেলের জন্য) */
   function logEv(ev, d) {
     try {
@@ -170,12 +189,16 @@
     for (i = parts.length; i < (remoteN[k] || 1); i++) b.delete(M.fs.doc(fdb, 'users', st.uid, 'data', base + '~' + i));
     await b.commit();
     remoteN[k] = parts.length; (META.base = META.base || {})[k] = t;
+    if (t > (META.pullT || 0)) META.pullT = t;
+    bumpSyncMeta(devOver || DEV, k, { t: t, n: parts.length, dev: devOver || DEV });
   }
   async function delRemote(k) {
     var base = encKey(k), b = M.fs.writeBatch(fdb), n = Math.max(remoteN[k] || 1, 1), i;
     for (i = 0; i < n; i++) b.delete(M.fs.doc(fdb, 'users', st.uid, 'data', i ? base + '~' + i : base));
     await b.commit();
     delete remoteN[k];
+    var t = Date.now(); (META.base = META.base || {})[k] = t;
+    bumpSyncMeta(DEV, k, { t: t, n: 0, del: 1, dev: DEV });
   }
   var CONF = {};
   function jparse(v) { try { return JSON.parse(v); } catch (e) { return null; } }
@@ -268,34 +291,105 @@
   }
 
   /* ---------------- pull (ক্লাউড → লোকাল) ---------------- */
-  async function pull() {
-    var snap = await M.fs.getDocs(col());
-    var parts = {};
-    snap.forEach(function (d) {
-      var x = d.data(); if (!x || typeof x.k !== 'string') return;
-      var p = parts[x.k] || (parts[x.k] = { n: x.n || 1, t: 0, c: {} });
-      p.c[x.i || 0] = x.v; p.n = x.n || 1; if ((x.t || 0) > p.t) p.t = x.t; p.dev = x.dev;
-    });
-    var remote = {}; remoteN = {};
-    Object.keys(parts).forEach(function (k) {
-      var p = parts[k], s = '', ok = true, i;
-      for (i = 0; i < p.n; i++) { if (typeof p.c[i] !== 'string') { ok = false; break; } s += p.c[i]; }
-      remoteN[k] = p.n;
-      if (ok && syncable(k)) remote[k] = { v: s, t: p.t, dev: p.dev };
-    });
-
-    lastRemote = remote;
-    if (META.uid && META.uid !== st.uid) {         // অন্য অ্যাকাউন্টের ডেটা এই ডিভাইসে থাকলে মুছে ফেলা
-      wipeLocal(); META = { uid: null, mod: {}, dirty: {}, del: {} }; lastPushed = {};
+  /* একটা key-র সব chunk doc-id দিয়ে আনা (শুধু বদলানো key-র জন্য) */
+  async function fetchKey(k, n) {
+    var base = encKey(k), v = '', i, d, x = null;
+    for (i = 0; i < Math.max(n || 1, 1); i++) {
+      d = await M.fs.getDoc(M.fs.doc(fdb, 'users', st.uid, 'data', i ? base + '~' + i : base));
+      if (!d.exists()) return null;
+      x = d.data(); if (typeof x.v !== 'string') return null;
+      v += x.v;
+      if (i === 0 && (x.n || 1) !== (n || 1)) n = x.n || 1;
     }
-    var first = !META.uid, changed = false;
+    return { v: v, t: x.t, dev: x.dev, n: n || 1 };
+  }
+
+  async function pull(force) {
+    var metaT = 0, manifest = null;
+    try {
+      var ms = await M.fs.getDoc(syncMetaRef());
+      if (ms.exists()) { var md = ms.data() || {}; metaT = +md.t || 0; if (md.keys && typeof md.keys === 'object') manifest = md.keys; }
+    } catch (e) {}
+    META.base = META.base || {};
+    var baseMax = 0; Object.keys(META.base).forEach(function (k) { if (META.base[k] > baseMax) baseMax = META.base[k]; });
+    if (!META.pullT && baseMax) META.pullT = baseMax;
+    /* কিছু বদলায়নি + শেষ যাচাই ২৪ ঘণ্টার মধ্যে: শুধু ওই ১টা meta read-ই খরচ।
+       ২৪ ঘণ্টা পরেও পুরো collection নয় — নিচে শুধু বদলানো doc-গুলোই query হয়,
+       যাতে পুরোনো code (meta না বদলে লেখা) থেকেও পরিবর্তন ধরা পড়ে। */
+    if (!force && META.uid === st.uid && metaT && (META.metaT || 0) >= metaT && Date.now() - (META.lastPullAt || 0) < DAYMS) return false;
+
+    var first = !META.uid || META.uid !== st.uid;
+    /* প্রথমবার / এই ডিভাইসে কোনো ভিত্তি নেই: তখনই কেবল পুরোটা টানা হয়।
+       এরপর থেকে ছোট বদলে শুধু বদলানো key-র doc-টুকুই আসে। */
+    var full = first || (!META.pullT && !Object.keys(META.base).length);
+    var remote = {}, maxT = META.pullT || 0;
+    if (full) {
+      var snap = await M.fs.getDocs(col());
+      var parts = {};
+      snap.forEach(function (d) {
+        var x = d.data(); if (!x || typeof x.k !== 'string') return;
+        var p = parts[x.k] || (parts[x.k] = { n: x.n || 1, t: 0, c: {} });
+        p.c[x.i || 0] = x.v; p.n = x.n || 1; if ((x.t || 0) > p.t) p.t = x.t; p.dev = x.dev;
+      });
+      remoteN = {};
+      Object.keys(parts).forEach(function (k) {
+        var p = parts[k], s = '', ok = true, i;
+        for (i = 0; i < p.n; i++) { if (typeof p.c[i] !== 'string') { ok = false; break; } s += p.c[i]; }
+        remoteN[k] = p.n;
+        if (ok && syncable(k)) { remote[k] = { v: s, t: p.t, dev: p.dev, n: p.n }; if (p.t > maxT) maxT = p.t; }
+      });
+      lastRemote = remote;
+    } else {
+      /* incremental: শেষ pull-এর পর বদলানো doc-গুলোই শুধু query-তে আসে */
+      var qs = await M.fs.getDocs(M.fs.query(col(), M.fs.where('t', '>', META.pullT || 0)));
+      var qp = {};
+      qs.forEach(function (d) {
+        var x = d.data(); if (!x || typeof x.k !== 'string') return;
+        var p = qp[x.k] || (qp[x.k] = { n: x.n || 1, t: 0, c: {} });
+        p.c[x.i || 0] = x.v; p.n = x.n || 1; if ((x.t || 0) > p.t) p.t = x.t; p.dev = x.dev;
+      });
+      var qkeys = Object.keys(qp), qi;
+      for (qi = 0; qi < qkeys.length; qi++) {
+        var qk = qkeys[qi], qp2 = qp[qk], qs2 = '', qok = true, qj;
+        for (qj = 0; qj < qp2.n; qj++) { if (typeof qp2.c[qj] !== 'string') { qok = false; break; } qs2 += qp2.c[qj]; }
+        if (!qok) { var fk = await fetchKey(qk, qp2.n); if (fk) { remote[qk] = fk; } }
+        else if (syncable(qk)) remote[qk] = { v: qs2, t: qp2.t, dev: qp2.dev, n: qp2.n };
+        if (remote[qk]) { remoteN[qk] = remote[qk].n; lastRemote[qk] = remote[qk]; if (remote[qk].t > maxT) maxT = remote[qk].t; }
+      }
+      /* manifest অনুযায়ী মোছা হয়েছে, বা ঘড়ির সময়ের গরমিলে query-তে আসেনি:
+         শুধু সেই key-টুকুই আলাদা করে আনা/মোছা হয় */
+      if (manifest) {
+        var mkeys = Object.keys(manifest), mi;
+        for (mi = 0; mi < mkeys.length; mi++) {
+          var mk = mkeys[mi], me = manifest[mk] || {};
+          if (!syncable(mk) || remote[mk] || me.t === META.base[mk]) continue;
+          if (me.del) { remote[mk] = { del: true, t: me.t, dev: me.dev }; if (me.t > maxT) maxT = me.t; continue; }
+          var got = await fetchKey(mk, me.n || 1);
+          if (got) { remote[mk] = got; remoteN[mk] = got.n; lastRemote[mk] = got; if (got.t > maxT) maxT = got.t; }
+        }
+      }
+    }
+
+    if (META.uid && META.uid !== st.uid) {         // অন্য অ্যাকাউন্টের ডেটা এই ডিভাইসে থাকলে মুছে ফেলা
+      wipeLocal(); META = { uid: null, mod: {}, dirty: {}, del: {}, base: {} }; lastPushed = {}; first = true;
+    }
+    var changed = false;
     META.uid = st.uid;
     if (await checkPurge(remote, first)) changed = true;
 
-    var all = {}; Object.keys(remote).forEach(function (k) { all[k] = 1; }); localKeys().forEach(function (k) { all[k] = 1; });
+    var all = {}; Object.keys(remote).forEach(function (k) { all[k] = 1; });
+    if (full) localKeys().forEach(function (k) { all[k] = 1; });
+    else localKeys().forEach(function (k) { if (!META.base[k] && !(manifest && manifest[k])) all[k] = 1; });   // শুধু একেবারে নতুন লোকাল key
     Object.keys(all).forEach(function (k) {
       var r = remote[k], l = lget(k);
       META.base = META.base || {};
+      if (r && r.del) {                            // অন্য ডিভাইসে মোছা হয়েছে
+        if (META.dirty[k] && (META.mod[k] || 0) > r.t) return;   // লোকালের নতুন লেখা থাকবে, আবার উঠবে
+        if (l !== null) { lrem(k); changed = true; }
+        delete META.mod[k]; delete META.dirty[k]; delete META.del[k]; delete lastPushed[k]; delete remoteN[k];
+        META.base[k] = r.t;
+        return;
+      }
       if (r && isConf(k, r, l)) { CONF[k] = r; return; }
       if (r) META.base[k] = r.t;
       if (r && l === null) {
@@ -321,7 +415,16 @@
         if (cview(k, l) !== null) { META.dirty[k] = 1; META.mod[k] = META.mod[k] || Date.now(); }   // ক্লাউডে নেই → আপলোড (৭ দিনের পুরনো হলে নয়)
       }
     });
-    saveMeta(); if (Object.keys(CONF).length) setTimeout(showConf, 0);
+    META.metaT = Math.max(META.metaT || 0, metaT); META.lastPullAt = Date.now(); META.rn = remoteN;
+    if (maxT > (META.pullT || 0)) META.pullT = maxT;
+    saveMeta();
+    if (!metaT) bumpSyncMeta(DEV);
+    else if (full) {                               // manifest না থাকলে একবার বসিয়ে দেওয়া হয়, পরের বার থেকে incremental
+      var seed = {}, need = false;
+      Object.keys(remote).forEach(function (k) { if (!manifest || !manifest[k] || manifest[k].t !== remote[k].t) { seed[k] = { t: remote[k].t, n: remote[k].n || 1, dev: remote[k].dev || DEV }; need = true; } });
+      if (need) M.fs.setDoc(syncMetaRef(), { t: metaT, keys: seed }, { merge: true }).catch(function () {});
+    }
+    if (Object.keys(CONF).length) setTimeout(showConf, 0);
     return changed;
   }
 
@@ -330,21 +433,16 @@
   function listen() {
     if (unsub) { try { unsub(); } catch (e) {} unsub = null; }
     var firstSnap = true;
-    unsub = M.fs.onSnapshot(col(), function (snap) {
+    unsub = M.fs.onSnapshot(syncMetaRef(), function (snap) {
       if (firstSnap) { firstSnap = false; return; }
-      var other = false;
-      snap.docChanges().forEach(function (ch) {
-        if (ch.doc.metadata.hasPendingWrites) return;
-        var x = ch.doc.data(); if (x && (x.dev === DEV || x.dev === 'sys')) return;
-        if (ch.type === 'removed' && x && Date.now() - (+x.t || 0) > 7 * DAYMS) return;   // মেয়াদ শেষে অটো-মোছা, ব্যানার নয়
-        other = true;
-      });
-      if (other) banner();
+      if (!snap.exists()) return;
+      var x = snap.data() || {}, t = +x.t || 0;
+      if (!t || t <= (META.metaT || 0) || x.dev === DEV) return;
+      if (x.dev === 'sys') { META.metaT = t; saveMeta(); return; }   // মেয়াদ-ছাঁটাই, ব্যানার নয়
+      banner();
     }, function () {});
     if (unsubP) { try { unsubP(); } catch (e) {} unsubP = null; }
-    var fp = true;
     unsubP = M.fs.onSnapshot(M.fs.doc(fdb, 'users', st.uid, 'admin', 'purge'), function (snap) {
-      if (fp) { fp = false; return; }
       if (!snap.exists() || !((+snap.data().t || 0) > (META.purged || 0))) return;
       purgeNow();
     }, function () {});
@@ -352,7 +450,7 @@
   async function purgeNow() {                       // অ্যাডমিন ডেটা মুছলে এই ডিভাইস থেকেও সাথে সাথে মুছে রিলোড
     try {
       clearTimeout(tmr);
-      var ch = await pull();
+      var ch = await pull(true);
       if (ch && canReload()) { location.reload(); return; }
       clearReloadGuard(); setStatus('ok');
     } catch (e) {}
@@ -363,7 +461,7 @@
     setStatus('syncing');
     try {
       await flush();
-      var changed = await pull();
+      var changed = await pull(true);
       if (changed && !Object.keys(CONF).length && canReload()) { location.reload(); return; }
       clearReloadGuard();
       await flush(); setStatus('ok');
@@ -781,6 +879,7 @@
   }
   function onNoUser() {
     stopPoll(); st.armed = false; st.uid = null; st.offline = false; st.email = '';
+    pendingMetaKeys = {}; clearTimeout(bumpTmr);
     if (unsub) { try { unsub(); } catch (e) {} unsub = null; }
     if (unsubP) { try { unsubP(); } catch (e) {} unsubP = null; }
     if (mig.unsub) { try { mig.unsub(); } catch (e) {} mig.unsub = null; }

@@ -24,6 +24,26 @@
   function fdoc(id) { var c = C(); return c.M.fs.doc(c.fdb, 'users', c.uid, 'files', id); }
   function pdoc(id, i) { var c = C(); return c.M.fs.doc(c.fdb, 'users', c.uid, 'files', id, 'parts', String(i)); }
   function fid(name) { return C().enc(name).slice(0, 150); }
+  /* read বাঁচানো: files collection-এ listener নয়, একটা ছোট meta doc */
+  function mref() { var c = C(); return c.M.fs.doc(c.fdb, 'users', c.uid, 'meta', 'files'); }
+  function myDev() { try { return localStorage.getItem('itqa_sync_dev') || ''; } catch (e) { return ''; } }
+  /* meta doc-এ ফাইলের তালিকা (manifest) থাকে: ছোট বদলে পুরো files
+     collection না টেনে শুধু বদলানো ফাইলের টুকরোগুলোই নামে।
+     filesT !== t হলে manifest পুরোনো (পুরোনো code লিখেছে) → একবার list টানা হয়। */
+  var MK = 'fq_manifest';
+  function manGet() { var m = jget(MK, null); return (m && m.files && typeof m.files === 'object') ? m : null; }
+  function manSet(files, t) { jset(MK, { t: t || 0, files: files || {} }); }
+  var bumpT = null;
+  function bumpMeta() {
+    clearTimeout(bumpT);
+    bumpT = setTimeout(function () {
+      if (!ready()) return;
+      var t = Date.now(), m = manGet();
+      var payload = { t: t, dev: myDev() };
+      if (m) { payload.files = m.files; payload.filesT = t; manSet(m.files, t); }
+      C().M.fs.setDoc(mref(), payload, { merge: true }).catch(function () {});
+    }, 1500);
+  }
 
   function toB64(blob) {
     return new Promise(function (res, rej) {
@@ -41,20 +61,29 @@
 
   /* ---------- ক্লাউড অপারেশন ---------- */
   async function cdel(id) {                       // একটি ফাইলের মেটা + সব টুকরো একসাথে মোছা
-    var c = C(), fs = c.M.fs, snap = await fs.getDocs(pcol(id)), b = fs.writeBatch(c.fdb);
-    b.delete(fdoc(id)); snap.forEach(function (d) { b.delete(d.ref); });
+    var c = C(), fs = c.M.fs, m = manGet(), name = null, known = null, k;
+    if (m) for (k in m.files) if (m.files[k].id === id) { name = k; known = m.files[k]; break; }
+    var b = fs.writeBatch(c.fdb), i;
+    b.delete(fdoc(id));
+    if (known && known.n) { for (i = 0; i < known.n; i++) b.delete(pdoc(id, i)); }   // টুকরোর সংখ্যা জানা থাকলে list টানতে হয় না
+    else { var snap = await fs.getDocs(pcol(id)); snap.forEach(function (d) { b.delete(d.ref); }); }
     await b.commit();
+    if (m && name) { delete m.files[name]; manSet(m.files, m.t); }
+    bumpMeta();
   }
   async function cdelAll() {
-    var snap = await C().M.fs.getDocs(fcol()), ids = [];
-    snap.forEach(function (d) { ids.push(d.id); });
+    var m = manGet(), ids = [], k;
+    if (m && Object.keys(m.files).length) { for (k in m.files) ids.push(m.files[k].id); }
+    else { var snap = await C().M.fs.getDocs(fcol()); snap.forEach(function (d) { ids.push(d.id); }); }
     for (var i = 0; i < ids.length; i++) await cdel(ids[i]);
+    manSet({}, (manGet() || {}).t || 0); bumpMeta();
   }
   async function upload(blob, name, type) {
     var c = C(), fs = c.M.fs, id = fid(name), b64 = await toB64(blob), parts = [], i;
     for (i = 0; i < b64.length; i += PART) parts.push(b64.slice(i, i + PART));
-    var old = await fs.getDocs(pcol(id)), extra = [];
-    old.forEach(function (d) { if (+d.id >= parts.length) extra.push(d.ref); });
+    var m0 = manGet(), knownN = (m0 && m0.files[name]) ? m0.files[name].n : 0, extra = [];
+    if (knownN) { for (i = parts.length; i < knownN; i++) extra.push(pdoc(id, i)); }
+    else { var old = await fs.getDocs(pcol(id)); old.forEach(function (d) { if (+d.id >= parts.length) extra.push(d.ref); }); }
     for (i = 0; i < parts.length; i += 4) {
       var b = fs.writeBatch(c.fdb);
       parts.slice(i, i + 4).forEach(function (v, j) { b.set(pdoc(id, i + j), { i: i + j, v: v }); });
@@ -64,6 +93,10 @@
     b2.set(fdoc(id), { name: name, type: type || '', size: blob.size || 0, ts: ts, n: parts.length });
     extra.forEach(function (r) { b2.delete(r); });
     await b2.commit();
+    var m = manGet() || { t: 0, files: {} };
+    m.files[name] = { id: id, name: name, type: type || '', size: blob.size || 0, ts: ts, n: parts.length };
+    manSet(m.files, m.t);
+    bumpMeta();
     return ts;
   }
   async function download(R) {
@@ -79,13 +112,31 @@
   function donePend(name) { var p = jget(PK, {}); if (name === true) delete p.all; else p.names = (p.names || []).filter(function (x) { return x !== name; }); if (p.all || (p.names && p.names.length)) jset(PK, p); else localStorage.removeItem(PK); }
 
   /* ---------- সিঙ্ক ---------- */
-  async function syncRun() {
+  async function syncRun(manFiles, manT) {
     if (!ready()) return;
     var c = C(), fs = c.M.fs, pend = jget(PK, {}), seen = jget(SK, {}), now = Date.now(), i, n;
     if (pend.all) { await cdelAll(); donePend(true); }
     for (i = 0; i < (pend.names || []).length; i++) { await cdel(fid(pend.names[i])); donePend(pend.names[i]); }
-    var snap = await fs.getDocs(fcol()), cloud = {};
-    snap.forEach(function (d) { var x = d.data(); if (x && typeof x.name === 'string') cloud[x.name] = { id: d.id, name: x.name, type: x.type, size: x.size, ts: +x.ts || 0, n: x.n }; });
+    /* ফাইলের তালিকা: manifest থাকলে collection টানা হয় না (০ read),
+       না থাকলে/পুরোনো হলে একবার list টেনে manifest বসানো হয় */
+    var cloud = null;
+    if (manFiles && typeof manFiles === 'object') { cloud = manFiles; manSet(cloud, manT || 0); }
+    else {
+      var cached = manGet(), metaOk = false;
+      try {
+        var ms = await fs.getDoc(mref());
+        if (ms.exists()) {
+          var md = ms.data() || {};
+          if (md.files && typeof md.files === 'object' && md.filesT && md.filesT === md.t) { cloud = md.files; manSet(cloud, md.t); metaOk = true; }
+          else if (cached && md.t && cached.t >= md.t) { cloud = cached.files; metaOk = true; }
+        } else if (cached) { cloud = cached.files; metaOk = true; }
+      } catch (e) {}
+      if (!metaOk) {
+        var snap = await fs.getDocs(fcol()); cloud = {};
+        snap.forEach(function (d) { var x = d.data(); if (x && typeof x.name === 'string') cloud[x.name] = { id: d.id, name: x.name, type: x.type, size: x.size, ts: +x.ts || 0, n: x.n }; });
+        manSet(cloud, (cached || {}).t || 0); bumpMeta();
+      }
+    }
     var loc = {}; (await FS.list()).forEach(function (r) { loc[r.name] = r; });
 
     // রিটেনশন: ৩০ দিন পার বা ১০টির বেশি হলে পুরনোগুলো দুই জায়গা থেকেই মোছা
@@ -173,9 +224,12 @@
     if (unsub) { try { unsub(); } catch (e) {} unsub = null; }
     if (!ready()) return;
     var first = true;
-    unsub = C().M.fs.onSnapshot(fcol(), function () {
+    unsub = C().M.fs.onSnapshot(mref(), function (snap) {
       if (first) { first = false; return; }
-      clearTimeout(deb); deb = setTimeout(function () { enq(syncRun).catch(function () {}); }, 1500);
+      if (!snap.exists() || (snap.data() || {}).dev === myDev()) return;
+      var md = snap.data() || {};
+      var man = (md.files && typeof md.files === 'object' && md.filesT === md.t) ? md.files : null;
+      clearTimeout(deb); deb = setTimeout(function () { enq(function () { return syncRun(man, md.t); }).catch(function () {}); }, 1500);
     }, function () {});
   }
   window.addEventListener('itqa-auth', function () { watch(); if (ready()) enq(syncRun).catch(function () {}); });
