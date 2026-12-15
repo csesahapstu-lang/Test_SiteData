@@ -92,7 +92,7 @@
     return Promise.all(want.map(function (u) {
       return C.M.fs.getDoc(C.M.fs.doc(C.fdb, 'publicProfiles', u)).then(function (s) {
         var x = (s && s.exists && s.exists()) ? (s.data() || {}) : null;
-        var v = x ? { name: cleanName(x.name), photo: (typeof x.photo === 'string' && x.photo.indexOf('data:image/') === 0) ? x.photo : '', lastActive: +x.lastActive || 0, badges: Array.isArray(x.badges) ? x.badges.slice(0, 3) : [] } : null;
+        var v = x ? { name: cleanName(x.name), photo: (typeof x.photo === 'string' && x.photo.indexOf('data:image/') === 0) ? x.photo : '', lastActive: +x.lastActive || 0, badges: Array.isArray(x.badges) ? x.badges.slice(0, 3) : [], streak: +x.streak || 0, room: x.room || '', todayCount: +x.todayCount || 0 } : null;
         pubCache[u] = { t: Date.now(), v: v }; out[u] = v;
       }).catch(function () { pubCache[u] = { t: Date.now(), v: null }; });
     })).then(function () { return out; });

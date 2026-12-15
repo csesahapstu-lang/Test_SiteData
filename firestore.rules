@@ -82,13 +82,13 @@ service cloud.firestore {
             && resource.data.expireAt <= request.time);
     }
 
-    // public profile: অন্য user-রা শুধু নাম/ছবি/active অবস্থা/টপিক ব্যাজ দেখবে,
+    // public profile: অন্য user-রা শুধু নাম/ছবি/active অবস্থা/টপিক ব্যাজ/streak/পড়ার রুম দেখবে,
     // Gmail কখনো নয় (এই doc-এ email রাখাই যাবে না)।
     // login করা সবাই পড়তে পারবে, নিজেরটাই শুধু লেখা যাবে।
     match /publicProfiles/{uid} {
       allow read: if signedIn();
       allow create, update: if signedIn() && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(['name', 'photo', 'lastActive', 'badges'])
+        && request.resource.data.keys().hasOnly(['name', 'photo', 'lastActive', 'badges', 'room', 'roomTopic', 'roomAt', 'todayCount', 'streak'])
         && (!('name' in request.resource.data)
             || (request.resource.data.name is string
                 && request.resource.data.name.size() >= 2
@@ -102,7 +102,23 @@ service cloud.firestore {
             || request.resource.data.lastActive is int)
         && (!('badges' in request.resource.data)
             || (request.resource.data.badges is list
-                && request.resource.data.badges.size() <= 3));
+                && request.resource.data.badges.size() <= 3))
+        && (!('room' in request.resource.data)
+            || (request.resource.data.room is string
+                && request.resource.data.room.size() <= 80))
+        && (!('roomTopic' in request.resource.data)
+            || (request.resource.data.roomTopic is string
+                && request.resource.data.roomTopic.size() <= 80))
+        && (!('roomAt' in request.resource.data)
+            || request.resource.data.roomAt is int)
+        && (!('todayCount' in request.resource.data)
+            || (request.resource.data.todayCount is int
+                && request.resource.data.todayCount >= 0
+                && request.resource.data.todayCount <= 10000))
+        && (!('streak' in request.resource.data)
+            || (request.resource.data.streak is int
+                && request.resource.data.streak >= 0
+                && request.resource.data.streak <= 3650));
       allow delete: if signedIn() && (request.auth.uid == uid || isAdmin());
     }
 

@@ -144,7 +144,7 @@
                 : '<span class="pres-ava">' + esc(name.charAt(0).toUpperCase()) + '</span>';
     var canDel = C && (m.uid === C.uid || isAdmin(C));
     return '<article class="msg">' + ava + '<div class="bd">' +
-      '<div class="who">' + esc(name) + (window.ITQA_BADGES ? window.ITQA_BADGES.pillHTML(p.badges) : '') + '<span class="when">' + esc(timeText(m.createdAt)) +
+      '<div class="who">' + esc(name) + (window.ITQA_BADGES ? window.ITQA_BADGES.pillHTML(p.badges) : '') + (p.streak > 1 ? '<span style="color:#ea580c;font-weight:800">🔥' + bn(p.streak) + '</span>' : '') + '<span class="when">' + esc(timeText(m.createdAt)) +
       ' · ' + esc(leftText(m.expireAt)) + '</span></div>' +
        '<div class="tx">' + highlightMentions(m.text) + '</div></div>' +
       (canDel ? '<button type="button" class="del" data-del="' + esc(m.id) + '" title="মুছে ফেলুন" aria-label="মুছে ফেলুন">🗑</button>' : '') +

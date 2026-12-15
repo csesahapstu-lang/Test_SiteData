@@ -263,6 +263,16 @@
   }
   if(key==='reminisce'){setRail(true);openDrawer();showPanel('reminisce');return}
   if(key==='daily'){setRail(true);openDrawer();showPanel('daily');return}
+  if(key==='missions'){
+   closeDrawer();
+   try{if(window.Missions&&typeof window.Missions.open==='function')window.Missions.open();else toastMsg('মিশন ও যাত্রা লোড হয়নি। পেজ রিফ্রেশ করো।')}catch(e){toastMsg('মিশন ও যাত্রা খুলতে সমস্যা হয়েছে। পেজ রিফ্রেশ করো।')}
+   return;
+  }
+  if(key==='interactive'){
+   closeDrawer();
+   try{if(window.Interactive&&typeof window.Interactive.open==='function')window.Interactive.open();else toastMsg('ইন্টার‌্যাক্টিভ লোড হয়নি। পেজ রিফ্রেশ করো।')}catch(e){toastMsg('ইন্টার‌্যাক্টিভ খুলতে সমস্যা হয়েছে। পেজ রিফ্রেশ করো।')}
+   return;
+  }
   if(key==='plan'){
    closeDrawer();
    try{if(window.StudyPlan&&typeof window.StudyPlan.open==='function')window.StudyPlan.open();else toastMsg('স্টাডি প্ল্যান লোড হয়নি। পেজ রিফ্রেশ করো।')}catch(e){toastMsg('স্টাডি প্ল্যান খুলতে সমস্যা হয়েছে। পেজ রিফ্রেশ করো।')}
@@ -294,7 +304,7 @@
  }
 
  /* ===== মডিউল: আইকনে অন/অফ, রেল সবসময় দৃশ্যমান ===== */
- var MODULES={plan:'StudyPlan',blog:'Blog',circulars:'Circulars',syllabus:'SylAPI',flashcards:'Flashcards',self:'SelfAssessment',skim:'SkimThrough',cloze:'ClozeMode',compare:'CompareCards',visual:'VisualizationLab',logic:'LogicPuzzle',explorer:'SylExplorer',help:null};
+ var MODULES={missions:'Missions',interactive:'Interactive',plan:'StudyPlan',blog:'Blog',circulars:'Circulars',syllabus:'SylAPI',flashcards:'Flashcards',self:'SelfAssessment',skim:'SkimThrough',cloze:'ClozeMode',compare:'CompareCards',visual:'VisualizationLab',logic:'LogicPuzzle',explorer:'SylExplorer',help:null};
  var current=null; /* {key, el, style} */
 
  function shown(el){
@@ -361,7 +371,7 @@
   nav.querySelectorAll('[data-go="'+m.key+'"]').forEach(function(b){b.classList.remove('active')});
  }
  var hiddenByUs=[];
- var KNOWN={plan:'#planRoot',blog:'#blogRoot',circulars:'#circRoot',flashcards:'#fcRoot',syllabus:'#sylRoot',self:'#saRoot',skim:'.skim-md',cloze:'.smx',compare:'.smx',visual:'.vis-md',logic:'#lpRoot',explorer:'#sxRoot',help:'#guideRoot,#helpPanel'};
+ var KNOWN={missions:'#misRoot',interactive:'#intRoot',plan:'#planRoot',blog:'#blogRoot',circulars:'#circRoot',flashcards:'#fcRoot',syllabus:'#sylRoot',self:'#saRoot',skim:'.skim-md',cloze:'.smx',compare:'.smx',visual:'.vis-md',logic:'#lpRoot',explorer:'#sxRoot',help:'#guideRoot,#helpPanel'};
  function moduleEl(key){
   if(current&&current.key===key&&current.el&&shown(current.el))return current.el;
   var sel=KNOWN[key];if(!sel)return null;

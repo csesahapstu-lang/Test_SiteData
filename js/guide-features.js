@@ -358,9 +358,125 @@ en:'<h3>📢 Circular-to-Plan — countdown plan to your exam (new)</h3><ol>' +
 '<li>Within <b>30 days</b> you get daily targets; further away, <b>weekly milestones + daily targets in the final 7 days</b> (mock tests and revision at the end). Weak topics from the Weakness Radar appear more often.</li>' +
 '<li>The targets are normal study-plan targets — <b>editing, done marking, reminders and ❌ failed marking</b> all work as before, with a countdown and the official notice link on top. Always verify the date on the official notice.</li></ol>'});
 
-window.GUIDE_LATEST={version:'2026.12.16w',
- ids:['circular-plan-guide','weakness-radar-guide','icon-sets-guide','mood-study-plan-guide','topic-badges-guide','blog-guide','guide-glow-guide'],
- titles:['সার্কুলার থেকে প্ল্যান','Circular-to-Plan','দুর্বলতা রাডার','Weakness Radar','আইকন সেট','Icon Sets','মুড অনুযায়ী','Mood-based','টপিক ব্যাজ','Topic Badges','ব্লগ —','Blog —','জ্বলজ্বল','glows when']};
+
+/* ---------- ইন্টার‌্যাক্টিভ হাব: ভুলের খাতা / লিগ / ভাগ্য / রুম / স্ট্রিক ---------- */
+window.addGuideFeature({id:'mistake-book-guide',
+bn:'<h3>🧠 ভুলের খাতা — ভুল প্রশ্ন ১, ৩, ৭ দিন পর ফিরে আসবে (নতুন)</h3><ol>' +
+'<li><b>MCQ</b> অংশে Next Read / দুর্বলতা রাডারের নিচেই <b>🧠 ভুলের খাতা</b> কার্ড থাকবে — আজ কয়টা due সেখানেই দেখা যাবে। MCQ-তে ভুল করা প্রশ্ন নিজে থেকেই এখানে জমে (Next Read-এর ভুলও প্রথমবার তুলে নেওয়া হয়)।</li>' +
+'<li>ভুলের <b>১ দিন পর</b> প্রশ্নটা আবার due হবে। সঠিক করলে <b>৩ দিন পর</b>, আবার সঠিক করলে <b>৭ দিন পর</b> — তিনবারই সঠিক হলে খাতা থেকে মুছে যাবে 🎓, মানে শেখা শেষ।</li>' +
+'<li>কোনো ধাপে আবার ভুল হলে প্রশ্নটা <b>প্রথম ধাপে</b> ফিরে যাবে, পরের দিন আবার আসবে।</li>' +
+'<li><b>▶ আজকের রিভিশন শুরু</b> চাপলেই আজ due প্রশ্নগুলো MCQ-তে খুলবে। খাতা ফোনে থাকে আর বিদ্যমান sync-এ অন্য ডিভাইসেও যায় — বাড়তি cloud খরচ নেই।</li></ol>',
+en:'<h3>🧠 Mistake Book — wrong questions return after 1, 3, 7 days (new)</h3><ol>' +
+'<li>In the <b>MCQ</b> section, below Next Read / Weakness Radar, the <b>🧠 Mistake Book</b> card shows how many are due today. MCQs you answer wrongly land here automatically (existing Next Read wrong answers are picked up the first time).</li>' +
+'<li>A wrong question is due again after <b>1 day</b>. Correct then, it returns after <b>3 days</b>, then <b>7 days</b> — correct all three times and it leaves the book 🎓, learned for good.</li>' +
+'<li>Answer wrongly at any stage and it goes back to <b>stage one</b>, due the next day.</li>' +
+'<li>Tap <b>▶ Start today\'s revision</b> to open today\'s due questions in MCQ. The book lives on the phone and travels via the existing sync — no extra cloud cost.</li></ol>'});
+
+window.addGuideFeature({id:'weekly-league-guide',
+bn:'<h3>🏆 সাপ্তাহিক লিগ — শেষ ৭ দিনের ranking (নতুন)</h3><ol>' +
+'<li><b>Self Assessment</b>-এর উপরে <b>🏆 সাপ্তাহিক লিগ</b> কার্ডে <b>লিগ দেখুন</b> চাপলে শেষ ৭ দিনের <b>দৈনিক পরীক্ষার</b> মোট নম্বর অনুযায়ী সবার ranking দেখাবে, প্রথম তিনজনের 🥇🥈🥉।</li>' +
+'<li>নিজের সারিটা আলাদা রঙে চিহ্নিত থাকবে। নামের পাশে ছবি, টপিক ব্যাজ আর 🔥 streak-ও দেখাবে — <b>Gmail কখনো নয়</b>।</li>' +
+'<li>উপরে উঠতে প্রতিদিন <b>দৈনিক পরীক্ষা</b> দিন। Ranking ১০ মিনিট cache থাকে, তাই নম্বর বসতে একটু দেরি হতে পারে।</li></ol>',
+en:'<h3>🏆 Weekly League — last 7 days ranking (new)</h3><ol>' +
+'<li>Tap <b>লিগ দেখুন</b> on the <b>🏆 Weekly League</b> card at the top of <b>Self Assessment</b> — everyone is ranked by total <b>Daily Exam</b> score over the last 7 days, with 🥇🥈🥉 for the top three.</li>' +
+'<li>Your own row is highlighted. Photo, topic badges and 🔥 streak show beside the name — <b>never Gmail</b>.</li>' +
+'<li>Play the <b>Daily Exam</b> every day to climb. The ranking is cached for 10 minutes, so a new score may take a little while to appear.</li></ol>'});
+
+window.addGuideFeature({id:'lucky-test-guide',
+bn:'<h3>🎲 ভাগ্য পরীক্ষা — প্রতিদিন একটা surprise প্রশ্ন (নতুন)</h3><ol>' +
+'<li><b>হোমপেজে</b> Written/MCQ switch-এর নিচে <b>🎲 ভাগ্য পরীক্ষা</b> কার্ডে প্রতিদিন একটা surprise MCQ থাকবে — <b>সবার জন্য একই প্রশ্ন</b>, তারিখ থেকে বাছাই করা।</li>' +
+'<li>সঠিক হলে <b>+১০ bonus point</b>, ভুল হলে প্রশ্নটা <b>ভুলের খাতায়</b> যাবে যাতে পরে শেখা হয়। দিনে <b>একবারই</b> চেষ্টা করা যাবে।</li>' +
+'<li>মোট bonus point tab-এর উপরেই দেখাবে, অন্য ডিভাইসেও sync হয়ে যাবে।</li></ol>',
+en:'<h3>🎲 Lucky Test — one surprise question a day (new)</h3><ol>' +
+'<li>On the <b>homepage</b>, below the Written/MCQ switch, the <b>🎲 Lucky Test</b> card holds one surprise MCQ every day — <b>the same question for everyone</b>, picked from the date.</li>' +
+'<li>Correct earns <b>+10 bonus points</b>; wrong sends the question to your <b>Mistake Book</b> so you learn it later. <b>One attempt</b> per day.</li>' +
+'<li>Your total bonus points show at the top of the tab and sync to your other devices.</li></ol>'});
+
+window.addGuideFeature({id:'study-room-guide',
+bn:'<h3>👥 পড়ার রুম — topic ধরে একসঙ্গে পড়ুন (নতুন)</h3><ol>' +
+'<li><b>ব্লগ</b> খুলে উপরে <b>👥 পড়ার রুম</b> বাটনে চাপুন, topic বেছে <b>রুমে ঢুকুন</b> চাপুন।</li>' +
+'<li>কোন রুমে কারা পড়ছে দেখা যাবে — নাম, ছবি, <b>সবুজ dot</b> (active), টপিক ব্যাজ, 🔥 streak আর <b>আজ কয়টা উত্তর</b> দিয়েছে। Gmail কখনো দেখায় না।</li>' +
+'<li><b>রুম ছাড়ুন</b> চাপলে বা app বন্ধ করলে কিছুক্ষণের মধ্যে নাম সরে যাবে। রুমের তালিকা শুধু রুম খোলা থাকলেই update হয়, quota বাঁচাতে।</li></ol>',
+en:'<h3>👥 Study Room — study together by topic (new)</h3><ol>' +
+'<li>Open <b>Blog</b>, tap <b>👥 Study Room</b> at the top, pick a topic and tap <b>Join room</b>.</li>' +
+'<li>See who is studying in each room — name, photo, <b>green dot</b> (active), topic badges, 🔥 streak and <b>how many answered today</b>. Gmail is never shown.</li>' +
+'<li>Tap <b>Leave room</b>, or close the app, and your name disappears shortly after. The room list only updates while the room is open, to save quota.</li></ol>'});
+
+window.addGuideFeature({id:'streak-guide',
+bn:'<h3>🔥 স্ট্রিক — টানা পড়ার দিনের আগুন (নতুন)</h3><ol>' +
+'<li>প্রতিদিন অন্তত <b>একটা MCQ উত্তর</b> দিলেই সেই দিনটা streak-এ যোগ হবে। <b>একদিন বাদ গেলেই</b> আগুন নিভে streak শূন্য থেকে শুরু হবে।</li>' +
+'<li>হোমপেজের কার্ডে <b>🔥 স্ট্রিক</b> চাপলে টানা দিন, সেরা streak আর শেষ ৭ দিনের ছবি দেখা যাবে। আজ পড়া না হলে সতর্কবার্তাও আসবে।</li>' +
+'<li>Streak <b>নামের পাশে</b> Account panel, ব্লগ, সাপ্তাহিক লিগ আর পড়ার রুমে দেখায় — অন্যরাও বুঝবে আপনি নিয়মিত পড়ছেন।</li></ol>',
+en:'<h3>🔥 Streak — the flame of consecutive study days (new)</h3><ol>' +
+'<li>Answer at least <b>one MCQ every day</b> and the day joins your streak. <b>Miss one day</b> and the flame goes out — the streak restarts from zero.</li>' +
+'<li>Tap <b>🔥 Streak</b> on the homepage card to see your current run, best streak and the last 7 days, with a warning if you have not studied today.</li>' +
+'<li>Your streak shows <b>beside your name</b> in the Account panel, Blog, Weekly League and Study Room — others can see you study regularly.</li></ol>'});
+
+
+/* ---------- মিশন ও যাত্রা: মিশন / যাত্রা / ফোকাস / সঙ্গী / রেকর্ড / বাক্স ---------- */
+window.addGuideFeature({id:'daily-missions-guide',
+bn:'<h3>🎯 আজকের মিশন — প্রতিদিন তিনটা লক্ষ্য (নতুন)</h3><ol>' +
+'<li><b>স্টাডি প্ল্যান</b>-এর উপরে <b>🎯 আজকের মিশন</b> কার্ড থাকবে। প্রতিদিন তিনটা mission: <b>২০টা MCQ</b>, <b>দুর্বল topic থেকে ৫টা</b>, <b>৫টা flashcard রিভিশন</b>।</li>' +
+'<li>হিসাব আপনার আসল উত্তর থেকেই হয়, নিজে tick দিতে হয় না। প্রতিটা mission শেষে <b>+১৫ point</b>।</li>' +
+'<li>সপ্তাহে <b>৫ দিন</b> তিনটাই শেষ করলে <b>🎁 রহস্য বাক্স</b> খুলবে।</li></ol>',
+en:'<h3>🎯 Today\'s Missions — three goals every day (new)</h3><ol>' +
+'<li>The <b>🎯 Today\'s Missions</b> card sits at the top of <b>Study Plan</b>. Three missions daily: <b>20 MCQs</b>, <b>5 from your weak topic</b>, <b>5 flashcard reviews</b>.</li>' +
+'<li>Progress comes from your real answers — nothing to tick yourself. Each finished mission earns <b>+15 points</b>.</li>' +
+'<li>Finish all three on <b>5 days this week</b> to unlock the <b>🎁 Mystery Box</b>.</li></ol>'});
+
+window.addGuideFeature({id:'syllabus-journey-guide',
+bn:'<h3>🗺️ সিলেবাস যাত্রা — chapter ধরে পথ (নতুন)</h3><ol>' +
+'<li><b>সিলেবাস এক্সপ্লোরার</b>-এর উপরে <b>🗺️ সিলেবাস যাত্রা</b> কার্ডে <b>পথ দেখুন</b> চাপলে সব chapter পথের node হিসেবে সাজানো।</li>' +
+'<li>Chapter-এর MCQ উত্তর দিলে সেই node-এর শতাংশ বাড়বে; <b>১০০%</b> হলে সবুজ ✓। জ্বলজ্বলে <b>📍 node</b>-টাই আপনার এখনকার অবস্থান।</li>' +
+'<li>সব chapter শেষ হলে পথের শেষে <b>🏁</b> — পুরো সিলেবাস শেষ।</li></ol>',
+en:'<h3>🗺️ Syllabus Journey — the path through chapters (new)</h3><ol>' +
+'<li>Tap <b>পথ দেখুন</b> on the <b>🗺️ Syllabus Journey</b> card at the top of <b>Syllabus Explorer</b> — every chapter is a node on a path.</li>' +
+'<li>Answering a chapter\'s MCQs raises its percentage; at <b>100%</b> the node turns green ✓. The glowing <b>📍 node</b> is where you are now.</li>' +
+'<li>Finish every chapter to reach <b>🏁</b> — the full syllabus done.</li></ol>'});
+
+window.addGuideFeature({id:'focus-timer-guide',
+bn:'<h3>⏱️ ২৫ মিনিট ফোকাস — Pomodoro timer (নতুন)</h3><ol>' +
+'<li><b>স্টাডি প্ল্যান</b>-এর উপরের কার্ডে <b>⏱️ ২৫ মিনিট ফোকাস</b> চেপে <b>▶ শুরু করুন</b> চাপুন। ২৫ মিনিট শুধু পড়ুন, timer শেষে ফোন কাঁপবে।</li>' +
+'<li>ফোকাস শেষ হলে <b>+২০ point</b> আর 🔥 streak-এর দিনটাও গোনা হবে। তারপর <b>৫ মিনিট break</b>।</li>' +
+'<li>মাঝপথে থামাতে <b>⏸ থামান</b>, আবার শুরু করতে <b>↺</b>। Timer চলা অবস্থায় অন্য tab-এ গেলেও সময় ঠিক থাকবে।</li></ol>',
+en:'<h3>⏱️ 25-minute Focus — Pomodoro timer (new)</h3><ol>' +
+'<li>Tap <b>⏱️ 25-min Focus</b> on the card at the top of <b>Study Plan</b>, then tap <b>▶ Start</b>. Study for 25 minutes; the phone vibrates when time is up.</li>' +
+'<li>Finishing a focus session earns <b>+20 points</b> and counts for your 🔥 streak day. Then take a <b>5-minute break</b>.</li>' +
+'<li><b>⏸ Pause</b> anytime, <b>↺</b> to restart. The timer stays correct even if you switch tabs.</li></ol>'});
+
+window.addGuideFeature({id:'study-buddy-guide',
+bn:'<h3>🤝 পড়ার সঙ্গী — দুর্বল topic-এ শক্তিশালী user (নতুন)</h3><ol>' +
+'<li><b>ব্লগ</b> খুলে উপরে <b>🤝 পড়ার সঙ্গী</b> বাটনে চাপলে আপনার দুর্বল topic-গুলোতে যাদের <b>টপিক ব্যাজ</b> আছে, তাদের তালিকা আসবে।</li>' +
+'<li><b>@ ব্লগে জিজ্ঞেস করুন</b> চাপলেই ব্লগ খুলবে, নাম mention করে লেখা শুরু হয়ে যাবে — শুধু প্রশ্নটা লিখে পাঠান।</li>' +
+'<li>শুধু username, ছবি, badge আর streak দেখায় — <b>Gmail কখনো নয়</b>।</li></ol>',
+en:'<h3>🤝 Study Buddy — strong users in your weak topics (new)</h3><ol>' +
+'<li>Open <b>Blog</b> and tap <b>🤝 Study Buddy</b> at the top to see users who hold a <b>topic badge</b> in your weak topics.</li>' +
+'<li>Tap <b>@ Ask in Blog</b> and Blog opens with their name mentioned — just write your question and send.</li>' +
+'<li>Only username, photo, badges and streak show — <b>never Gmail</b>.</li></ol>'});
+
+window.addGuideFeature({id:'beat-record-guide',
+bn:'<h3>📈 নিজের রেকর্ড ভাঙো — গত সপ্তাহ বনাম এই সপ্তাহ (নতুন)</h3><ol>' +
+'<li><b>Self Assessment</b>-এ <b>📈 নিজের রেকর্ড ভাঙো</b> কার্ডে <b>রেকর্ড দেখুন</b> চাপলে <b>আগের ৭ দিন</b> আর <b>এই সপ্তাহের</b> MCQ accuracy পাশাপাশি দেখাবে।</li>' +
+'<li>এই সপ্তাহ এগিয়ে থাকলে <b>📈 রেকর্ড ভেঙেছেন</b>, পিছিয়ে থাকলে কতটা পিছনে তাও পরিষ্কার দেখাবে।</li>' +
+'<li>Accuracy-র হিসাব এই ফিচার চালুর পর থেকে জমে — কয়েকদিন উত্তর দিলেই তুলনা শুরু হবে।</li></ol>',
+en:'<h3>📈 Beat Your Record — last week vs this week (new)</h3><ol>' +
+'<li>Tap <b>রেকর্ড দেখুন</b> on the <b>📈 Beat Your Record</b> card in <b>Self Assessment</b> — your MCQ accuracy for the <b>previous 7 days</b> and <b>this week</b> sit side by side.</li>' +
+'<li>Ahead this week means <b>📈 record broken</b>; behind shows exactly by how much.</li>' +
+'<li>Accuracy tracking starts with this feature — answer for a few days and the comparison begins.</li></ol>'});
+
+window.addGuideFeature({id:'mystery-box-guide',
+bn:'<h3>🎁 রহস্য বাক্স — সপ্তাহের reward (নতুন)</h3><ol>' +
+'<li>সোম থেকে রবি, সপ্তাহে <b>৫ দিন</b> তিনটা দৈনিক mission-ই শেষ করলে <b>🎁 রহস্য বাক্স</b> unlock হবে।</li>' +
+'<li><b>স্টাডি প্ল্যান</b> বা <b>Account panel</b>-এর কার্ডে <b>🎁 রহস্য বাক্স</b> চাপলে অগ্রগতি দেখা যাবে; unlock হলে <b>বাক্স খুলুন</b> চাপুন।</li>' +
+'<li>ভিতরে থাকতে পারে <b>+৫০ bonus point</b>, একটা <b>বিশেষ কঠিন প্রশ্ন</b> উত্তরসহ, অথবা <b>🏅 সপ্তাহের যোদ্ধা</b> উপাধি। সপ্তাহে একবারই খোলা যাবে।</li></ol>',
+en:'<h3>🎁 Mystery Box — the weekly reward (new)</h3><ol>' +
+'<li>Finish all three daily missions on <b>5 days this week</b> (Monday–Sunday) to unlock the <b>🎁 Mystery Box</b>.</li>' +
+'<li>Track progress via <b>🎁 Mystery Box</b> on the <b>Study Plan</b> or <b>Account panel</b> card; when unlocked, tap <b>Open the box</b>.</li>' +
+'<li>Inside may be <b>+50 bonus points</b>, a <b>special hard question</b> with its answer, or the <b>🏅 Warrior of the Week</b> title. Once per week.</li></ol>'});
+
+window.GUIDE_LATEST={version:'2026.12.16z',
+ ids:['daily-missions-guide','syllabus-journey-guide','focus-timer-guide','study-buddy-guide','beat-record-guide','mystery-box-guide','mistake-book-guide','weekly-league-guide','lucky-test-guide','study-room-guide','streak-guide','circular-plan-guide','weakness-radar-guide','icon-sets-guide','mood-study-plan-guide','topic-badges-guide','blog-guide','guide-glow-guide'],
+ titles:['আজকের মিশন',"Today's Missions",'সিলেবাস যাত্রা','Syllabus Journey','২৫ মিনিট ফোকাস','25-minute Focus','পড়ার সঙ্গী','Study Buddy','নিজের রেকর্ড ভাঙো','Beat Your Record','রহস্য বাক্স','Mystery Box','ভুলের খাতা','Mistake Book','সাপ্তাহিক লিগ','Weekly League','ভাগ্য পরীক্ষা','Lucky Test','পড়ার রুম','Study Room','স্ট্রিক','Streak','সার্কুলার থেকে প্ল্যান','Circular-to-Plan','দুর্বলতা রাডার','Weakness Radar','আইকন সেট','Icon Sets','মুড অনুযায়ী','Mood-based','টপিক ব্যাজ','Topic Badges','ব্লগ —','Blog —','জ্বলজ্বল','glows when']};
 (function(){
  var KEY='turingGuideSeen_v1',L=window.GUIDE_LATEST,unseen=false;
  try{unseen=localStorage.getItem(KEY)!==L.version}catch(e){unseen=true}
