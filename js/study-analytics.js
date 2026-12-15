@@ -448,20 +448,29 @@ function dFlush(){var C=dCloud();if(!C)return Promise.resolve();
 function dQuery(C,field,val){var F=C.M.fs;return F.getDocs(F.query(F.collection(C.fdb,DCOL),F.where(field,'==',val))).then(function(s){var a=[];s.forEach(function(d){a.push(d.data())});return a})}
 function dStart(lv){
  var C=dCloud(),name=(($('saDName')||{}).value||'').trim().slice(0,30),day=dToday();
- if(DS.busy||ACT)return;
+ if(DS.busy){toast('⏳ পরীক্ষা চালু হচ্ছে… একটু অপেক্ষা করুন।');return}
+ if(ACT){toast('আগের পরীক্ষাটা এখনো চলছে। সেটা শেষ করুন আগে।');return}
  if(!C){toast('দৈনিক পরীক্ষা শুরু করতে ইন্টারনেট ও লগইন লাগবে।');return}
- if(name.length<2){toast('ড্যাশবোর্ডে দেখানোর জন্য আপনার নাম লিখুন।');return}
+ if(name.length<2){toast('ড্যাশবোর্ডে দেখানোর জন্য আপনার নাম লিখুন।');var ni=$('saDName');if(ni)ni.focus();return}
  try{localStorage.setItem(KDN,name)}catch(e){}
- var items=dSet(day,lv);if(items.length<DQN){toast('পর্যাপ্ত MCQ নেই।');return}
+ var items=dSet(day,lv);if(items.length<DQN){toast('পর্যাপ্ত MCQ নেই। প্রশ্ন লোড হওয়া পর্যন্ত অপেক্ষা করে আবার চেষ্টা করুন।');return}
  modal(LV[lv].name+' পরীক্ষা আজ একবারই দেওয়া যাবে। এখন শুরু করবেন?','শুরু করুন','এখন না',function(){
   if(dToday()!==day){render();return}
   var r={uid:C.uid,name:name,day:day,lv:lv,status:'started',score:0,right:0,wrong:0,skipped:DQN,used:0,passed:false};
   DS.busy=true;toast('⏳ পরীক্ষা চালু হচ্ছে…');
-  C.M.fs.setDoc(dDoc(C,r),dData(C,r)).then(function(){
-   DS.busy=false;dPut(r);var now=Date.now();
-   ACT={id:'d'+day+'_'+lv,daily:{uid:r.uid,name:name,day:day},start:now,deadline:Math.min(now+DQN*LV[lv].sec*1000,dEnd(day)),lv:lv,n:DQN,sec:LV[lv].sec,chs:['দৈনিক পরীক্ষা'],items:items,cur:0};
-   saveAct();V.view='exam';render();startTick();
-  }).catch(function(e){DS.busy=false;toast(e&&e.code==='permission-denied'?'শুরু করা যায়নি। হয়তো আজ এই পরীক্ষা দিয়ে ফেলেছেন।':'শুরু করা যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।');dRefreshMine()})})}
+  var fail=function(e){DS.busy=false;
+   toast(e&&e.code==='permission-denied'?'শুরু করা যায়নি (permission-denied)। Firebase rules-এ dailyScores-এর অনুমতি publish করা হয়নি।':'শুরু করা যায়নি ('+((e&&e.code)||'error')+')। ইন্টারনেট দেখে আবার চেষ্টা করুন।');
+   dRefreshMine()};
+  /* আগে দেখে নেওয়া: আজ এই স্তরে অংশ নেওয়া হয়ে থাকলে পরিষ্কার করে বলা,
+     আর rules-এ অনুমতি না থাকলে সেটাও permission-denied হিসেবে ধরা পড়বে */
+  C.M.fs.getDoc(dDoc(C,r)).then(function(snap){
+   if(snap&&snap.exists&&snap.exists()){DS.busy=false;toast('আজ এই পরীক্ষায় আপনি অংশ নিয়েছেন। কাল আবার দেওয়া যাবে।');dRefreshMine();render();return}
+   return C.M.fs.setDoc(dDoc(C,r),dData(C,r)).then(function(){
+    DS.busy=false;dPut(r);var now=Date.now();
+    ACT={id:'d'+day+'_'+lv,daily:{uid:r.uid,name:name,day:day},start:now,deadline:Math.min(now+DQN*LV[lv].sec*1000,dEnd(day)),lv:lv,n:DQN,sec:LV[lv].sec,chs:['দৈনিক পরীক্ষা'],items:items,cur:0};
+    saveAct();V.view='exam';render();startTick();
+   });
+  }).catch(fail)})}
 function dDone(A,R){var d=A.daily;dPut({uid:d.uid,name:d.name,day:d.day,lv:A.lv,status:'done',score:R.score,right:R.right,wrong:R.wrong,skipped:R.skipped,used:R.used,passed:R.passed,up:0});dFlush()}
 function viewDay(){
  var today=dToday(),mine=dMine(),name='';try{name=localStorage.getItem(KDN)||''}catch(e){}

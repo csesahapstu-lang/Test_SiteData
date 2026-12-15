@@ -35,6 +35,53 @@ service cloud.firestore {
       }
     }
 
+    // দৈনিক পরীক্ষার স্কোর (Self Assessment > দৈনিক পরীক্ষা):
+    // - login করা (যাচাই করা email) সবাই ড্যাশবোর্ড পড়তে পারবে
+    // - নিজের স্কোরই শুধু লেখা যাবে; doc id হতে হবে uid_day_lv,
+    //   যাতে একদিনে এক স্তরে একবারের বেশি অংশ নেওয়া না যায়
+    // - শুরু (started) থেকে শেষ (done) হওয়ার update-ই শুধু চলবে
+    match /dailyScores/{docId} {
+      function ownDaily() {
+        return signedIn()
+          && request.resource.data.uid == request.auth.uid
+          && docId == request.auth.uid + '_' + string(request.resource.data.day)
+                      + '_' + string(request.resource.data.lv)
+          && request.resource.data.lv in [0, 1, 2]
+          && request.resource.data.day is int
+          && request.resource.data.name is string
+          && request.resource.data.name.size() >= 2
+          && request.resource.data.name.size() <= 30
+          && request.resource.data.score is number
+          && request.resource.data.score >= -15
+          && request.resource.data.score <= 20
+          && request.resource.data.right is int
+          && request.resource.data.right >= 0 && request.resource.data.right <= 20
+          && request.resource.data.wrong is int
+          && request.resource.data.wrong >= 0 && request.resource.data.wrong <= 20
+          && request.resource.data.skipped is int
+          && request.resource.data.skipped >= 0 && request.resource.data.skipped <= 20
+          && request.resource.data.used is int
+          && request.resource.data.used >= 0 && request.resource.data.used <= 3600
+          && request.resource.data.passed is bool
+          && request.resource.data.expireAt is timestamp;
+      }
+      allow read: if signedIn();
+      allow create: if ownDaily()
+        && request.resource.data.status in ['started', 'done'];
+      allow update: if ownDaily()
+        && resource.data.uid == request.auth.uid
+        && request.resource.data.day == resource.data.day
+        && request.resource.data.lv == resource.data.lv
+        && ((resource.data.status == 'started'
+             && request.resource.data.status == 'done')
+            || (resource.data.status == 'done'
+                && request.resource.data.status == 'done'));
+      // ৩০ দিন পেরোনো নিজের পুরনো স্কোর মোছা যাবে; admin সব মুছতে পারবে
+      allow delete: if isAdmin()
+        || (signedIn() && resource.data.uid == request.auth.uid
+            && resource.data.expireAt <= request.time);
+    }
+
     // উপরের বাইরে সবকিছু বন্ধ
     match /{document=**} {
       allow read, write: if false;
