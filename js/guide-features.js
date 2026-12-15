@@ -122,7 +122,7 @@ en:'<h3>📊 Visualization — Algorithm Lab</h3>'+
 window.addGuideFeature({id:'syllabus-explorer',
 bn:'<h3>🧭 সিলেবাস এক্সপ্লোরার</h3>'+
 '<p>বইয়ের সূচিপত্র ধরে অধ্যায় → টপিক → সেই টপিকের প্রশ্ন, এক জায়গায়। কোন টপিকে কতটা পড়া বাকি তা বোঝার জন্য সবচেয়ে ভালো জায়গা।</p><ol>'+
-'<li>সাইডবারের <b>সিলেবাস এক্সপ্লোরার</b> খুলুন। বামে/উপরে <b>সূচিপত্র</b> — অধ্যায়ের তালিকা, প্রতিটায় কত টপিক শেষ হয়েছে (যেমন ৩/১০) দেখায়।</li>'+
+'<li>সাইডবারের <b>সিলেবাস</b> খুলে উপরের <b>🧭 এক্সপ্লোরার</b> tab চাপুন। বামে/উপরে <b>সূচিপত্র</b> — অধ্যায়ের তালিকা, প্রতিটায় কত টপিক শেষ হয়েছে (যেমন ৩/১০) দেখায়।</li>'+
 '<li>অধ্যায় বাছলে তার টপিকগুলো আসে। টপিকে চাপ দিলে <b>মূল কথা</b>, সেই টপিকের <b>রিটেন প্রশ্নোত্তর</b> আর <b>এমসিকিউ</b> (সঠিক উত্তরসহ) একসাথে দেখায়।</li>'+
 '<li>টপিক পড়া শেষ হলে <b>পড়া শেষ</b> টিক দিন — সূচিপত্রের হিসাব সঙ্গে সঙ্গে বদলে যাবে।</li>'+
 '<li>উপরের সার্চে শব্দ লিখে টপিক খুঁজুন। কিছু না মিললে অন্য শব্দ দিয়ে খুঁজুন।</li>'+
@@ -131,7 +131,7 @@ bn:'<h3>🧭 সিলেবাস এক্সপ্লোরার</h3>'+
 '<p>নিজের বানানো সিলেবাসের জন্য আলাদা <b>📚 সিলেবাস</b> section আছে; এক্সপ্লোরার হলো বইয়ের তৈরি সূচিপত্র।</p>',
 en:'<h3>🧭 Syllabus Explorer</h3>'+
 '<p>Chapter → topic → that topic’s questions, following the book’s table of contents. The best place to see how much of each topic remains.</p><ol>'+
-'<li>Open <b>সিলেবাস এক্সপ্লোরার</b> (Syllabus Explorer) in the sidebar. The <b>contents</b> list shows chapters with how many topics are done (e.g. 3/10).</li>'+
+'<li>Open <b>সিলেবাস</b> (Syllabus) in the sidebar and tap the <b>🧭 এক্সপ্লোরার</b> tab at the top. The <b>contents</b> list shows chapters with how many topics are done (e.g. 3/10).</li>'+
 '<li>Pick a chapter to see its topics. Tap a topic for its <b>key points</b>, <b>written Q&amp;A</b> and <b>MCQs</b> with correct answers, all together.</li>'+
 '<li>Tick <b>পড়া শেষ</b> (done) when a topic is finished — the contents count updates at once.</li>'+
 '<li>Search topics by keyword at the top; try another word if nothing matches.</li>'+
@@ -147,9 +147,9 @@ bn:'<h3>🏠 হোম ও সাইডবার — কোনটা কোথ�
 '<li><b>সার্চ, ফিল্টার ও প্রগ্রেস</b> — কিওয়ার্ড/#ট্যাগ সার্চ, ফিল্টার রিসেট, সময় মুছুন, গাইড বাটন।</li>'+
 '<li><b>MCQ Practice</b> — MCQ মোড; <b>Wrong Tracking / Next Read</b> — ভুল করা MCQ আবার পড়া (শুধু MCQ মোডে)।</li>'+
 '<li><b>Self Assessment</b> — সময়বাঁধা পরীক্ষা ও দৈনিক পরীক্ষা।</li>'+
-'<li><b>সিলেবাস</b> — নিজের সিলেবাস; <b>সিলেবাস এক্সপ্লোরার</b> — বইয়ের সূচিপত্র ধরে পড়া।</li>'+
+'<li><b>সিলেবাস</b> — একটাই item, ভিতরে দুটো tab: নিজের সিলেবাস আর এক্সপ্লোরার (বইয়ের সূচিপত্র)।</li>'+
 '<li><b>ফ্ল্যাশকার্ড, লজিক পাজল, Skim through, শূন্যস্থান পূরণ, কম্পেয়ার কার্ড, ভিজুয়ালাইজেশন</b> — অনুশীলনের আলাদা আলাদা মোড, প্রতিটার বিস্তারিত এই গাইডেই আছে।</li>'+
-'<li><b>Reminisce</b> — আজকের পড়ার লগ; <b>Day to day progress</b> — গত ৭ দিন।</li>'+
+'<li><b>Reminisce</b> — একটাই item, ভিতরে দুটো tab: আজকের পড়ার লগ আর Day to day progress (গত ৭ দিন)।</li>'+
 '<li><b>সাম্প্রতিক সার্কুলার ও পরীক্ষা</b> — সরকারি সার্কুলার/ব্যাংক পরীক্ষার খবর।</li>'+
 '<li><b>থিম, ভাষা ও ফন্ট</b> — সাজসজ্জা; <b>Help &amp; Support</b> — এই গাইড; <b>Account / Sync</b> — লগইন, ইউজার প্যানেল, সিঙ্ক।</li></ul>'+
 '<p><b>গাইডে খুঁজুন:</b> গাইডের উপরে <b>গাইডে খুঁজুন…</b> ঘরে শব্দ লিখলেই (যেমন “ভিডিও”, “সার্কুলার”, “ভিজুয়ালাইজেশন”) সেই section চলে আসবে। <b>সব খুলুন</b> চাপলে সব section একসাথে খোলে।</p>',
@@ -161,7 +161,7 @@ en:'<h3>🏠 Home &amp; sidebar — what is where</h3>'+
 '<li><b>Self Assessment</b> — timed exams and the daily exam.</li>'+
 '<li><b>Syllabus</b> — your own syllabus; <b>Syllabus Explorer</b> — study by the book’s contents.</li>'+
 '<li><b>Flashcards, Logic Puzzle, Skim through, Fill in the blanks, Compare cards, Visualization</b> — separate practice modes, each detailed in this guide.</li>'+
-'<li><b>Reminisce</b> — today’s study log; <b>Day to day progress</b> — last 7 days.</li>'+
+'<li><b>Reminisce</b> — one item with two tabs inside: today’s study log and Day to day progress (last 7 days).</li>'+
 '<li><b>Recent circulars &amp; exams</b> — government circulars and bank exam news.</li>'+
 '<li><b>Theme, language &amp; font</b> — appearance; <b>Help &amp; Support</b> — this guide; <b>Account / Sync</b> — login, user panel, sync.</li></ul>'+
 '<p>সাইডবারে এখন শুধু <b>রঙিন আইকন</b> — কোনো বর্ডার বা টাইল নেই, প্রতিটা মডিউলের নিজের রঙ; যেটা খোলা আছে তার আইকন গাঢ় রঙে দেখাবে আর নিচে ছোট্ট dot থাকবে।</p>'+
@@ -384,11 +384,11 @@ en:'<h3>🏆 Weekly League — last 7 days ranking (new)</h3><ol>' +
 
 window.addGuideFeature({id:'lucky-test-guide',
 bn:'<h3>🎲 ভাগ্য পরীক্ষা — প্রতিদিন একটা surprise প্রশ্ন (নতুন)</h3><ol>' +
-'<li><b>হোমপেজে</b> Written/MCQ switch-এর নিচে <b>🎲 ভাগ্য পরীক্ষা</b> কার্ডে প্রতিদিন একটা surprise MCQ থাকবে — <b>সবার জন্য একই প্রশ্ন</b>, তারিখ থেকে বাছাই করা।</li>' +
+'<li><b>Self Assessment</b>-এ <b>🎲 ভাগ্য পরীক্ষা</b> কার্ডে প্রতিদিন একটা surprise MCQ থাকবে — <b>সবার জন্য একই প্রশ্ন</b>, তারিখ থেকে বাছাই করা।</li>' +
 '<li>সঠিক হলে <b>+১০ bonus point</b>, ভুল হলে প্রশ্নটা <b>ভুলের খাতায়</b> যাবে যাতে পরে শেখা হয়। দিনে <b>একবারই</b> চেষ্টা করা যাবে।</li>' +
 '<li>মোট bonus point tab-এর উপরেই দেখাবে, অন্য ডিভাইসেও sync হয়ে যাবে।</li></ol>',
 en:'<h3>🎲 Lucky Test — one surprise question a day (new)</h3><ol>' +
-'<li>On the <b>homepage</b>, below the Written/MCQ switch, the <b>🎲 Lucky Test</b> card holds one surprise MCQ every day — <b>the same question for everyone</b>, picked from the date.</li>' +
+'<li>In <b>Self Assessment</b>, the <b>🎲 Lucky Test</b> card holds one surprise MCQ every day — <b>the same question for everyone</b>, picked from the date.</li>' +
 '<li>Correct earns <b>+10 bonus points</b>; wrong sends the question to your <b>Mistake Book</b> so you learn it later. <b>One attempt</b> per day.</li>' +
 '<li>Your total bonus points show at the top of the tab and sync to your other devices.</li></ol>'});
 
@@ -405,11 +405,11 @@ en:'<h3>👥 Study Room — study together by topic (new)</h3><ol>' +
 window.addGuideFeature({id:'streak-guide',
 bn:'<h3>🔥 স্ট্রিক — টানা পড়ার দিনের আগুন (নতুন)</h3><ol>' +
 '<li>প্রতিদিন অন্তত <b>একটা MCQ উত্তর</b> দিলেই সেই দিনটা streak-এ যোগ হবে। <b>একদিন বাদ গেলেই</b> আগুন নিভে streak শূন্য থেকে শুরু হবে।</li>' +
-'<li>হোমপেজের কার্ডে <b>🔥 স্ট্রিক</b> চাপলে টানা দিন, সেরা streak আর শেষ ৭ দিনের ছবি দেখা যাবে। আজ পড়া না হলে সতর্কবার্তাও আসবে।</li>' +
+'<li>Account/profile panel-এ <b>🔥 স্ট্রিক</b> চাপলে টানা দিন, সেরা streak আর শেষ ৭ দিনের ছবি দেখা যাবে। আজ পড়া না হলে সতর্কবার্তাও আসবে।</li>' +
 '<li>Streak <b>নামের পাশে</b> Account panel, ব্লগ, সাপ্তাহিক লিগ আর পড়ার রুমে দেখায় — অন্যরাও বুঝবে আপনি নিয়মিত পড়ছেন।</li></ol>',
 en:'<h3>🔥 Streak — the flame of consecutive study days (new)</h3><ol>' +
 '<li>Answer at least <b>one MCQ every day</b> and the day joins your streak. <b>Miss one day</b> and the flame goes out — the streak restarts from zero.</li>' +
-'<li>Tap <b>🔥 Streak</b> on the homepage card to see your current run, best streak and the last 7 days, with a warning if you have not studied today.</li>' +
+'<li>Tap <b>🔥 Streak</b> in your Account/profile panel to see your current run, best streak and the last 7 days, with a warning if you have not studied today.</li>' +
 '<li>Your streak shows <b>beside your name</b> in the Account panel, Blog, Weekly League and Study Room — others can see you study regularly.</li></ol>'});
 
 
@@ -426,7 +426,7 @@ en:'<h3>🎯 Today\'s Missions — three goals every day (new)</h3><ol>' +
 
 window.addGuideFeature({id:'syllabus-journey-guide',
 bn:'<h3>🗺️ সিলেবাস যাত্রা — chapter ধরে পথ (নতুন)</h3><ol>' +
-'<li><b>সিলেবাস এক্সপ্লোরার</b>-এর উপরে <b>🗺️ সিলেবাস যাত্রা</b> কার্ডে <b>পথ দেখুন</b> চাপলে সব chapter পথের node হিসেবে সাজানো।</li>' +
+'<li>সিলেবাসের <b>এক্সপ্লোরার</b> tab-এর উপরে <b>🗺️ সিলেবাস যাত্রা</b> কার্ডে <b>পথ দেখুন</b> চাপলে সব chapter পথের node হিসেবে সাজানো।</li>' +
 '<li>Chapter-এর MCQ উত্তর দিলে সেই node-এর শতাংশ বাড়বে; <b>১০০%</b> হলে সবুজ ✓। জ্বলজ্বলে <b>📍 node</b>-টাই আপনার এখনকার অবস্থান।</li>' +
 '<li>সব chapter শেষ হলে পথের শেষে <b>🏁</b> — পুরো সিলেবাস শেষ।</li></ol>',
 en:'<h3>🗺️ Syllabus Journey — the path through chapters (new)</h3><ol>' +
@@ -474,9 +474,83 @@ en:'<h3>🎁 Mystery Box — the weekly reward (new)</h3><ol>' +
 '<li>Track progress via <b>🎁 Mystery Box</b> on the <b>Study Plan</b> or <b>Account panel</b> card; when unlocked, tap <b>Open the box</b>.</li>' +
 '<li>Inside may be <b>+50 bonus points</b>, a <b>special hard question</b> with its answer, or the <b>🏅 Warrior of the Week</b> title. Once per week.</li></ol>'});
 
-window.GUIDE_LATEST={version:'2026.12.16z',
- ids:['daily-missions-guide','syllabus-journey-guide','focus-timer-guide','study-buddy-guide','beat-record-guide','mystery-box-guide','mistake-book-guide','weekly-league-guide','lucky-test-guide','study-room-guide','streak-guide','circular-plan-guide','weakness-radar-guide','icon-sets-guide','mood-study-plan-guide','topic-badges-guide','blog-guide','guide-glow-guide'],
- titles:['আজকের মিশন',"Today's Missions",'সিলেবাস যাত্রা','Syllabus Journey','২৫ মিনিট ফোকাস','25-minute Focus','পড়ার সঙ্গী','Study Buddy','নিজের রেকর্ড ভাঙো','Beat Your Record','রহস্য বাক্স','Mystery Box','ভুলের খাতা','Mistake Book','সাপ্তাহিক লিগ','Weekly League','ভাগ্য পরীক্ষা','Lucky Test','পড়ার রুম','Study Room','স্ট্রিক','Streak','সার্কুলার থেকে প্ল্যান','Circular-to-Plan','দুর্বলতা রাডার','Weakness Radar','আইকন সেট','Icon Sets','মুড অনুযায়ী','Mood-based','টপিক ব্যাজ','Topic Badges','ব্লগ —','Blog —','জ্বলজ্বল','glows when']};
+window.addGuideFeature({id:'daily-puzzle-guide',
+bn:'<h3>🧩 দিনের পাজল — সবার একই পাজল, প্রতিদিন নতুন (নতুন)</h3><ol>' +
+'<li><b>লজিক পাজল</b> module-এ <b>🧩 দিনের পাজল</b> কার্ডে <b>খেলুন</b> চাপুন। সেদিন সবার জন্য একই পাজল — সংখ্যার ধারা, বাইনারি, CPU scheduling বা page fault থেকে একটা।</li>' +
+'<li>সঠিক উত্তর হলে <b>+১৫ point</b> আর ব্যাখ্যা দেখা যাবে। দিনে একবারই খেলা যাবে, পরের দিন নতুন পাজল।</li></ol>',
+en:'<h3>🧩 Daily Puzzle — same puzzle for everyone, new every day (new)</h3><ol>' +
+'<li>Tap <b>Play</b> on the <b>🧩 Daily Puzzle</b> card inside the <b>Logic Puzzle</b> module. Everyone gets the same puzzle that day — a number sequence, binary, CPU scheduling or page-fault question.</li>' +
+'<li>A correct answer earns <b>+15 points</b> with an explanation. Once per day; a new puzzle tomorrow.</li></ol>'});
+
+window.addGuideFeature({id:'one-minute-read-guide',
+bn:'<h3>📚 এক মিনিটের পড়া — ব্যস্ত দিনে streak বাঁচান (নতুন)</h3><ol>' +
+'<li><b>স্টাডি প্ল্যান</b>-এ <b>📚 এক মিনিটের পড়া</b> কার্ডে <b>পড়ুন</b> চাপলেই সেদিনের একটা Written প্রশ্ন-উত্তর আসবে।</li>' +
+'<li>পুরো <b>১ মিনিট</b> পড়লেই +৫ point আর আজকের <b>🔥 streak বেঁচে যাবে</b> — যেদিন পড়ার সময় নেই, সেদিনের জন্য।</li></ol>',
+en:'<h3>📚 One-minute Read — save your streak on a busy day (new)</h3><ol>' +
+'<li>Tap <b>Read</b> on the <b>📚 One-minute Read</b> card inside <b>Study Plan</b> for that day\'s Written question and answer.</li>' +
+'<li>Read for the full <b>1 minute</b> to earn +5 points and save today\'s <b>🔥 streak</b> — made for days with no study time.</li></ol>'});
+
+window.addGuideFeature({id:'revenge-test-guide',
+bn:'<h3>🔁 প্রতিশোধ পরীক্ষা — সবচেয়ে বেশি ভুল করা প্রশ্নের সাপ্তাহিক পরীক্ষা (নতুন)</h3><ol>' +
+'<li>MCQ অংশে ভুলের খাতার নিচে <b>🔁 প্রতিশোধ পরীক্ষা</b> কার্ডে <b>শুরু করুন</b> চাপুন।</li>' +
+'<li>ভুলের খাতা আর Next Read থেকে <b>সবচেয়ে বেশি আটকে থাকা ১০টা প্রশ্ন</b> আসবে। প্রতিটা সঠিক উত্তরে +৫ point।</li>' +
+'<li>সব সঠিক হলে 🎉 পুরো প্রতিশোধ — প্রশ্নগুলো এখন আপনার। বাকিগুলো খাতায় থেকে আবার সুযোগ পাবে।</li></ol>',
+en:'<h3>🔁 Revenge Test — weekly test of your most-missed questions (new)</h3><ol>' +
+'<li>Tap <b>Start</b> on the <b>🔁 Revenge Test</b> card below the Mistake Book in the MCQ section.</li>' +
+'<li>Your <b>10 most-stuck questions</b> from the Mistake Book and Next Read appear. Each correct answer earns +5 points.</li>' +
+'<li>All correct means 🎉 full revenge — those questions are yours now. The rest stay in the book for another round.</li></ol>'});
+
+
+window.addGuideFeature({id:'target-lock-guide',
+bn:'<h3>🎯 টার্গেট লক — এক অধ্যায় শেষ না হওয়া পর্যন্ত ওইটাই (নতুন)</h3><ol>' +
+'<li><b>Self Assessment</b>-এ প্রস্তুতির মিটার কার্ডে <b>🎯 টার্গেট লক</b> চেপে একটা অধ্যায় বেছে লক করুন।</li>' +
+'<li>লক থাকলে MCQ-তে <b>শুধু ওই অধ্যায়ের</b> প্রশ্নই দেখাবে — মন এদিক-ওদিক যাবে না।</li>' +
+'<li>শেষ হলে বা মন বদলালে একই জায়গা থেকে <b>🔓 Unlock</b> করুন।</li></ol>',
+en:'<h3>🎯 Target Lock — one chapter until finished (new)</h3><ol>' +
+'<li>Tap <b>🎯 Target Lock</b> on the readiness card in <b>Self Assessment</b> and lock one chapter.</li>' +
+'<li>While locked, MCQ shows <b>only that chapter</b> — no drifting.</li>' +
+'<li>Unlock anytime from the same place with <b>🔓 Unlock</b>.</li></ol>'});
+
+window.addGuideFeature({id:'readiness-meter-guide',
+bn:'<h3>📊 প্রস্তুতির মিটার — পরীক্ষার জন্য কতটা তৈরি (নতুন)</h3><ol>' +
+'<li><b>Self Assessment</b>-এ <b>📊 প্রস্তুতির মিটার</b> শতাংশে দেখাবে আপনি কতটা তৈরি।</li>' +
+'<li>হিসাব: কতটা প্রশ্নের উত্তর দিয়েছেন (coverage), কতটা সঠিক (accuracy), আর ভুলের খাতায় কয়টা দুর্বল প্রশ্ন বাকি।</li>' +
+'<li>প্রতিদিন MCQ উত্তর দিলে আর ভুল শুধরালে মিটার বাড়বে।</li></ol>',
+en:'<h3>📊 Readiness Meter — how exam-ready you are (new)</h3><ol>' +
+'<li>The <b>📊 Readiness Meter</b> in <b>Self Assessment</b> shows your readiness as a percentage.</li>' +
+'<li>It counts coverage (answered), accuracy (correct), and weak questions left in the Mistake Book.</li>' +
+'<li>Answer MCQs daily and fix mistakes to raise the meter.</li></ol>'});
+
+window.addGuideFeature({id:'bedtime-revision-guide',
+bn:'<h3>🌙 ঘুমানোর আগের রিভিশন — ৫টা কার্ড, তারপর ঘুম (নতুন)</h3><ol>' +
+'<li><b>Self Assessment</b>-এর প্রস্তুতির মিটার কার্ডে <b>🌙 ঘুমানোর আগের রিভিশন</b> চাপলেই আজকের ৫টা প্রশ্ন কার্ড আকারে আসবে।</li>' +
+'<li>নিজে ভেবে <b>👁 উত্তর দেখুন</b> চাপুন, পরের কার্ডে যান। ৫টা শেষ হলে +১০ point আর streak বাঁচবে।</li></ol>',
+en:'<h3>🌙 Bedtime Revision — 5 cards, then sleep (new)</h3><ol>' +
+'<li>Tap <b>🌙 Bedtime Revision</b> on the readiness card in <b>Self Assessment</b> for today\'s 5 question cards.</li>' +
+'<li>Think first, tap <b>👁 Show answer</b>, move on. Finishing all 5 earns +10 points and saves your streak.</li></ol>'});
+
+window.addGuideFeature({id:'speed-run-guide',
+bn:'<h3>🏃 স্পিড রান — ৬০ সেকেন্ডে কয়টা সঠিক (নতুন)</h3><ol>' +
+'<li><b>Self Assessment</b>-এর প্রস্তুতির মিটার কার্ডে <b>🏃 স্পিড রান</b> চাপলেই ৬০ সেকেন্ডের timer চালু, একটার পর একটা MCQ।</li>' +
+'<li>যত বেশি সঠিক, তত ভালো। নিজের সেরা রেকর্ড জমা থাকবে — পরেরবার সেটা ভাঙার চেষ্টা করুন।</li></ol>',
+en:'<h3>🏃 Speed Run — how many correct in 60 seconds (new)</h3><ol>' +
+'<li>Tap <b>🏃 Speed Run</b> on the readiness card in <b>Self Assessment</b> to start a 60-second MCQ sprint.</li>' +
+'<li>Your best score is saved as your personal record — beat it next time.</li></ol>'});
+
+window.addGuideFeature({id:'certificate-guide',
+bn:'<h3>🎓 অধ্যায় সার্টিফিকেট — শেষ করলেই নামসহ সার্টিফিকেট (নতুন)</h3><ol>' +
+'<li><b>Self Assessment</b>-এর প্রস্তুতির মিটার কার্ডে <b>🎓 সার্টিফিকেট</b> চাপলে প্রতিটা অধ্যায়ের অগ্রগতি দেখা যাবে।</li>' +
+'<li>কোনো অধ্যায়ের <b>সব MCQ শেষ</b> হলেই নামসহ সার্টিফিকেট ছবি তৈরি হবে — <b>Download</b> বা <b>Share</b> করা যাবে।</li>' +
+'<li>নাম Account panel-এর profile নাম থেকে আসবে।</li></ol>',
+en:'<h3>🎓 Chapter Certificate — finish a chapter, earn it with your name (new)</h3><ol>' +
+'<li>Tap <b>🎓 Certificate</b> on the readiness card in <b>Self Assessment</b> to see every chapter\'s progress.</li>' +
+'<li>Finish <b>every MCQ of a chapter</b> to generate a certificate image with your name — <b>Download</b> or <b>Share</b> it.</li>' +
+'<li>The name comes from your Account panel profile.</li></ol>'});
+
+
+window.GUIDE_LATEST={version:'2026.12.16ab',
+ ids:['target-lock-guide','readiness-meter-guide','bedtime-revision-guide','speed-run-guide','certificate-guide','daily-puzzle-guide','one-minute-read-guide','revenge-test-guide','daily-missions-guide','syllabus-journey-guide','focus-timer-guide','study-buddy-guide','beat-record-guide','mystery-box-guide','mistake-book-guide','weekly-league-guide','lucky-test-guide','study-room-guide','streak-guide','circular-plan-guide','weakness-radar-guide','icon-sets-guide','mood-study-plan-guide','topic-badges-guide','blog-guide','guide-glow-guide'],
+ titles:['টার্গেট লক','Target Lock','প্রস্তুতির মিটার','Readiness Meter','ঘুমানোর আগের রিভিশন','Bedtime Revision','স্পিড রান','Speed Run','অধ্যায় সার্টিফিকেট','Chapter Certificate','দিনের পাজল','Daily Puzzle','এক মিনিটের পড়া','One-minute Read','প্রতিশোধ পরীক্ষা','Revenge Test','আজকের মিশন',"Today's Missions",'সিলেবাস যাত্রা','Syllabus Journey','২৫ মিনিট ফোকাস','25-minute Focus','পড়ার সঙ্গী','Study Buddy','নিজের রেকর্ড ভাঙো','Beat Your Record','রহস্য বাক্স','Mystery Box','ভুলের খাতা','Mistake Book','সাপ্তাহিক লিগ','Weekly League','ভাগ্য পরীক্ষা','Lucky Test','পড়ার রুম','Study Room','স্ট্রিক','Streak','সার্কুলার থেকে প্ল্যান','Circular-to-Plan','দুর্বলতা রাডার','Weakness Radar','আইকন সেট','Icon Sets','মুড অনুযায়ী','Mood-based','টপিক ব্যাজ','Topic Badges','ব্লগ —','Blog —','জ্বলজ্বল','glows when']};
 (function(){
  var KEY='turingGuideSeen_v1',L=window.GUIDE_LATEST,unseen=false;
  try{unseen=localStorage.getItem(KEY)!==L.version}catch(e){unseen=true}

@@ -602,13 +602,13 @@
       }
       bc.appendChild(hostBtn('খাতা দেখুন', 'book'));
     }
-    /* 🎲 ভাগ্য পরীক্ষা + 🔥 স্ট্রিক → হোম (modebar-এর নিচে) */
-    var mb = document.querySelector('.modebar');
-    if (mb && !document.getElementById('intHomeCard')) {
+    /* 🎲 ভাগ্য পরীক্ষা → Self Assessment (হোমপেজ পরিষ্কার) */
+    var saL = document.getElementById('saRoot');
+    if (saL && !document.getElementById('intHomeCard')) {
       var hc = document.createElement('div');
       hc.id = 'intHomeCard';
       hc.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 10px;padding:10px 12px;border:1.5px solid var(--border);border-radius:14px;background:var(--card)';
-      mb.parentNode.insertBefore(hc, mb.nextSibling);
+      saL.insertBefore(hc, saL.firstChild);
     }
     var hc2 = document.getElementById('intHomeCard');
     if (hc2) {
@@ -617,7 +617,19 @@
         (doneToday ? 'আজকেরটা দেওয়া হয়েছে · ⭐ ' + bn(+ls.points || 0) + ' point' : 'আজকের surprise প্রশ্ন তৈরি · সঠিক হলে +১০ point') +
         '</span><span style="color:#ea580c;font-weight:800">🔥 ' + bn(streakNow()) + ' দিন</span>';
       hc2.appendChild(hostBtn(doneToday ? 'ফলাফল দেখুন' : '🎲 খেলুন', 'lucky'));
-      hc2.appendChild(hostBtn('🔥 স্ট্রিক', 'streak'));
+    }
+    /* 🔥 স্ট্রিক → Account/profile panel */
+    var acctS = document.getElementById('sp-account');
+    if (acctS && !document.getElementById('intStreakCard')) {
+      var sc = document.createElement('div');
+      sc.id = 'intStreakCard';
+      sc.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 10px;padding:10px 12px;border:1.5px solid var(--border);border-radius:14px;background:var(--card)';
+      acctS.appendChild(sc);
+    }
+    var sc2 = document.getElementById('intStreakCard');
+    if (sc2) {
+      sc2.innerHTML = '<span style="color:#ea580c;font-weight:800">🔥 স্ট্রিক ' + bn(streakNow()) + ' দিন</span>';
+      sc2.appendChild(hostBtn('🔥 স্ট্রিক দেখুন', 'streak'));
     }
     /* 👥 পড়ার রুম → ব্লগের header-এ বাটন */
     var blogCh = document.querySelector('.blogov .ch');

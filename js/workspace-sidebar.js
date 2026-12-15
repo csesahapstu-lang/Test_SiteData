@@ -589,4 +589,57 @@
  if(window.MutationObserver)new MutationObserver(keepHandle).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['open']});
  document.addEventListener('fullscreenchange',keepHandle);
  keepHandle();
+
+ /* ===== Merge: সিলেবাস+এক্সপ্লোরার একটায়, Reminisce+Day to day একটায় ===== */
+ document.querySelectorAll('[data-go="explorer"],[data-go="daily"]').forEach(function(b){b.style.display='none'});
+ function tabBar(id,items,active,onPick){
+  var bar=document.createElement('div');bar.id=id;
+  bar.style.cssText='display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px';
+  items.forEach(function(it){
+   var b=document.createElement('button');b.type='button';b.textContent=it[1];
+   b.setAttribute('aria-pressed',it[0]===active?'true':'false');
+   b.style.cssText='border:1.5px solid var(--border,#ccc);border-radius:999px;padding:7px 16px;font-weight:800;cursor:pointer;background:'+(it[0]===active?'var(--accent,#2563eb)':'var(--card,transparent)')+';color:'+(it[0]===active?'#fff':'var(--fg,inherit)');
+   b.onclick=function(){onPick(it[0])};bar.appendChild(b);
+  });
+  return bar;
+ }
+ function injectSylTabs(){
+  var syl=document.getElementById('sylRoot');
+  if(syl&&!syl.hidden&&!syl.querySelector('#sylTabs')){
+   syl.insertBefore(tabBar('sylTabs',[['syl','📚 সিলেবাস'],['exp','🧭 এক্সপ্লোরার']],'syl',function(k){
+    if(k==='exp'){try{window.SylAPI&&window.SylAPI.close()}catch(e){} if(window.SylExplorer)window.SylExplorer.open();}
+   }),syl.firstChild);
+  }
+  var sx=document.getElementById('sxRoot');
+  if(sx&&!sx.hidden&&!sx.querySelector('#sylTabs')){
+   var host=sx.querySelector('.sx-in')||sx;
+   host.insertBefore(tabBar('sylTabs',[['syl','📚 সিলেবাস'],['exp','🧭 এক্সপ্লোরার']],'exp',function(k){
+    if(k==='syl'){try{window.SylExplorer&&window.SylExplorer.close&&window.SylExplorer.close()}catch(e){sx.hidden=true} try{window.SylAPI&&window.SylAPI.open()}catch(e){}}
+   }),host.firstChild);
+  }
+ }
+ /* Reminisce panel-এর ভিতরে Day to day tab */
+ (function(){
+  var rem=document.getElementById('sp-reminisce'),daily=document.getElementById('sp-daily');
+  if(!rem||!daily||rem.querySelector('#remTabs'))return;
+  var dtd=document.getElementById('dtd');
+  var remSec=document.getElementById('reminisce');
+  if(dtd){dtd.hidden=true;rem.appendChild(dtd)}
+  var title=daily.querySelector('.sp-title');if(title)title.remove();
+  function pick(k){
+   if(remSec)remSec.hidden=(k!=='rem');
+   if(dtd)dtd.hidden=(k!=='daily');
+   rem.querySelectorAll('#remTabs button').forEach(function(b,i){
+    var on=(i===0&&k==='rem')||(i===1&&k==='daily');
+    b.setAttribute('aria-pressed',on?'true':'false');
+    b.style.background=on?'var(--accent,#2563eb)':'var(--card,transparent)';
+    b.style.color=on?'#fff':'var(--fg,inherit)';
+   });
+  }
+  var bar=tabBar('remTabs',[['rem','⏳ Reminisce'],['daily','📅 Day to day progress']],'rem',pick);
+  var t=rem.querySelector('.sp-title');
+  if(t&&t.nextSibling)rem.insertBefore(bar,t.nextSibling);else rem.insertBefore(bar,rem.firstChild);
+  window.__remPick=pick;
+ })();
+ setInterval(injectSylTabs,1200);setTimeout(injectSylTabs,700);
 })();
