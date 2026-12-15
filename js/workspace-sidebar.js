@@ -46,17 +46,40 @@
   dockModule();
   if(remember){try{localStorage.setItem(RAIL_KEY,on?'1':'0')}catch(e){}}
  }
+ function isDesktop(){return window.matchMedia('(min-width:1100px)').matches}
+ function sidebarVisible(){
+  return isDesktop()?!body.classList.contains('side-off'):body.classList.contains('menu');
+ }
+ function syncBrand(){
+  if(!brand)return;
+  var open=sidebarVisible();
+  brand.textContent=open?'×':'T';
+  brand.setAttribute('aria-label',open?'সাইডবার লুকান':'সাইডবার দেখান');
+  brand.setAttribute('aria-expanded',open?'true':'false');
+  brand.title=open?'সাইডবার লুকান':'সাইডবার দেখান';
+ }
  function setDrawer(open){
   open=!!open;
   body.classList.toggle('menu',open);
-  if(brand){
-   brand.textContent=open?'×':'T';
-   brand.setAttribute('aria-label',open?'সাইডবার লুকান':'সাইডবার দেখান');
-   brand.title=open?'সাইডবার লুকান':'সাইডবার দেখান';
-  }
+  if(open)body.classList.remove('side-off');
+  syncBrand();
  }
  function closeDrawer(){setDrawer(false)}
  function openDrawer(){setDrawer(true)}
+ /* উপরের T আইকন: ডেস্কটপে সাইডবার pinned থাকে, তাই side-off টগল করতে হয়;
+    ছোট স্ক্রিনে drawer (menu) টগল হয়। দুই ক্ষেত্রেই T রেলেই থাকে, আবার চাপা যায়। */
+ function toggleSidebar(){
+  if(isDesktop()){
+   var off=body.classList.toggle('side-off');
+   body.classList.toggle('menu',!off);
+   if(!off)showPanel('nav');
+  }else if(body.classList.contains('menu')){
+   closeDrawer();
+  }else{
+   openDrawer();showPanel('nav');
+  }
+  syncBrand();
+ }
  function click(id){var e=document.getElementById(id);if(e)e.click();return e}
  function scrollToTarget(target){
   if(!target)return;
@@ -186,7 +209,14 @@
   if(key==='filters'||key==='progress'){
    markNavActive('search',null);setRail(true);openDrawer();showPanel('search');return;
   }
-  if(key==='logic'){closeDrawer();return} /* logic-puzzle.js নিজেই খোলে */
+  if(key==='logic'){
+   closeDrawer();
+   try{
+    if(window.LogicPuzzle&&typeof window.LogicPuzzle.open==='function')window.LogicPuzzle.open();
+    else toastMsg('লজিক পাজল লোড হয়নি। পেজ রিফ্রেশ করো।');
+   }catch(e){toastMsg('লজিক পাজল খুলতে সমস্যা হয়েছে। পেজ রিফ্রেশ করো।')}
+   return;
+  }
   if(key==='skim'){
    closeDrawer();
    try{if(window.SkimThrough&&typeof window.SkimThrough.open==='function')window.SkimThrough.open()}catch(e){}
@@ -318,7 +348,7 @@
   [60,250,700,1500,3000,6000].forEach(function(ms){
    setTimeout(function(){
     if(current!==mine||mine.el)return;
-    var known={circulars:'#circRoot',flashcards:'#fcRoot',syllabus:'#sylRoot',cloze:'.smx',compare:'.smx'}[key];
+    var known={circulars:'#circRoot',flashcards:'#fcRoot',syllabus:'#sylRoot',cloze:'.smx',compare:'.smx',logic:'#lpRoot'}[key];
     var list=known?Array.prototype.filter.call(document.querySelectorAll(known),shown):candidates();
     var fresh=list.filter(function(el){return before.indexOf(el)<0});
     if(!fresh.length)return;
@@ -362,10 +392,7 @@
 
  rail.addEventListener('click',function(e){
   var b=e.target.closest('[data-open-menu]');
-  if(b){
-   if(body.classList.contains('menu')){closeDrawer();return}
-   openDrawer();showPanel('nav');return;
-  }
+  if(b){toggleSidebar();return}
   b=e.target.closest('[data-go]');
   if(b)go(b.getAttribute('data-go'),null);
  });
@@ -425,12 +452,17 @@
   },0);
  });
 
+ /* drawer-এর ভেতরের T (gn-mark) চাপলেও একই toggle */
+ var gnMark=nav.querySelector('.gn-mark');
+ if(gnMark){gnMark.style.cursor='pointer';gnMark.title='সাইডবার লুকান';gnMark.addEventListener('click',toggleSidebar)}
+
  showPanel('nav');
  setDrawer(false);
  rail.style.zIndex='2147481000';
  var saved=null;try{saved=localStorage.getItem(RAIL_KEY)}catch(e){}
  setRail(saved!=='0');
- window.addEventListener('resize',function(){if(body.classList.contains('rail-on'))placePeek(true)});
+ syncBrand();
+ window.addEventListener('resize',function(){if(body.classList.contains('rail-on'))placePeek(true);syncBrand()});
 
  /* ===== হ্যান্ডেল ও রেল সব মডিউলের ওপরে রাখা =====
     modal <dialog> বা fullscreen মডিউল z-index মানে না, তাই এদের ভেতরে সরিয়ে নিতে হয়। বন্ধ হলে body-তে ফেরে। */
