@@ -67,7 +67,12 @@
     '.blogov .crow{display:flex;align-items:center;gap:8px;margin-top:8px}' +
     '.blogov .cnt{flex:1;color:var(--mut);font-size:12px}' +
     '.blogov .send{background:var(--acc);color:#fff;border-color:var(--acc);padding:9px 20px;font-weight:700}' +
-    '.blogov .send:disabled{opacity:.45;cursor:default}';
+    '.blogov .send:disabled{opacity:.45;cursor:default}' +
+    '.blogov .mention{background:var(--acc-soft);color:var(--acc);font-weight:700;border-radius:6px;padding:0 3px}' +
+    '.blogov .comp{position:relative}' +
+    '.blogov .mdd{position:absolute;left:0;right:0;bottom:calc(100% + 6px);background:var(--card);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow-lg);overflow:hidden;z-index:5}' +
+    '.blogov .mdd button{display:flex;width:100%;align-items:center;gap:8px;border:0;border-radius:0;background:none;padding:9px 12px;font-size:14px;text-align:left}' +
+    '.blogov .mdd button.on{background:var(--acc-soft)}';
   document.head.appendChild(css);
 
   var ov = null, unsub = null, msgs = [], older = [], profiles = {}, lastDoc = null,
@@ -103,9 +108,22 @@
     if (visHandler) { document.removeEventListener('visibilitychange', visHandler); visHandler = null; }
     if (ov) { ov.remove(); ov = null; }
     document.documentElement.style.overflow = '';
-    msgs = []; older = []; lastDoc = null; noMore = false; cleaned = false;
+    msgs = []; older = []; lastDoc = null; noMore = false; cleaned = false; seenIds = null;
   }
 
+  function highlightMentions(text) {
+    var out = esc(text);
+    var names = [];
+    msgs.concat(older).forEach(function (m) {
+      var n = (profiles[m.uid] && profiles[m.uid].name) || m.name;
+      if (n && names.indexOf(n) < 0) names.push(n);
+    });
+    names.sort(function (a, b) { return b.length - a.length; });
+    names.forEach(function (n) {
+      out = out.split('@' + esc(n)).join('<span class="mention">@' + esc(n) + '</span>');
+    });
+    return out;
+  }
   function msgHTML(m) {
     var C = cloud(), p = profiles[m.uid] || {};
     var name = p.name || m.name || 'পরীক্ষার্থী';
@@ -116,7 +134,7 @@
     return '<article class="msg">' + ava + '<div class="bd">' +
       '<div class="who">' + esc(name) + '<span class="when">' + esc(timeText(m.createdAt)) +
       ' · ' + esc(leftText(m.expireAt)) + '</span></div>' +
-      '<div class="tx">' + esc(m.text) + '</div></div>' +
+       '<div class="tx">' + highlightMentions(m.text) + '</div></div>' +
       (canDel ? '<button type="button" class="del" data-del="' + esc(m.id) + '" title="মুছে ফেলুন" aria-label="মুছে ফেলুন">🗑</button>' : '') +
       '</article>';
   }
@@ -212,6 +230,13 @@
     unsub = F.onSnapshot(q, function (snap) {
       msgs = []; lastDoc = null;
       snap.forEach(function (d) { msgs.push(toMsg(d)); lastDoc = d; });
+      if (seenIds) {
+        var me = myName(), C2 = cloud();
+        msgs.forEach(function (m) {
+          if (!seenIds[m.id] && C2 && m.uid !== C2.uid && m.text.indexOf('@' + me) >= 0) notifyMention(m);
+        });
+      }
+      seenIds = {}; msgs.forEach(function (m) { seenIds[m.id] = 1; });
       err = '';
       render(true);
       fetchProfiles(msgs);
@@ -236,6 +261,55 @@
       if (got.length < PAGE) noMore = true;
       loadingOlder = false; render(true); fetchProfiles(got);
     }).catch(function () { loadingOlder = false; err = 'আরো পুরনো লেখা আনা যায়নি।'; render(true); });
+  }
+
+  var mSel = 0, mItems = [], seenIds = null;
+  function mentionNames() {
+    var seen = {}, out = [], me = myName();
+    msgs.concat(older).forEach(function (m) {
+      var n = (profiles[m.uid] && profiles[m.uid].name) || m.name;
+      if (n && n !== me && !seen[n]) { seen[n] = 1; out.push(n); }
+    });
+    return out.slice(0, 40);
+  }
+  function mentionQuery(ta) {
+    var upto = ta.value.slice(0, ta.selectionStart);
+    var m = upto.match(/@([^@\s]{0,30})$/);
+    return m ? { q: m[1], start: upto.length - m[0].length } : null;
+  }
+  function hideMention() { var d = ov && ov.querySelector('.mdd'); if (d) d.remove(); mItems = []; }
+  function showMention() {
+    var ta = ov.querySelector('#blogText'); var mq = mentionQuery(ta);
+    hideMention();
+    if (!mq) return;
+    var q = mq.q.toLowerCase();
+    mItems = mentionNames().filter(function (n) { return n.toLowerCase().indexOf(q) >= 0; }).slice(0, 8);
+    if (!mItems.length) return;
+    mSel = 0;
+    var d = document.createElement('div'); d.className = 'mdd';
+    d.innerHTML = mItems.map(function (n, i) {
+      return '<button type="button" data-mi="' + i + '" class="' + (i === 0 ? 'on' : '') + '">@' + esc(n) + '</button>';
+    }).join('');
+    d.addEventListener('mousedown', function (e) {
+      var b = e.target.closest('[data-mi]'); if (!b) return;
+      e.preventDefault(); pickMention(+b.getAttribute('data-mi'));
+    });
+    ov.querySelector('.comp').appendChild(d);
+  }
+  function pickMention(i) {
+    var ta = ov.querySelector('#blogText'); var mq = mentionQuery(ta);
+    if (!mq || !mItems[i]) return;
+    var ins = '@' + mItems[i] + ' ';
+    ta.value = ta.value.slice(0, mq.start) + ins + ta.value.slice(ta.selectionStart);
+    var pos = mq.start + ins.length;
+    hideMention(); ta.focus(); ta.setSelectionRange(pos, pos); syncComposer();
+  }
+  function notifyMention(m) {
+    var t = document.createElement('div');
+    t.textContent = '🔔 ' + (m.name || 'কেউ') + ' ব্লগে আপনাকে mention করেছেন';
+    t.style.cssText = 'position:fixed;left:50%;top:calc(16px + env(safe-area-inset-top,0px));transform:translateX(-50%);background:rgba(20,20,25,.94);color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;z-index:2147483000;max-width:90vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.35)';
+    document.body.appendChild(t);
+    setTimeout(function () { t.remove(); }, 4500);
   }
 
   function send() {
@@ -281,14 +355,24 @@
       '<div class="ch"><b>✍️ ব্লগ</b><button type="button" id="blogX" aria-label="বন্ধ করুন">✕</button></div>' +
       '<p class="sub">সবার আলোচনার জায়গা — শুধু লেখা, ছবি/ফাইল নয়। প্রতিটা লেখা <b>২৪ ঘণ্টা</b> পর নিজে থেকে মুছে যায়। অন্যরা শুধু আপনার নাম ও ছবি দেখবেন, Gmail নয়।</p>' +
       '<div class="list"></div>' +
-      '<div class="comp"><textarea id="blogText" maxlength="' + MAXLEN + '" placeholder="কিছু লিখুন… (সর্বোচ্চ ' + bn(MAXLEN) + ' অক্ষর)"></textarea>' +
+      '<div class="comp"><textarea id="blogText" maxlength="' + MAXLEN + '" placeholder="কিছু লিখুন… @ দিলে কাউকে mention করতে পারবেন (সর্বোচ্চ ' + bn(MAXLEN) + ' অক্ষর)"></textarea>' +
       '<div class="crow"><span class="cnt" id="blogCnt"></span>' +
       '<button type="button" class="send" id="blogSend">পাঠান</button></div></div>';
     document.body.appendChild(ov);
     document.documentElement.style.overflow = 'hidden';
     ov.querySelector('#blogX').onclick = close;
     ov.querySelector('#blogSend').onclick = send;
-    ov.querySelector('#blogText').addEventListener('input', syncComposer);
+    var taEl = ov.querySelector('#blogText');
+    taEl.addEventListener('input', function () { syncComposer(); showMention(); });
+    taEl.addEventListener('keydown', function (e) {
+      if (!mItems.length) return;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        mSel = (mSel + (e.key === 'ArrowDown' ? 1 : -1) + mItems.length) % mItems.length;
+        ov.querySelectorAll('.mdd button').forEach(function (b, i) { b.classList.toggle('on', i === mSel); });
+      } else if (e.key === 'Enter' || e.key === 'Tab') { e.preventDefault(); pickMention(mSel); }
+      else if (e.key === 'Escape') hideMention();
+    });
     visHandler = function () {
       if (document.visibilityState === 'hidden') detach(); else listen();
     };

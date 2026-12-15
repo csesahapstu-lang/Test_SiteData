@@ -470,15 +470,19 @@
   nav.classList.toggle('compact');
   compact.textContent=nav.classList.contains('compact')?'⇥':'⇤';
  });
+ function hideSidebar(){
+  if(isDesktop()){body.classList.add('side-off');body.classList.remove('menu');syncBrand()}
+  else closeDrawer();
+ }
  var scrim=document.getElementById('scrim');
- if(scrim)scrim.addEventListener('click',function(){closeDrawer()});
+ if(scrim)scrim.addEventListener('click',hideSidebar);
  var close=document.getElementById('closeMenu');
- if(close)close.addEventListener('click',function(){closeDrawer()});
+ if(close)close.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();hideSidebar()});
  var oldTab=document.getElementById('tab');
  if(oldTab)oldTab.onclick=function(){setRail(true);openDrawer();showPanel('nav')};
  document.addEventListener('keydown',function(e){
   if(e.key==='Escape'){
-   if(body.classList.contains('menu'))closeDrawer();
+   if(body.classList.contains('menu')||isDesktop())hideSidebar();
   }
  });
 
@@ -520,6 +524,30 @@
  var gnMark=nav.querySelector('.gn-mark');
  if(gnMark){gnMark.style.cursor='pointer';gnMark.title='সাইডবার লুকান';gnMark.addEventListener('click',toggleSidebar)}
 
+ /* অ্যাপের নামের নিচে সময় অনুযায়ী শুভেচ্ছা + ইউজারের নাম */
+ function greetingText(){
+  var h=new Date().getHours();
+  var g=h>=5&&h<12?'শুভ সকাল':h>=12&&h<16?'শুভ দুপুর':h>=16&&h<18?'শুভ বিকেল':h>=18&&h<21?'শুভ সন্ধ্যা':'শুভ রাত্রি';
+  var n='';
+  try{if(window.ITQA_PROFILE&&window.ITQA_PROFILE.examName)n=window.ITQA_PROFILE.examName()||''}catch(e){}
+  if(!n||n==='পরীক্ষার্থী')return g;
+  return g+', '+n;
+ }
+ var greet=document.getElementById('gnGreeting');
+ if(!greet){
+  var appName=document.getElementById('appName');
+  if(appName&&appName.parentNode){
+   greet=document.createElement('span');greet.id='gnGreeting';
+   greet.style.cssText='display:block;font-size:.82rem;font-weight:600;opacity:.85;margin-top:2px;-webkit-text-fill-color:currentColor';
+   appName.parentNode.insertBefore(greet,appName.nextSibling);
+  }
+ }
+ function refreshGreeting(){if(greet)greet.textContent=greetingText()}
+ refreshGreeting();
+ window.addEventListener('itqa-profile',refreshGreeting);
+ window.addEventListener('itqa-auth',function(){setTimeout(refreshGreeting,600)});
+ setInterval(refreshGreeting,60000);
+ document.addEventListener('visibilitychange',function(){if(!document.hidden)refreshGreeting()});
 
  showPanel('nav');
  setDrawer(false);

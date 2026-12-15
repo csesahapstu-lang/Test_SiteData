@@ -25,10 +25,12 @@ en:'<h3>✨ Opening: logo &amp; loading (new)</h3>'+
 window.addGuideFeature({id:'sidebar-t-logic',
 bn:'<h3>🧩 সাইডবারের T বাটন ও লজিক পাজল (নতুন)</h3><ul>'+
 '<li>সাইডবারের একদম উপরের <b>T</b> আইকনে চাপ দিলে পুরো সাইডবার <b>বন্ধ</b> হবে, আবার চাপ দিলে <b>খুলবে</b>। বড় স্ক্রিন আর মোবাইল দুটোতেই কাজ করে। সাইডবার খোলা থাকলে T-এর জায়গায় <b>✕</b> দেখায়।</li>'+
+'<li>সাইডবারের উপরে ডানদিকের <b>✕</b> চাপলেও সাইডবার বন্ধ হবে — বড় স্ক্রিন আর মোবাইল দুটোতেই। অ্যাপের নামের নিচে আপনার ডিভাইসের সময় অনুযায়ী <b>শুভ সকাল / শুভ দুপুর / শুভ বিকেল / শুভ সন্ধ্যা / শুভ রাত্রি</b> লিখে আপনার নামসহ শুভেচ্ছা দেখাবে (নাম বদলাতে Account / Sync প্যানেল থেকে বদলান)।</li>'+
 '<li>পড়ার জায়গা বড় করে দেখতে চাইলে সাইডবার বন্ধ করে নিন, দরকার হলে T চেপে আবার খুলুন।</li>'+
 '<li>সাইডবারের <b>লজিক পাজল</b> চাপলে পাজল মডিউল খুলবে, আবার চাপলে বন্ধ হবে। উত্তর বেছে নিন, তারপর <b>পরের পাজল</b> চেপে নতুন পাজলে যান।</li></ul>',
 en:'<h3>🧩 Sidebar T button &amp; logic puzzle (new)</h3><ul>'+
 '<li>Tap the <b>T</b> icon at the very top of the sidebar to <b>close</b> the whole sidebar, tap again to <b>open</b> it. Works on big screens and mobile. While open it shows <b>✕</b> instead of T.</li>'+
+'<li>The <b>✕</b> at the top-right of the sidebar also closes it, on big screens and mobile. Under the app name you will see a greeting by your device time — <b>good morning / midday / afternoon / evening / night</b> in Bengali — with your name (change it in Account / Sync).</li>'+
 '<li>Close the sidebar for a bigger reading area; tap T again when you need it.</li>'+
 '<li>Tap <b>Logic Puzzle</b> in the sidebar to open the puzzle module, tap again to close. Pick an answer, then tap <b>next puzzle</b> for a new one.</li></ul>'});
 
@@ -228,6 +230,7 @@ bn:'<h3>✍️ ব্লগ — সবার আলোচনা (নতুন)</
 '<p>সাইডবারের <b>ব্লগ</b> হলো সব ইউজারের আলোচনার জায়গা — পড়া, পরীক্ষা বা যেকোনো বিষয়ে লিখতে পারবেন।</p><ol>'+
 '<li>সাইডবারের <b>ব্লগ</b> খুলুন। সর্বশেষ ৩০টা লেখা দেখা যাবে, আরো পুরনো দেখতে নিচের <b>আরো পুরনো দেখুন</b> চাপুন।</li>'+
 '<li>নিচের বাক্সে লিখে <b>পাঠান</b> চাপুন। <b>শুধু লেখা</b> পাঠানো যায় — ছবি, ফাইল বা ভিডিও নয়। একবারে সর্বোচ্চ <b>৫০০ অক্ষর</b>।</li>'+
+'<li>কাউকে ডাকতে লেখার মধ্যে <b>@</b> লিখুন — সাম্প্রতিক লেখকদের নামের তালিকা আসবে, নাম বেছে নিলেই <b>@নাম</b> বসে যাবে। যাকে mention করবেন, ব্লগ/সাইট খোলা থাকলে তিনি ভাসমান notification পাবেন।</li>'+
 '<li>প্রতিটা লেখা <b>২৪ ঘণ্টা</b> পর নিজে থেকে মুছে যায়। লেখার পাশে কতক্ষণ থাকবে তা দেখা যায়, তাই দরকারি কিছু থাকলে নিজের কাছে রেখে দিন।</li>'+
 '<li>অন্যরা শুধু আপনার <b>নাম ও ছবি</b> দেখবেন, Gmail নয়। নামের পাশে সবুজ ডট থাকলে তিনি এখনই অ্যাক্টিভ।</li>'+
 '<li>নিজের লেখা 🗑 চেপে মুছতে পারবেন। ভিড় এড়াতে দুটো লেখার মাঝে ১০ সেকেন্ড বিরতি থাকে, দিনে একজন সর্বোচ্চ ৫০টা লেখা পাঠাতে পারবেন।</li>'+
@@ -236,6 +239,7 @@ en:'<h3>✍️ Blog — community discussion (new)</h3>'+
 '<p>The sidebar <b>ব্লগ</b> (Blog) is where all users discuss study, exams and anything else.</p><ol>'+
 '<li>Open <b>ব্লগ</b> in the sidebar. The latest 30 posts show first; tap <b>আরো পুরনো দেখুন</b> (Show older) for more.</li>'+
 '<li>Type in the box below and tap <b>পাঠান</b> (Send). <b>Text only</b> — no photos, files or videos. Maximum <b>500 characters</b> per post.</li>'+
+'<li>Type <b>@</b> to mention someone — pick from the recent authors list and <b>@name</b> is inserted. They get a floating notification while the blog/site is open.</li>'+
 '<li>Every post is deleted automatically after <b>24 hours</b>. Each post shows how long it will stay, so keep your own copy of anything important.</li>'+
 '<li>Others see only your <b>name and photo</b>, never your Gmail. A green dot beside a name means that user is active now.</li>'+
 '<li>Delete your own post with 🗑. To avoid flooding there is a 10-second gap between posts and a limit of 50 posts per person per day.</li>'+
