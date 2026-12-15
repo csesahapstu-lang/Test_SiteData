@@ -82,6 +82,27 @@ service cloud.firestore {
             && resource.data.expireAt <= request.time);
     }
 
+    // public profile: অন্য user-রা শুধু নাম/ছবি/active অবস্থা দেখবে,
+    // Gmail কখনো নয় (এই doc-এ email রাখাই যাবে না)।
+    // login করা সবাই পড়তে পারবে, নিজেরটাই শুধু লেখা যাবে।
+    match /publicProfiles/{uid} {
+      allow read: if signedIn();
+      allow create, update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['name', 'photo', 'lastActive'])
+        && (!('name' in request.resource.data)
+            || (request.resource.data.name is string
+                && request.resource.data.name.size() >= 2
+                && request.resource.data.name.size() <= 30))
+        && (!('photo' in request.resource.data)
+            || (request.resource.data.photo is string
+                && request.resource.data.photo.size() <= 200000
+                && (request.resource.data.photo == ''
+                    || request.resource.data.photo.matches('data:image/.*'))))
+        && (!('lastActive' in request.resource.data)
+            || request.resource.data.lastActive is int);
+      allow delete: if signedIn() && (request.auth.uid == uid || isAdmin());
+    }
+
     // উপরের বাইরে সবকিছু বন্ধ
     match /{document=**} {
       allow read, write: if false;
