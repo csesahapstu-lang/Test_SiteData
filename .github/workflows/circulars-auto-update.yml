@@ -1,0 +1,50 @@
+name: Circulars auto update
+
+# প্রতিদিন ২ বার (সকাল ৭টা ও সন্ধ্যা ৭টা, বাংলাদেশ সময়) নতুন সার্কুলার/পরীক্ষার
+# notice এনে circulars.json update করে। Firestore quota খরচ হয় না।
+on:
+  schedule:
+    - cron: "0 1 * * *"   # 07:00 Asia/Dhaka
+    - cron: "0 13 * * *"  # 19:00 Asia/Dhaka
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write   # main repo-তে Firebase deploy workflow চালু করার জন্য
+
+concurrency:
+  group: circulars-auto-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Fetch latest circulars
+        run: node tools/fetch-circulars.mjs
+      - name: Commit if changed
+        id: commit
+        run: |
+          if git diff --quiet -- circulars.json; then
+            echo "No new circulars."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add circulars.json
+          git commit -m "Auto update circulars.json"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      # Bot-এর push (GITHUB_TOKEN) অন্য workflow নিজে চালু করে না, তাই
+      # Firebase Hosting deploy-টা আলাদা করে চালু করতে হয়। Test repo-তে
+      # ওই workflow নেই বলে সেখানে এই step skip হয়ে যাবে।
+      - name: Trigger Firebase Hosting deploy
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run firebase-hosting.yml --ref main || echo "No firebase-hosting workflow in this repo, skipping deploy trigger."
