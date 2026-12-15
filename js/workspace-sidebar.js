@@ -233,6 +233,11 @@
   }
   if(key==='reminisce'){setRail(true);openDrawer();showPanel('reminisce');return}
   if(key==='daily'){setRail(true);openDrawer();showPanel('daily');return}
+  if(key==='circulars'){
+   closeDrawer();
+   try{if(window.Circulars&&typeof window.Circulars.open==='function')window.Circulars.open()}catch(e){}
+   return;
+  }
   if(key==='settings'){setRail(true);openDrawer();showPanel('settings');return}
   if(key==='admin'){
    if(!(window.ITQA_ADMIN_OK&&window.ITQA_ADMIN_OK())){closeDrawer();return}
@@ -249,7 +254,7 @@
  }
 
  /* ===== মডিউল: আইকনে অন/অফ, রেল সবসময় দৃশ্যমান ===== */
- var MODULES={syllabus:'SylAPI',flashcards:'Flashcards',self:'SelfAssessment',skim:'SkimThrough',cloze:'ClozeMode',compare:'CompareCards',visual:'VisualizationLab',logic:'LogicPuzzle',explorer:'SylExplorer',help:null};
+ var MODULES={circulars:'Circulars',syllabus:'SylAPI',flashcards:'Flashcards',self:'SelfAssessment',skim:'SkimThrough',cloze:'ClozeMode',compare:'CompareCards',visual:'VisualizationLab',logic:'LogicPuzzle',explorer:'SylExplorer',help:null};
  var current=null; /* {key, el, style} */
 
  function shown(el){
@@ -313,7 +318,7 @@
   [60,250,700,1500,3000,6000].forEach(function(ms){
    setTimeout(function(){
     if(current!==mine||mine.el)return;
-    var known={flashcards:'#fcRoot',syllabus:'#sylRoot',cloze:'.smx',compare:'.smx'}[key];
+    var known={circulars:'#circRoot',flashcards:'#fcRoot',syllabus:'#sylRoot',cloze:'.smx',compare:'.smx'}[key];
     var list=known?Array.prototype.filter.call(document.querySelectorAll(known),shown):candidates();
     var fresh=list.filter(function(el){return before.indexOf(el)<0});
     if(!fresh.length)return;
