@@ -515,7 +515,7 @@ function dDash(){var el=$('saDash'),C=dCloud(),day=DS.day,lv=DS.lv;if(!el)return
   el.innerHTML='<div class="sa-hint">অংশগ্রহণ '+nb(all.length)+' · জমা '+nb(done.length)+(done.length?' · গড় '+fn(sum/done.length)+' · সর্বোচ্চ '+fn(+done[0].score)+' · পাস '+nb(done.filter(function(r){return r.passed}).length):'')+'</div>'+
   '<div class="sa-tw"><table class="sa-tbl"><thead><tr><th>ক্রম</th><th>নাম</th><th>মার্ক</th><th>সঠিক</th><th>ভুল</th><th>সময়</th></tr></thead><tbody>'+
   done.map(function(r,i){var p=pub[r.uid]||{},nm=p.name||r.name,P=window.ITQA_PRESENCE;
-   return'<tr'+(r.uid===C.uid?' style="font-weight:700;background:rgba(31,106,165,.15)"':'')+'><td>'+nb(i+1)+'</td><td><span class="sa-user">'+(P?P.avatarHTML(nm,p.photo,p.lastActive):'')+'<span>'+esc(nm)+'</span></span></td><td>'+fn(+r.score)+'</td><td>'+nb(+r.right)+'</td><td>'+nb(+r.wrong)+'</td><td>'+ft(+r.used)+'</td></tr>'}).join('')+'</tbody></table></div>';
+   return'<tr'+(r.uid===C.uid?' style="font-weight:700;background:rgba(31,106,165,.15)"':'')+'><td>'+nb(i+1)+'</td><td><span class="sa-user">'+(P?P.avatarHTML(nm,p.photo,p.lastActive):'')+'<span>'+esc(nm)+'</span>'+(window.ITQA_BADGES?window.ITQA_BADGES.pillHTML(p.badges):'')+'</span></td><td>'+fn(+r.score)+'</td><td>'+nb(+r.right)+'</td><td>'+nb(+r.wrong)+'</td><td>'+ft(+r.used)+'</td></tr>'}).join('')+'</tbody></table></div>';
  }).catch(function(e){el.innerHTML='<div class="sa-hint">লোড করা যায়নি ('+esc((e&&e.code)||'error')+')। ↻ রিফ্রেশ চাপুন।</div>'})}
 root.addEventListener('change',function(e){if(e.target.id==='saDDay'){DS.day=+e.target.value;dDash()}});
 window.addEventListener('itqa-profile',function(){if(!root.hidden&&V.view==='day'&&!ACT)render()});

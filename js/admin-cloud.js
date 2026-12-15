@@ -61,13 +61,14 @@
           if (x.name) u.name = dispName(x);
           if (typeof x.photo === 'string' && x.photo.indexOf('data:image/') === 0) u.photo = x.photo;
           u.seen = Math.max(u.seen, +x.lastActive || 0);
+          if (Array.isArray(x.badges)) u.badges = x.badges.slice(0, 3);
         });
       } catch (e) {}
       us.sort(function (a, b) { return b.seen - a.seen; });
       ov.innerHTML = head('👑 ইউজার (' + us.length + ')') +
         '<div class="note">শুধু সেই ইউজারদের দেখা যায় যারা এই আপডেটের পর অন্তত একবার লগইন করেছে।</div>' +
         '<div class="g" style="margin-bottom:10px"><button type="button" id="adRef">⟳ রিফ্রেশ</button></div>' +
-        (us.length ? us.map(function (u, i) { return '<div class="card tap adm-user" data-i="' + i + '">' + ava(u) + '<span class="adm-who"><b>' + esc(u.name) + '</b><div class="m">' + esc(ago(u)) + (u.seen ? ' · শেষ দেখা: ' + dt(u.seen) : '') + (u.joined ? ' · যোগ: ' + dt(u.joined).slice(0, 10) : '') + '</div></span></div>'; }).join('') : '<div class="card">কোনো ইউজার পাওয়া যায়নি।</div>');
+        (us.length ? us.map(function (u, i) { return '<div class="card tap adm-user" data-i="' + i + '">' + ava(u) + '<span class="adm-who"><b>' + esc(u.name) + '</b>' + (window.ITQA_BADGES ? window.ITQA_BADGES.pillHTML(u.badges) : '') + '<div class="m">' + esc(ago(u)) + (u.seen ? ' · শেষ দেখা: ' + dt(u.seen) : '') + (u.joined ? ' · যোগ: ' + dt(u.joined).slice(0, 10) : '') + '</div></span></div>'; }).join('') : '<div class="card">কোনো ইউজার পাওয়া যায়নি।</div>');
       wireHead();
       ov.querySelector('#adRef').onclick = showList;
       Array.prototype.forEach.call(ov.querySelectorAll('.card.tap'), function (el) { el.onclick = function () { showUser(us[+el.getAttribute('data-i')]); }; });
@@ -107,7 +108,7 @@
       var r = await loadUser(u.uid), D = r.data, marks = jp(D.itqa) || {}, rem = jp(D.itqa_reminisce) || {}, full = jp(D.itqa_dtd_full) || {}, ex = jp(D.itqa_sa_reports) || [];
       var remN = Array.isArray(rem.entries) ? rem.entries.length : 0, remT = (rem.entries || []).reduce(function (a, e) { return a + (+e.seconds || 0); }, 0);
       var days = Object.keys(full).sort().reverse();
-      var h = head(u.name, true) + '<div class="adm-user" style="margin-bottom:8px">' + ava(u) + '<span class="adm-who"><b>' + esc(u.name) + '</b><div class="m">' + esc(ago(u)) + (u.seen ? ' · শেষ দেখা: ' + dt(u.seen) : '') + '</div></span></div>';
+      var h = head(u.name, true) + '<div class="adm-user" style="margin-bottom:8px">' + ava(u) + '<span class="adm-who"><b>' + esc(u.name) + '</b>' + (window.ITQA_BADGES ? window.ITQA_BADGES.pillHTML(u.badges) : '') + '<div class="m">' + esc(ago(u)) + (u.seen ? ' · শেষ দেখা: ' + dt(u.seen) : '') + '</div></span></div>';
       h += '<h4>সারসংক্ষেপ</h4><div class="card">' +
         [['স্টার', cnt(marks.star)], ['রিভিশন', cnt(marks.rev)], ['পড়া', cnt(marks.read)], ['নেক্সট রিড', cnt(jp(D.itqa_nr))], ['MCQ স্টার', cnt(jp(D.itqa_mcqstar))], ['MCQ উত্তর', cnt(jp(D.itqa_mcqdone))], ['এক্সাম রিপোর্ট', Array.isArray(ex) ? ex.length : 0]]
           .map(function (x) { return '<div class="row"><span>' + x[0] + '</span><b>' + x[1] + '</b></div>'; }).join('') + '</div>';

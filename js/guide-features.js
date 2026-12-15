@@ -262,4 +262,34 @@ en:'<h3>🗓️ Study Plan — 1 to 7 day targets (new)</h3><ol>'+
 '<li>A failed target can be moved to <b>tomorrow at the same time</b> to try again.</li>'+
 '<li>Your plan syncs to your account, so it is there when you log in on another device. Tap the icon again to close.</li></ol>'});
 
+/* ---------- ১৫. মুড-ভিত্তিক স্টাডি প্ল্যান ---------- */
+window.addGuideFeature({id:'mood-study-plan-guide',
+bn:'<h3>💭 আজ মন কেমন? — মুড অনুযায়ী স্টাডি প্ল্যান (নতুন)</h3><ol>' +
+'<li>সাইডবারের <b>স্টাডি প্ল্যান</b> খুলুন। একদম উপরে <b>💭 আজ মন কেমন?</b> কার্ডে ড্রপডাউন তালিকা থেকে এখনকার মনের অবস্থা বেছে নিন — মোট <b>১০ ধরনের</b> অপশন আছে: খুব এনার্জি আছে, পুরো ফোকাসড, সাধারণ/ঠিকঠাক, আত্মবিশ্বাসী-চ্যালেঞ্জ চাই, ক্লান্ত, ঘুম ঘুম, স্ট্রেসড, মন বসছে না, বোরিং লাগছে, মন খারাপ।</li>' +
+'<li>বেছে নিলেই সেই মুড অনুযায়ী <b>২–৪ ধাপের সেশন প্ল্যান</b> তৈরি হয়ে যাবে — প্রতিটা ধাপে কত মিনিট আর কতটা প্রশ্ন, তা লেখা থাকবে। এনার্জি/আত্মবিশ্বাস থাকলে কঠিন ও লম্বা সেশন, ক্লান্ত/ঘুম ঘুম হলে ছোট সহজ রিভিশন, স্ট্রেসড হলে টাইমার-চাপ ছাড়া শান্ত পড়া, মন না বসলে বা বোরিং লাগলে পাজল-অ্যানিমেশনের ছোট ধাপ।</li>' +
+'<li>প্রতিটা ধাপের <b>▶ পড়তে যান</b> চাপলেই সেই ধরনের প্রশ্ন/মডিউল সরাসরি খুলে যাবে — যেমন MCQ, Written, ফ্ল্যাশকার্ড, Skim, ভিজুয়ালাইজেশন বা লজিক পাজল।</li>' +
+'<li>ধাপ শেষ হলে <b>✅ শেষ</b> চাপুন; উপরে দেখা যাবে কয়টা ধাপ শেষ হলো। মন বদলে গেলে ড্রপডাউন থেকে নতুন মুড বেছে নিন, বা <b>🔄 প্ল্যান আবার বানান</b> চেপে নতুন করে শুরু করুন।</li>' +
+'<li>মুড প্ল্যান <b>cloud-এ একদমই জমা হয় না</b> — শুধু অ্যাপ/ওয়েবসাইট খোলা থাকা অবস্থায় এই ডিভাইসেই থাকে, বন্ধ করলেই মুছে যায়। এটা ১–৭ দিনের প্ল্যানের পাশাপাশি আলাদা অপশন — দুটোই একসঙ্গে ব্যবহার করা যায়।</li></ol>',
+en:'<h3>💭 How is your mind today? — Mood-based Study Plan (new)</h3><ol>' +
+'<li>Open <b>স্টাডি প্ল্যান</b> (Study Plan) in the sidebar. At the top, in the <b>💭 আজ মন কেমন?</b> (How is your mind today?) card, pick your current mood from the dropdown — <b>10 options</b>: full of energy, fully focused, normal/okay, confident and wanting a challenge, tired, sleepy, stressed, cannot concentrate, bored, or feeling low.</li>' +
+'<li>A <b>2–4 step session plan</b> is generated for that mood, each step showing minutes and question count. Energy/confidence gets a harder, longer session; tired/sleepy gets short easy revision; stressed gets calm study with no timer pressure; distracted/bored gets short puzzle and animation steps.</li>' +
+'<li>Tap <b>▶ পড়তে যান</b> (Go study) on any step and that type of questions/module opens directly — MCQ, Written, flashcards, Skim, visualization or logic puzzle.</li>' +
+'<li>Tap <b>✅ শেষ</b> (Done) when a step is finished; progress shows at the top. If your mood changes, pick a new mood from the dropdown, or tap <b>🔄 প্ল্যান আবার বানান</b> (Regenerate) to start fresh.</li>' +
+'<li>The mood plan is <b>never stored in the cloud</b> — it lives only on this device while the app/website is open and vanishes when you close it. It sits beside the 1–7 day plan — both can be used together.</li></ol>'});
+
+/* ---------- ১৬. টপিক ব্যাজ ---------- */
+window.addGuideFeature({id:'topic-badges-guide',
+bn:'<h3>🏅 টপিক ব্যাজ — পড়লেই নামের পাশে ব্যাজ (নতুন)</h3><ol>' +
+'<li>যে টপিক আপনি বেশি পড়বেন আর MCQ সঠিক করবেন, সেই টপিকের <b>ব্যাজ</b> পাবেন — যেমন <b>⭐ Database Pro</b> বা <b>💎 Database Premium</b>। টপিকগুলো আসল অধ্যায় থেকেই: Database, Programming, Operating Systems, Networking, Cybersecurity ইত্যাদি।</li>' +
+'<li><b>পয়েন্টের হিসাব:</b> Written প্রশ্ন পড়া = ২ পয়েন্ট, MCQ সঠিক = ৩ পয়েন্ট। স্তর চারটা: <b>🌱 Starter</b> ২৫ পয়েন্ট · <b>⭐ Pro</b> ১০০ পয়েন্ট · <b>💎 Premium</b> ২৫০ পয়েন্ট ও কমপক্ষে ৩০টা MCQ সঠিক · <b>👑 Master</b> ৫০০ পয়েন্ট, কমপক্ষে ৮০টা MCQ সঠিক ও নির্ভুলতা ৬০% বা বেশি।</li>' +
+'<li>আপনার <b>সেরা ৩ ব্যাজ</b> নামের পাশে ছোট pill হিসেবে অন্য user-রাও দেখতে পাবে — ব্লগে, দৈনিক পরীক্ষার ড্যাশবোর্ডে আর ইউজার তালিকায়। এতে বোঝা যাবে কে কোন টপিকে কতটা পড়েছে। আপনার Gmail আগের মতোই লুকানো থাকবে।</li>' +
+'<li>নিজের সব ব্যাজ আর পরের ব্যাজ পেতে কতটা বাকি, তা দেখতে <b>Account / Sync</b> প্যানেলে <b>🏅 আমার টপিক ব্যাজ</b> অংশটা দেখুন — প্রতিটা টপিকের progress bar ও শর্ত লেখা আছে।</li>' +
+'<li>প্রতিটা ব্যাজের <b>মেয়াদ ৩০ দিন</b> — এই ছোট তথ্যটা (কোন ব্যাজ পেয়েছেন) cloud-এ ৩০ দিন থাকে। ওই টপিকে পড়া/MCQ চালিয়ে গেলে মেয়াদ আবার বেড়ে যাবে; ৩০ দিন কোনো অগ্রগতি না হলে ব্যাজটা আর নামের পাশে দেখাবে না, আবার অর্জন করলেই ফিরে আসবে। ব্যাজ নিজে থেকে হালনাগাদ হয়, আলাদা করে কিছু করতে হয় না।</li></ol>',
+en:'<h3>🏅 Topic Badges — study earns a badge beside your name (new)</h3><ol>' +
+'<li>The more you read a topic and answer its MCQs correctly, the higher your <b>badge</b> for that topic — e.g. <b>⭐ Database Pro</b> or <b>💎 Database Premium</b>. Topics come from the real chapters: Database, Programming, Operating Systems, Networking, Cybersecurity and more.</li>' +
+'<li><b>Points:</b> a Written question read = 2 points, a correct MCQ = 3 points. Four tiers: <b>🌱 Starter</b> 25 points · <b>⭐ Pro</b> 100 points · <b>💎 Premium</b> 250 points and at least 30 correct MCQs · <b>👑 Master</b> 500 points, at least 80 correct MCQs and 60%+ accuracy.</li>' +
+'<li>Your <b>top 3 badges</b> show as a small pill beside your name for other users too — in the blog, the daily-exam dashboard and the user list — so everyone can see who has studied what. Your Gmail stays hidden as before.</li>' +
+'<li>See all your badges and how far the next one is in <b>Account / Sync</b> under <b>🏅 আমার টপিক ব্যাজ</b> (My topic badges), with a progress bar and criteria per topic.</li>' +
+'<li>Each badge is <b>valid for 30 days</b> — this small record (which badge you earned) is kept in the cloud for 30 days. Keep studying that topic and the validity renews; with no progress for 30 days the badge stops showing beside your name until you earn it again. Badges update by themselves.</li></ol>'});
+
 })();

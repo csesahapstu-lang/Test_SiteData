@@ -70,9 +70,67 @@
     };
   }
 
+
+  /* ---------- মুড-ভিত্তিক প্ল্যান: "আজ মন কেমন?" ----------
+     ড্রপডাউনে ১০ ধরনের মনের অবস্থা; মুড অনুযায়ী ২–৪ ধাপের সেশন
+     প্ল্যান তৈরি হয়। প্রতিটা ধাপে চাপ দিলে আসল মডিউল/প্রশ্ন খোলে
+     (data-go নেভিগেশন)। মুড প্ল্যান cloud-এ একদমই যায় না: শুধু
+     sessionStorage-এ থাকে যতক্ষণ অ্যাপ/ওয়েবসাইট খোলা, বন্ধ করলেই
+     মুছে যায় (SUBRATA, 2026-12-16)। itqa_* key নয়, তাই cloud
+     sync-এও ওঠে না। */
+  function step(go, title, desc, min, count) { return { go: go, title: title, desc: desc, min: min, count: count }; }
+  var MOODS = [
+    { id: 'energetic', emoji: '⚡', label: 'খুব এনার্জি আছে', note: 'শক্তি থাকতেই কঠিনটা সেরে ফেলুন — লম্বা চ্যালেঞ্জ সেশন।', steps: [
+      step('mcq-py', 'Previous Year MCQ চ্যালেঞ্জ', 'আগের বছরের প্রশ্ন টানা প্র্যাকটিস', 30, '৫০টা MCQ'),
+      step('written-py', 'Previous Year Written', 'বড় উত্তর লেখার অনুশীলন', 30, '৫টা প্রশ্ন'),
+      step('self', 'Self Assessment পরীক্ষা', 'সময় ধরে নিজেকে যাচাই', 20, '১টা পরীক্ষা'),
+      step('wrong', 'Wrong / Next Read ঝালাই', 'ভুলগুলো শুধরে নিন', 15, 'ভুল প্রশ্নগুলো') ] },
+    { id: 'focused', emoji: '🎯', label: 'পুরো ফোকাসড', note: 'গভীর মনোযোগের সেরা ব্যবহার — একটানা পড়া ও যাচাই।', steps: [
+      step('written', 'Written গভীর পড়া', 'একটা অধ্যায় ধরে পুরোটা', 40, '১ অধ্যায়'),
+      step('mcq', 'MCQ প্র্যাকটিস', 'পড়ার পরেই যাচাই', 25, '৪০টা MCQ'),
+      step('cloze', 'শূন্যস্থান পূরণ', 'মুখস্থ অংশ পাকা করা', 15, '২০টা') ] },
+    { id: 'normal', emoji: '🙂', label: 'সাধারণ / ঠিকঠাক', note: 'সুষম সেশন — পড়া, প্র্যাকটিস, রিভিশন সবই অল্প করে।', steps: [
+      step('mcq', 'MCQ প্র্যাকটিস', 'নিয়মিত ছন্দ ধরে রাখুন', 20, '৩০টা MCQ'),
+      step('written', 'Written পড়া', 'কয়েকটা প্রশ্ন-উত্তর', 20, '৫টা প্রশ্ন'),
+      step('flashcards', 'ফ্ল্যাশকার্ড রিভিশন', 'শেষে হালকা ঝালাই', 10, '২০টা কার্ড') ] },
+    { id: 'confident', emoji: '🏆', label: 'আত্মবিশ্বাসী, চ্যালেঞ্জ চাই', note: 'কঠিন প্রশ্ন আর পরীক্ষার চাপ — নিজেকে ছাড়িয়ে যান।', steps: [
+      step('self', 'Self Assessment কঠিন পরীক্ষা', 'আসল পরীক্ষার মতো চাপ নিন', 30, '১টা পরীক্ষা'),
+      step('mcq-py', 'Previous Year MCQ', 'আসল প্রশ্নের মান যাচাই', 25, '৪০টা MCQ'),
+      step('logic', 'লজিক পাজল', 'মাথা আরও ধারালো করুন', 10, '৫টা পাজল') ] },
+    { id: 'tired', emoji: '😮‍💨', label: 'ক্লান্ত', note: 'ভারী কিছু নয় — ছোট, সহজ, চাপ ছাড়া রিভিশন।', steps: [
+      step('flashcards', 'ফ্ল্যাশকার্ড (সহজ)', 'শুয়ে-বসে হালকা ঝালাই', 10, '১৫টা কার্ড'),
+      step('skim', 'Skim through রিভিশন', 'চোখ বুলিয়ে মনে করা', 10, '১ রাউন্ড') ] },
+    { id: 'sleepy', emoji: '😴', label: 'ঘুম ঘুম পাচ্ছে', note: 'মাত্র কয়েক মিনিটের হালকা পড়া, তারপর বিশ্রাম।', steps: [
+      step('flashcards', 'ফ্ল্যাশকার্ড অল্প', 'ঘুমানোর আগে ছোট ঝালাই', 5, '১০টা কার্ড'),
+      step('skim', 'Skim through', 'হালকা চোখ বোলানো', 5, '১ রাউন্ড') ] },
+    { id: 'stressed', emoji: '😰', label: 'স্ট্রেসড / চাপে আছি', note: 'টাইমার-চাপ ছাড়া শান্ত রিভিশন — ভুল শোধরানোই আজকের জয়।', steps: [
+      step('wrong', 'Wrong প্রশ্ন ধীরে শোধরানো', 'চাপ ছাড়া, একটা একটা করে', 15, '১০টা ভুল'),
+      step('flashcards', 'ফ্ল্যাশকার্ড রিভিশন', 'পরিচিত জিনিসে আত্মবিশ্বাস', 10, '১৫টা কার্ড'),
+      step('skim', 'Skim through', 'শান্তভাবে চোখ বোলানো', 10, '১ রাউন্ড') ] },
+    { id: 'distracted', emoji: '🌀', label: 'মন বসছে না', note: 'ছোট ছোট বিস্ফোরণে পড়া — মনকে টেনে আনার কৌশল।', steps: [
+      step('logic', 'লজিক পাজল দিয়ে শুরু', 'মাথা চালু করে নিন', 5, '৩টা পাজল'),
+      step('mcq', 'MCQ ছোট রাউন্ড', 'মাত্র কয়েকটা প্রশ্ন', 10, '১৫টা MCQ'),
+      step('visual', 'ভিজুয়ালাইজেশন', 'দেখে দেখে শেখা', 10, '১টা টপিক') ] },
+    { id: 'bored', emoji: '🥱', label: 'বোরিং লাগছে', note: 'একঘেয়েমি ভাঙতে মজার ধরন — পাজল, অ্যানিমেশন, তুলনা।', steps: [
+      step('visual', 'অ্যালগরিদম ল্যাব অ্যানিমেশন', 'চোখে দেখে বোঝা', 15, '২টা টপিক'),
+      step('logic', 'লজিক পাজল', 'খেলতে খেলতে শেখা', 10, '৫টা পাজল'),
+      step('compare', 'কম্পেয়ার কার্ড', 'পাশাপাশি তুলনা করে পড়া', 10, '১০টা কার্ড') ] },
+    { id: 'sad', emoji: '💙', label: 'মন খারাপ', note: 'সহজ জয় দিয়ে মন ভালো করুন — পারা জিনিসই আজ পড়ুন।', steps: [
+      step('flashcards', 'সহজ ফ্ল্যাশকার্ড', 'পারবেন এমন কার্ড দিয়ে শুরু', 10, '১৫টা কার্ড'),
+      step('skim', 'Skim through পরিচিত টপিক', 'জানা জিনিস মনে করে ভালো লাগা', 10, '১ রাউন্ড'),
+      step('mcq', 'সহজ MCQ অল্প', 'ছোট সাফল্য জমা করুন', 10, '১৫টা MCQ') ] }
+  ];
+  function moodById(id) { return MOODS.filter(function (m) { return m.id === id; })[0] || null; }
+  function cleanMood(m) {
+    if (!m || typeof m !== 'object' || !moodById(m.moodId)) return null;
+    return { date: /^\d{4}-\d{2}-\d{2}$/.test(m.date || '') ? m.date : dateStr(new Date()),
+      moodId: m.moodId,
+      done: (Array.isArray(m.done) ? m.done : []).filter(function (x) { return Number.isInteger(x) && x >= 0 && x < 10; }).slice(0, 10) };
+  }
+
   if (typeof document === 'undefined') {
     if (typeof module !== 'undefined' && module.exports) {
-      module.exports = { bn: bn, addDays: addDays, startTs: startTs, endTs: endTs, statusOf: statusOf, summary: summary, reminderDue: reminderDue, cleanPlan: cleanPlan };
+      module.exports = { bn: bn, addDays: addDays, startTs: startTs, endTs: endTs, statusOf: statusOf, summary: summary, reminderDue: reminderDue, cleanPlan: cleanPlan, MOODS: MOODS, moodById: moodById, cleanMood: cleanMood };
     }
     return;
   }
@@ -108,7 +166,12 @@
     '.planfloat b{font-size:15px}.planfloat p{margin:4px 0 10px;font-size:13.5px;line-height:1.6}' +
     '.planfloat .row{display:flex;gap:8px;flex-wrap:wrap}' +
     '.planfloat button{border:1px solid var(--border);background:var(--bg);color:var(--fg);border-radius:10px;padding:8px 14px;font-size:13px;cursor:pointer}' +
-    '.planfloat .pri{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:700}';
+    '.planfloat .pri{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:700}' +
+    '.moodstep{display:flex;gap:9px;align-items:flex-start;width:100%;text-align:left;border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin:0 0 8px;background:var(--bg);box-sizing:border-box}' +
+    '.moodstep .bd{flex:1;min-width:0}.moodstep .tt{font-weight:700;font-size:14px}' +
+    '.moodstep .mt{color:var(--mut);font-size:12.5px;margin-top:2px;line-height:1.6}' +
+    '.moodstep.done{opacity:.62}.moodstep.done .tt{text-decoration:line-through}' +
+    '.moodchk{flex:none;padding:5px 10px;font-size:12.5px}';
   document.head.appendChild(css);
 
   var ov = null, editing = null; /* editing = target id */
@@ -214,12 +277,70 @@
       '</div></div><span class="st ' + st + '">' + ST[st] + '</span></div>';
   }
 
+
+
+  var MOOD_KEY = 'turingMoodSession';
+  function loadMood() {
+    var m = null;
+    try { m = cleanMood(JSON.parse(sessionStorage.getItem(MOOD_KEY) || 'null')); } catch (e) {}
+    return m;
+  }
+  function saveMood(m) {
+    try {
+      if (m) sessionStorage.setItem(MOOD_KEY, JSON.stringify(m));
+      else sessionStorage.removeItem(MOOD_KEY);
+    } catch (e) {}
+  }
+  function moodHTML(o) {
+    var today = dateStr(new Date());
+    var m = loadMood(), mood = m ? moodById(m.moodId) : null;
+    var h = '<div class="card"><h3>💭 আজ মন কেমন?</h3>' +
+      '<p class="sub" style="margin:0 0 4px">মন যেমন, পড়ার প্ল্যানও তেমন — নিচের তালিকা থেকে এখনকার মনের অবস্থা বেছে নিন, সেই অনুযায়ী আজকের সেশন প্ল্যান তৈরি হয়ে যাবে। প্রতিটা ধাপে চাপ দিলেই সেই ধরনের প্রশ্ন খুলে যাবে। এই মুড প্ল্যান cloud-এ জমা হয় না — অ্যাপ/ওয়েবসাইট খোলা থাকলেই শুধু থাকে, বন্ধ করলেই মুছে যায়।</p>' +
+      '<label>আমার মন এখন…</label><select id="moodPick">' +
+      '<option value="">— বেছে নিন —</option>' +
+      MOODS.map(function (x) { return '<option value="' + x.id + '"' + (mood && mood.id === x.id ? ' selected' : '') + '>' + x.emoji + ' ' + esc(x.label) + '</option>'; }).join('') +
+      '</select>';
+    if (mood) {
+      var totalMin = mood.steps.reduce(function (a, x) { return a + x.min; }, 0);
+      var doneN = mood.steps.filter(function (_, i) { return m.done.indexOf(i) >= 0; }).length;
+      h += '<p class="sub" style="margin:10px 0 8px"><b>' + mood.emoji + ' ' + esc(mood.label) + '</b>' +
+        (m.date === today ? ' · আজকের প্ল্যান' : ' · ' + bn(m.date) + '-এর প্ল্যান (আজ আবার বেছে নিন)') +
+        ' · মোট প্রায় ' + bn(totalMin) + ' মিনিট · ' + bn(doneN) + '/' + bn(mood.steps.length) + ' ধাপ শেষ<br>' + esc(mood.note) + '</p>';
+      h += mood.steps.map(function (x, i) {
+        var dn = m.done.indexOf(i) >= 0;
+        return '<div class="moodstep' + (dn ? ' done' : '') + '"><div class="bd">' +
+          '<div class="tt">' + bn(i + 1) + '. ' + esc(x.title) + '</div>' +
+          '<div class="mt">' + esc(x.desc) + '<br>⏱ ' + bn(x.min) + ' মিনিট · 🎯 ' + esc(x.count) + '</div>' +
+          '<div class="acts"><button type="button" class="pri" data-moodgo="' + i + '">▶ পড়তে যান</button></div></div>' +
+          '<button type="button" class="moodchk" data-mooddone="' + i + '">' + (dn ? '↩ হয়নি' : '✅ শেষ') + '</button></div>';
+      }).join('');
+      h += '<div class="row"><button type="button" id="moodRegen">🔄 প্ল্যান আবার বানান</button></div>';
+    }
+    return h + '</div>';
+  }
+  /* ধাপে চাপ → আসল মডিউল/প্রশ্ন: সাইডবারের data-go নেভিগেশনই ব্যবহার হয় */
+  function moodGo(go) {
+    close();
+    var clickGo = function (key) {
+      var b = document.querySelector('[data-go="' + key + '"]');
+      if (b) { b.click(); return true; }
+      return false;
+    };
+    if (go === 'wrong') { /* Next Read শুধু MCQ মোডে — আগে MCQ, তারপর Wrong প্যানেল */
+      clickGo('mcq');
+      setTimeout(function () { clickGo('wrong'); }, 250);
+      return;
+    }
+    if (!clickGo(go)) clickGo('home');
+  }
+
   function render(keepScroll) {
     if (!ov) return;
     var st = ov.scrollTop;
     var o = markFailed(load()), p = active(o);
     var h = '<div class="ch"><b>🗓️ স্টাডি প্ল্যান</b><button type="button" id="planX" aria-label="বন্ধ করুন">✕</button></div>' +
       '<p class="sub">১ থেকে ৭ দিনের প্ল্যান বানান, প্রতিদিনের টার্গেটে সময় বসান। সময়ের আগে ভাসমান রিমাইন্ডার আসবে (সাইট/অ্যাপ খোলা থাকলে)। সময় পেরিয়ে গেলে টার্গেট <b>❌ ফেইল</b> marked হয়ে history-তে থেকে যাবে।</p>';
+    h += moodHTML(o);
     /* নতুন প্ল্যান */
     h += '<div class="card"><h3>➕ নতুন প্ল্যান</h3>' +
       '<label>প্ল্যানের নাম</label><input id="npTitle" maxlength="60" placeholder="যেমন: ৭ দিনের ICT রিভিশন">' +
@@ -281,6 +402,31 @@
 
   function bind(o, p) {
     ov.querySelector('#planX').onclick = close;
+    var moodPick = ov.querySelector('#moodPick');
+    if (moodPick) moodPick.onchange = function () {
+      saveMood(moodPick.value ? { date: dateStr(new Date()), moodId: moodPick.value, done: [] } : null);
+      render(true);
+    };
+    var moodRegen = ov.querySelector('#moodRegen');
+    if (moodRegen) moodRegen.onclick = function () {
+      var mm = loadMood();
+      if (mm) { mm.date = dateStr(new Date()); mm.done = []; saveMood(mm); render(true); }
+    };
+    Array.prototype.forEach.call(ov.querySelectorAll('[data-moodgo]'), function (b) {
+      b.onclick = function () {
+        var sm = loadMood(), mood = sm && moodById(sm.moodId);
+        var x = mood && mood.steps[+b.getAttribute('data-moodgo')];
+        if (x) moodGo(x.go);
+      };
+    });
+    Array.prototype.forEach.call(ov.querySelectorAll('[data-mooddone]'), function (b) {
+      b.onclick = function () {
+        var sm2 = loadMood(); if (!sm2) return;
+        var i = +b.getAttribute('data-mooddone'), at = sm2.done.indexOf(i);
+        if (at >= 0) sm2.done.splice(at, 1); else sm2.done.push(i);
+        saveMood(sm2); render(true);
+      };
+    });
     var notif = ov.querySelector('#planNotif');
     if (notif) notif.onclick = function () {
       if (window.Notification) Notification.requestPermission().then(function () { render(true); });
@@ -350,7 +496,7 @@
     scheduleNative(load());
   }
 
-  window.StudyPlan = { open: open, close: close };
+  window.StudyPlan = { open: open, close: close, MOODS: MOODS };
   /* পেজ খুললেই ফেইল marking + রিমাইন্ডার যাচাই (কোনো Firestore read নয়) */
   setTimeout(checkReminders, 1500);
 })();
