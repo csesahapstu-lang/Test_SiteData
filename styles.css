@@ -1359,6 +1359,12 @@ header>*{position:relative;z-index:1}
 .jstat.warn{background:rgba(245,158,11,.16);border-color:rgba(245,158,11,.55)}
 .jspin{display:inline-block;width:12px;height:12px;margin-right:7px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;vertical-align:-2px;animation:jspin .8s linear infinite}
 @keyframes jspin{to{transform:rotate(360deg)}}
+.jstat .jload-lab{display:block;font-weight:600;letter-spacing:.02em;margin-bottom:7px}
+.jstat .jbar{display:block;height:8px;border-radius:999px;background:rgba(127,127,127,.22);overflow:hidden}
+.jstat .jbar-fill{display:block;height:100%;width:1%;border-radius:999px;background:linear-gradient(90deg,#3b82f6,#10b981);transition:width .35s ease}
+.jstat.ok .jbar-fill{background:#10b981}
+.jstat .jok{display:block;margin-top:7px}
+@media(prefers-reduced-motion:reduce){.jstat .jbar-fill{transition:none}}
 
 /* ===== railSkimCss ===== */
 #appRail .ri-skim{color:#fcd34d}#appRail .ri-skim:hover,#appRail .ri-skim.active{color:#fde68a;background:rgba(245,158,11,.16)}#appRail button.ri.ri-skim{--ic:#f59e0b}

@@ -748,6 +748,7 @@
   function submitOf(fn) { var f = gate.querySelector('form'); if (f) f.onsubmit = function (ev) { ev.preventDefault(); fn(); }; }
 
   function viewLogin(note) {
+    try { if (window.__tsp) window.__tsp.login(); } catch (e) {}
     showGate(true); clearInterval(resendTimer);
     body('<h2>🔐 লগইন</h2><p class="agsub">আপনার অ্যাকাউন্টে ঢুকুন</p>' +
       '<form novalidate><label>ইমেইল<input id="agEmail" type="email" inputmode="email" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="you@gmail.com" value="' + esc(flow.email) + '"></label>' +
@@ -806,6 +807,7 @@
     return false;
   }
   function viewVerify(u) {
+    try { if (window.__tsp) window.__tsp.login(); } catch (e) {}
     showGate(true);
     body('<h2>📩 ইমেইল যাচাই করুন</h2><p class="agsub"><b>' + esc(u.email || flow.email) + '</b> ঠিকানায় একটি ভেরিফিকেশন লিংক পাঠানো হয়েছে। লিংকে ক্লিক করুন (স্প্যাম ফোল্ডারও দেখুন), তারপর নিচের বাটন চাপুন।</p>' +
       '<div id="agMsg" class="agmsg"></div><button id="agGo" class="agbtn" type="button">আমি যাচাই করেছি</button>' +
@@ -862,6 +864,7 @@
     catch (e) {
       if (META.uid === u.uid) { st.offline = true; }                         // এই ডিভাইসে আগে সিঙ্ক হয়েছে → অফলাইনেই চলবে
       else {
+        try { if (window.__tsp) window.__tsp.fail(); } catch (e) {}
         splash('ডেটা আনা যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।',
           '<div class="agrow"><button class="agbtn" id="agRetry" type="button">আবার চেষ্টা</button><button class="agbtn ghost" id="agOut" type="button">লগআউট</button></div>');
         bindLinks({ agRetry: function () { onUser(u); }, agOut: function () { M.auth.signOut(auth).then(function () { location.reload(); }); } });
@@ -873,6 +876,7 @@
     st.armed = true;
     try { lset(LAST_KEY, JSON.stringify({ uid: u.uid, email: st.email })); } catch (e) {}
     showGate(false); renderAcct();
+    try { if (window.__tsp) window.__tsp.auth(); } catch (e) {}
     if (!st.offline) { listen(); listenMig(); flush(); logEv('login'); touchProfile(true); postLogin(); } else setStatus('off');
     try { window.dispatchEvent(new Event('itqa-auth')); } catch (e) {}
     if (st.offline) toast('অফলাইন মোড — ইন্টারনেট এলে সিঙ্ক হবে');
@@ -937,9 +941,10 @@
       var last = null; try { last = JSON.parse(lget(LAST_KEY) || 'null'); } catch (x) {}
       if (last && last.uid && META.uid === last.uid) {
         st.armed = true; st.offline = true; st.uid = null; st.email = last.email || '';
-        showGate(false); setStatus('off'); toast('অফলাইন মোড — ইন্টারনেট এলে সিঙ্ক হবে');
+        showGate(false); setStatus('off'); try { if (window.__tsp) window.__tsp.auth(); } catch (e) {} toast('অফলাইন মোড — ইন্টারনেট এলে সিঙ্ক হবে');
       } else {
         showGate(true);
+        try { if (window.__tsp) window.__tsp.fail(); } catch (e) {}
         body('<div class="agsplash"><p>📴 প্রথমবার লগইনের জন্য ইন্টারনেট সংযোগ দরকার।</p><div class="agrow"><button class="agbtn" id="agReload" type="button">আবার চেষ্টা</button></div></div>');
         bindLinks({ agReload: function () { location.reload(); } });
       }

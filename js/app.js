@@ -163,6 +163,7 @@ async function jstFetch(n){
  var r=await jcLoad(n);
  if(r.from==='cache'){JST.files[n]={st:'cache',info:{ts:r.ts,why:r.err}};try{jstRender()}catch(e){}}
  else if(r.text==null)jstSet(n,'fail',r.err==='net'?'net':'http');
+ else jstSet(n,'got');
  return r.text;
 }
 async function jcClear(){try{if(window.caches)await caches.delete(JC_NAME)}catch(e){}}
@@ -179,6 +180,34 @@ function jstCheck(n,t,kind){
   return j}
  catch(e){jstSet(n,'invalid');return null}
 }
+/* লোডিং শতাংশ: আসল অগ্রগতি (কয়টা অংশ এসেছে) অনুযায়ী মসৃণভাবে বাড়ে;
+   সব না আসা পর্যন্ত ১০০% হয় না, ফাইলের নাম কখনো দেখানো হয় না */
+var JST_PCT=1,JST_TICK=null;
+function jstPctTarget(){
+ var names=Object.keys(JST.files);if(!names.length)return 1;
+ var done=names.filter(function(n){return JST.files[n].st!=='loading'}).length;
+ if(JST.phase==='done')return 100;
+ return [28,61,92][Math.min(done,2)]||92;
+}
+function jstPctPaint(){
+ var el=document.getElementById('jsonStatus');if(!el)return;
+ var p=Math.max(1,Math.min(100,Math.round(JST_PCT)));
+ var bn=function(x){return jstEn()?String(x):String(x).replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'[+d]})};
+ var lab=el.querySelector('.jload-lab'),fill=el.querySelector('.jbar-fill'),bar=el.querySelector('.jbar');
+ if(lab)lab.textContent=(jstEn()?'Loading questions… ':'প্রশ্ন লোড হচ্ছে… ')+bn(p)+'%';
+ if(fill)fill.style.width=p+'%';
+ if(bar)bar.setAttribute('aria-valuenow',String(p));
+ try{if(window.__tsp)window.__tsp.data(p)}catch(e){}
+}
+function jstTick(){
+ if(JST_TICK)return;
+ JST_TICK=setInterval(function(){
+  var t=jstPctTarget();
+  if(JST_PCT<t)JST_PCT=Math.min(t,JST_PCT+Math.max(0.6,(t-JST_PCT)*0.14));
+  jstPctPaint();
+  if(JST.phase==='done'&&JST_PCT>=100){clearInterval(JST_TICK);JST_TICK=null}
+ },110);
+}
 function jstRender(){
  var el=document.getElementById('jsonStatus');if(!el)return;
  if(JST.dismissed&&JST.phase==='done'){el.hidden=true;return}
@@ -189,8 +218,8 @@ function jstRender(){
  var cached=names.filter(function(n){return fs[n].st==='cache'});
  var cls,msg,retry=false;
  if(JST.phase!=='done'){
-  cls='load';var d=names.length-pending;
-  msg='<span class="jspin"></span>'+T('JSON ডেটা লোড হচ্ছে… ('+d+'/'+names.length+')','Loading JSON data… ('+d+'/'+names.length+')');
+  cls='load';
+  msg='<span class="jload-lab"></span><span class="jbar" role="progressbar" aria-valuemin="1" aria-valuemax="100" aria-valuenow="1"><span class="jbar-fill"></span></span>';
  }else if(!bad.length&&JST.src.q!=='seed'&&cached.length){
   cls='warn';retry=true;
   var ts=Math.min.apply(null,cached.map(function(n){return fs[n].info.ts||Date.now()}));
@@ -202,28 +231,20 @@ function jstRender(){
   var off=(typeof navigator!=='undefined'&&navigator.onLine===false);
   var qs=JST.src.q==='local'?T('এই ডিভাইসের সেভ করা কপি','this device’s saved copy'):JST.src.q==='server'?T('সার্ভার','server'):T('অ্যাপের built-in সেট','built-in set');
   var ms=JST.src.m==='server'?T('সার্ভার','server'):T('built-in সেট','built-in set');
-  msg=T('⚠️ সার্ভার থেকে সব JSON লোড হয়নি'+(off?' (ইন্টারনেট নেই)':'')+' — প্রশ্ন: '+qs+' · MCQ: '+ms,
-        '⚠️ Not all JSON loaded from the server'+(off?' (offline)':'')+' — Questions: '+qs+' · MCQ: '+ms);
+  msg=T('⚠️ সব প্রশ্ন লোড হয়নি'+(off?' (ইন্টারনেট নেই)':'')+' — প্রশ্ন: '+qs+' · MCQ: '+ms,
+        '⚠️ Not all questions loaded'+(off?' (offline)':'')+' — Questions: '+qs+' · MCQ: '+ms);
  }else{
-  cls='ok';
-  msg='✓ '+T('সার্ভার থেকে সর্বশেষ ডেটা লোড হয়েছে','Latest data loaded from the server')+(JST.src.q==='local'?T(' · এই ডিভাইসের অ্যাডমিন কপি ব্যবহার হচ্ছে',' · using this device’s admin copy'):'');
+  cls='ok';JST_PCT=100;
+  msg='<span class="jload-lab"></span><span class="jbar" role="progressbar" aria-valuemin="1" aria-valuemax="100" aria-valuenow="100"><span class="jbar-fill"></span></span>'
+   +'<span class="jok">✓ '+T('সার্ভার থেকে সর্বশেষ ডেটা লোড হয়েছে','Latest data loaded from the server')+(JST.src.q==='local'?T(' · এই ডিভাইসের অ্যাডমিন কপি ব্যবহার হচ্ছে',' · using this device’s admin copy'):'')+'</span>';
  }
- var rows=names.map(function(n){
-  var f=fs[n],unit=n==='mcqs.json'?'MCQ':T('প্রশ্ন','questions'),s;
-  if(f.st==='loading')s='⏳ '+T('লোড হচ্ছে','loading');
-  else if(f.st==='ok')s='✓ '+jstNum(f.info)+' '+unit;
-  else if(f.st==='cache')s='💾 '+(f.count!=null?jstNum(f.count)+' '+unit+' · ':'')+T('সেভ করা কপি','cached copy')+(f.info&&f.info.ts?' ('+jstDate(f.info.ts)+')':'');
-  else if(f.st==='legacy')s='↪ '+T('পুরনো questions.json থেকে','from legacy questions.json');
-  else if(f.st==='invalid')s='⚠ '+T('JSON অবৈধ','invalid JSON');
-  else s='✗ '+(f.info==='net'?T('নেটওয়ার্ক ত্রুটি','network error'):T('ফাইল পাওয়া যায়নি','file not found'));
-  return '<div class="jfile"><code>'+n+'</code><span>'+s+'</span></div>';
- }).join('');
  el.className='jstat '+cls;el.hidden=false;
  el.innerHTML='<div class="jrow"><span class="jmsg">'+msg+'</span><span class="jact">'
   +(retry?'<button type="button" data-ja="retry">↻ '+T('আবার চেষ্টা','Retry')+'</button>':'')
-  +'<button type="button" data-ja="det" aria-expanded="'+(JST.open?'true':'false')+'" title="'+T('বিস্তারিত','Details')+'">ⓘ</button>'
   +(JST.phase==='done'?'<button type="button" data-ja="x" aria-label="close">×</button>':'')
-  +'</span></div><div class="jdet"'+(JST.open?'':' hidden')+'>'+rows+'</div>';
+  +'</span></div>';
+ if(JST.phase!=='done'){jstTick();jstPctPaint()}
+ else if(cls==='ok'){JST_PCT=100;jstPctPaint()}
 }
 (function(){
  var el=document.getElementById('jsonStatus');if(!el)return;
@@ -237,7 +258,7 @@ function jstRender(){
 })();
 function jstDone(){
  Object.keys(JST.files).forEach(function(n){if(JST.files[n].st==='loading')JST.files[n]={st:'fail',info:'net'}});
- JST.phase='done';jstRender();
+ JST.phase='done';try{if(window.__tsp)window.__tsp.data(100)}catch(e){}jstRender();
  var el=document.getElementById('jsonStatus');
  if(el&&el.classList.contains('ok')){
   var tries=0;(function w(){

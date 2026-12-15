@@ -322,10 +322,15 @@
  }
  function closeModule(){
   var m=current;if(!m)return;
+  var el=m.el&&shown(m.el)?m.el:moduleEl(m.key);
   undock();current=null;
-  var el=m.el,api=window[MODULES[m.key]];
-  if(m.key==='help'){click('helpBtn')}
+  var api=window[MODULES[m.key]];
+  if(m.key==='help'){
+   var gx=el&&el.querySelector('[data-g="x"],#helpClose');
+   if(gx)gx.click(); else if(el){el.hidden=true;body.style.overflow=''}
+  }
   else if(api&&typeof api.close==='function'){try{api.close()}catch(e){}}
+  else if(el&&typeof el.close==='function'&&el.tagName!=='DIALOG'){try{el.close()}catch(e){}}
   if(el&&shown(el)){
    var x=Array.prototype.filter.call(el.querySelectorAll('button,[role="button"]'),function(b){
     var t=(b.textContent||'').trim();
@@ -333,22 +338,33 @@
     return /^[×✕✖⨯]/.test(t)||/^(বন্ধ|Close)/i.test(t)||/close|বন্ধ/i.test(a)||b.hasAttribute('data-close');
    })[0];
    if(x)x.click();
+   if(el.isConnected&&el.classList&&(el.classList.contains('smx')||el.classList.contains('skim-md'))){el.remove();body.style.overflow=''}
   }
   if(el&&shown(el))document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
   if(el&&shown(el)){
-   if(el.tagName==='DIALOG'&&el.open)el.close();else el.hidden=true,el.style.display='none',m.forced=true;
+   if(el.tagName==='DIALOG'&&el.open)el.close();
+   else if(el.classList&&(el.classList.contains('smx')||el.classList.contains('skim-md')))el.remove();
+   else{el.hidden=true;el.style.display='none';m.forced=true;hiddenByUs.push(el)}
    document.documentElement.style.overflow='';body.style.overflow='';
-   if(m.forced)hiddenByUs.push(el);
   }
   rail.querySelectorAll('[data-go="'+m.key+'"]').forEach(function(b){b.classList.remove('active')});
+  nav.querySelectorAll('[data-go="'+m.key+'"]').forEach(function(b){b.classList.remove('active')});
  }
  var hiddenByUs=[];
+ var KNOWN={circulars:'#circRoot',flashcards:'#fcRoot',syllabus:'#sylRoot',self:'#saRoot',skim:'.skim-md',cloze:'.smx',compare:'.smx',visual:'.vis-md',logic:'#lpRoot',explorer:'#sxRoot',help:'#guideRoot,#helpPanel'};
+ function moduleEl(key){
+  if(current&&current.key===key&&current.el&&shown(current.el))return current.el;
+  var sel=KNOWN[key];if(!sel)return null;
+  var list=Array.prototype.filter.call(document.querySelectorAll(sel),shown);
+  return list[0]||null;
+ }
+ function moduleOpen(key){return !!moduleEl(key)}
  function watchOpen(key,before){
   var mine=current={key:key,el:null,style:null};
   [60,250,700,1500,3000,6000].forEach(function(ms){
    setTimeout(function(){
     if(current!==mine||mine.el)return;
-    var known={circulars:'#circRoot',flashcards:'#fcRoot',syllabus:'#sylRoot',cloze:'.smx',compare:'.smx',logic:'#lpRoot'}[key];
+    var known=KNOWN[key];
     var list=known?Array.prototype.filter.call(document.querySelectorAll(known),shown):candidates();
     var fresh=list.filter(function(el){return before.indexOf(el)<0});
     if(!fresh.length)return;
@@ -357,26 +373,64 @@
    },ms);
   });
  }
- /* capture ফেজ: মডিউলের নিজের হ্যান্ডলারের আগেই চলে */
+ /* capture ফেজ: মডিউলের নিজের হ্যান্ডলারের আগেই চলে।
+    সব আইকন toggle: একই আইকনে আবার চাপলে ওই মডিউল/প্যানেল বন্ধ, অন্য আইকনে আগেরটা বন্ধ হয়ে নতুনটা খোলে। */
+ var PANELS={search:'search',settings:'settings',account:'account',reminisce:'reminisce',daily:'daily',wrong:'wrong',admin:'admin',filters:'search',progress:'search'};
+ var lastMode=null;
  document.addEventListener('click',function(e){
   var b=e.target.closest&&e.target.closest('#appRail [data-go], #glossyNav [data-go]');
   if(!b)return;
   var key=b.getAttribute('data-go');
-  var open=current&&current.el&&shown(current.el);
   if(MODULES.hasOwnProperty(key)){
-   if(open&&current.key===key){e.preventDefault();e.stopImmediatePropagation();closeModule();closeDrawer();return}
-   if(open)closeModule();else{undock();current=null}
+   lastMode=null;
+   var openEl=moduleEl(key);
+   /* cloze/compare একই .smx শেয়ার করে: অন্য মোড খোলা থাকলে সেটা বন্ধ করে নতুনটা খুলবে */
+   var sameOpen=openEl&&(!current||current.key===key||(key!=='cloze'&&key!=='compare'));
+   if(sameOpen){
+    e.preventDefault();e.stopImmediatePropagation();
+    current={key:key,el:openEl,style:current&&current.key===key?current.style:null};
+    closeModule();closeDrawer();return;
+   }
+   if(current&&moduleOpen(current.key))closeModule();
+   else{undock();current=null}
    hiddenByUs.splice(0).forEach(function(el){el.hidden=false;el.style.display=''});
+   rail.querySelectorAll('[data-go]').forEach(function(x){x.classList.toggle('active',x.getAttribute('data-go')===key)});
    watchOpen(key,candidates());
    return;
   }
-  if(open)closeModule();
-  /* ড্রয়ার প্যানেল: একই আইকনে আবার চাপলে বন্ধ */
-  var sp=header&&header.querySelector('.sp.on');
-  if(body.classList.contains('menu')&&sp&&sp.getAttribute('data-sp')===key){
-   e.preventDefault();e.stopImmediatePropagation();closeDrawer();
-   b.classList.remove('active');
+  if(current&&moduleOpen(current.key))closeModule();
+  else{var anyKey=Object.keys(MODULES).filter(function(k){return moduleOpen(k)})[0];
+   if(anyKey){current={key:anyKey,el:moduleEl(anyKey),style:null};closeModule()}}
+  if(PANELS.hasOwnProperty(key)){
+   lastMode=null;
+   var sp=header&&header.querySelector('.sp.on');
+   var panelOpen=sidebarVisible()&&sp&&sp.getAttribute('data-sp')===PANELS[key];
+   if(panelOpen){
+    e.preventDefault();e.stopImmediatePropagation();
+    showPanel('nav');
+    if(isDesktop()){body.classList.add('side-off');body.classList.remove('menu');syncBrand()}
+    else closeDrawer();
+    rail.querySelectorAll('[data-go]').forEach(function(x){x.classList.toggle('active',x.getAttribute('data-go')==='home')});
+    markNavActive('home',null);
+   }
+   return;
   }
+  /* home / written / mcq (+ sub-part): একইটা আবার চাপলে হোমে ফিরে যাবে */
+  if(key!=='home'&&lastMode===key){
+   e.preventDefault();e.stopImmediatePropagation();lastMode=null;
+   markNavActive('home',null);
+   rail.querySelectorAll('[data-go]').forEach(function(x){x.classList.toggle('active',x.getAttribute('data-go')==='home')});
+   if(isDesktop()){body.classList.add('side-off');body.classList.remove('menu');syncBrand()}else closeDrawer();
+   window.scrollTo({top:0,behavior:'smooth'});
+   return;
+  }
+  if(key==='home'&&isDesktop()&&sidebarVisible()&&lastMode==='home'){
+   e.preventDefault();e.stopImmediatePropagation();lastMode=null;
+   body.classList.add('side-off');body.classList.remove('menu');syncBrand();
+   window.scrollTo({top:0,behavior:'smooth'});
+   return;
+  }
+  lastMode=key;
  },true);
  window.addEventListener('resize',dockModule);
 

@@ -9,14 +9,15 @@ html.fit .wrap{display:grid;grid-template-columns:540px 420px minmax(0,1fr);gap:
 html.fit h1,html.fit .sub,html.fit .kb{display:none}\
 html.fit #categories,html.fit #tabs{grid-column:1/-1}\
 html.fit #tabs{flex-wrap:wrap;overflow:visible;padding:0}\
-html.fit #anim{grid-column:1;align-self:start;margin-top:8px;padding:12px}\
+html.fit #left{grid-column:1;min-width:0;align-self:start;padding-top:8px}\
+html.fit #left>.card{margin:0 0 10px;padding:12px}\
 html.fit #mid{grid-column:2;min-width:0;align-self:start;padding-top:8px}\
 html.fit #mid>.card{margin:0 0 10px;padding:12px}\
 html.fit #ctrl .cnt{margin-top:0}\
 #ctrl{display:none}\
 html.fit #ctrl{display:block}\
 html.fit #side{grid-column:3;min-width:0;columns:310px;column-gap:12px;padding-top:8px}\
-html.fit #side>.card{margin:0 0 10px;padding:12px}\
+html.fit #side>.card{margin:0 0 10px;padding:12px;break-inside:avoid}\
 html.fit #mq,html.fit #qz{break-inside:avoid}\
 html.fit #info p{margin-bottom:8px}\
 html.fit .cw-cols{display:block}\
@@ -34,6 +35,10 @@ function run(){
  var D=document,R=D.documentElement,W=D.querySelector('.wrap'),stage=D.getElementById('stage');
  if(!W||!stage)return;
  var anim=stage.closest('.card');anim.id='anim';
+ /* three parallel columns: left = graph + video save under it, mid = pseudocode + controls, side = complexity */
+ var left=D.createElement('div');left.id='left';W.insertBefore(left,anim);left.appendChild(anim);
+ function placeVid(){var v=D.getElementById('vidcard');if(v&&v.parentNode!==left)left.appendChild(v);return !!v}
+ if(!placeVid()){var vo=new MutationObserver(function(){if(placeVid())vo.disconnect()});vo.observe(W,{childList:true})}
  var side=D.createElement('div');side.id='side';W.appendChild(side);
  var mid=D.createElement('div');mid.id='mid';W.insertBefore(mid,side);
  var $=function(id){return D.getElementById(id)},pc=$('pcard'),mq=$('mq'),note=$('note');
