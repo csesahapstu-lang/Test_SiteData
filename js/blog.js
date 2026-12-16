@@ -7,6 +7,11 @@
      একবারে সর্বশেষ ৩০টা; পুরনো দেখতে "আরো দেখুন" (আরো ৩০টা)।
      পাঠানোর মাঝে ১০ সেকেন্ড বিরতি, দিনে একজন সর্বোচ্চ ৫০টা।
    - অন্য user শুধু নাম/ছবি/active dot দেখবে, Gmail কখনো নয়।
+   - @mention (SUBRATA, 2026-12-16): mention হলে recipient-এর কাছে
+     notification (in-app সবসময় + browser permission থাকলে), unread
+     সংখ্যা ব্লগ icon-এ badge, message পড়লে sender-এর message-এর নিচে
+     read status + সময়। Mention record (blogMentions) মেয়াদও ২৪ ঘণ্টা,
+     এক message-এ সর্বোচ্চ ৫ জনকে mention record যাবে (quota)।
    ====================================================================== */
 (function () {
   'use strict';
@@ -30,6 +35,47 @@
   }
   /* quota হিসাব (simulation/report-এর জন্য): users জন, প্রত্যেকে দিনে
      posts টা পাঠায়, opens বার ব্লগ খোলে, প্রতিবার page টা message পড়ে */
+  var MENTION_CAP = 5;
+  /* text-এ @নাম খুঁজে user বের করা: লম্বা নাম আগে (এক নাম আরেকটার
+     অংশ হলে ভুল না হয়), নিজেকে বাদ, একই user একবারই, সর্বোচ্চ ৫ জন */
+  function resolveMentions(text, users, selfUid) {
+    var t = String(text || ''), hits = [];
+    (users || []).forEach(function (u) {
+      if (!u || !u.uid || !u.name || u.uid === selfUid) return;
+      var needle = '@' + u.name, i = t.indexOf(needle);
+      if (i >= 0) hits.push({ uid: u.uid, name: u.name, at: i, end: i + needle.length });
+    });
+    /* লম্বা নাম আগে জায়গা দখল করবে — "@রাহিম উদ্দিন" লিখলে শুধু
+       রাহিম উদ্দিনই mention পাবেন, রাহিম নন */
+    hits.sort(function (a, b) { return (b.end - b.at) - (a.end - a.at); });
+    var claimed = [], picked = [], seen = {};
+    hits.forEach(function (h) {
+      if (seen[h.uid]) return;
+      var overlap = claimed.some(function (c) { return h.at < c.end && c.at < h.end; });
+      if (overlap) return;
+      seen[h.uid] = 1; claimed.push(h); picked.push(h);
+    });
+    picked.sort(function (a, b) { return a.at - b.at; });
+    return picked.slice(0, MENTION_CAP).map(function (h) { return { uid: h.uid, name: h.name }; });
+  }
+  function unreadCount(mentions, now) {
+    now = now == null ? Date.now() : now;
+    return (mentions || []).filter(function (m) { return m && !m.readAt && m.expireAt > now; }).length;
+  }
+  function clockText(ts) {
+    var d = new Date(ts), h = d.getHours(), ap = h < 12 ? 'সকাল' : h < 17 ? 'দুপুর' : h < 20 ? 'সন্ধ্যা' : 'রাত';
+    h = h % 12; if (!h) h = 12;
+    var m = d.getMinutes();
+    return ap + ' ' + bn(h) + ':' + bn((m < 10 ? '0' : '') + m);
+  }
+  /* sender-এর message-এর নিচের status লাইন */
+  function receiptText(recs) {
+    if (!recs || !recs.length) return '';
+    return recs.map(function (r) {
+      return r.readAt ? '✓✓ @' + r.toName + ' পড়েছেন · ' + clockText(r.readAt)
+                      : '✓ @' + r.toName + ' এখনো পড়েননি';
+    }).join('  ·  ');
+  }
   function filterNames(names, q) {
     q = String(q || '').toLowerCase();
     return (names || []).filter(function (n) { return n && n.toLowerCase().indexOf(q) >= 0; }).slice(0, 8);
@@ -44,7 +90,7 @@
 
   if (typeof document === 'undefined') {
     if (typeof module !== 'undefined' && module.exports) {
-      module.exports = { bn: bn, esc: esc, cleanText: cleanText, timeText: timeText, leftText: leftText, quotaModel: quotaModel, filterNames: filterNames, PAGE: PAGE, MAXLEN: MAXLEN };
+      module.exports = { bn: bn, esc: esc, cleanText: cleanText, timeText: timeText, leftText: leftText, quotaModel: quotaModel, filterNames: filterNames, resolveMentions: resolveMentions, unreadCount: unreadCount, clockText: clockText, receiptText: receiptText, PAGE: PAGE, MAXLEN: MAXLEN, MENTION_CAP: MENTION_CAP };
     }
     return;
   }
@@ -76,10 +122,15 @@
     '.blogov .comp{position:relative}' +
     '.blogov .mdd{position:absolute;left:0;right:0;bottom:calc(100% + 6px);background:var(--card);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow-lg);overflow:hidden;z-index:5}' +
     '.blogov .mdd button{display:flex;width:100%;align-items:center;gap:8px;border:0;border-radius:0;background:none;padding:9px 12px;font-size:14px;text-align:left}' +
-    '.blogov .mdd button.on{background:var(--acc-soft)}';
+    '.blogov .mdd button.on{background:var(--acc-soft)}' +
+    '.blogov .rcpt{font-size:11.5px;color:var(--mut);margin-top:5px;line-height:1.5}' +
+    '.blogov .rcpt .rd{color:#16a34a;font-weight:700}' +
+    '.blog-unread-badge{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#dc2626;color:#fff;font-size:11px;font-weight:800;line-height:18px;text-align:center;box-sizing:border-box;pointer-events:none;z-index:3}' +
+    '[data-go="blog"]{position:relative}';
   document.head.appendChild(css);
 
   var ov = null, unsub = null, msgs = [], older = [], profiles = {}, lastDoc = null,
+      inbox = [], inboxUnsub = null, inboxSeen = null, outbox = {}, outUnsub = null, markingRead = {},
       loadingOlder = false, noMore = false, err = '', cleaned = false, visHandler = null;
 
   function cloud() { var C = window.ITQA_CLOUD; return C && C.ready ? C : null; }
@@ -117,6 +168,7 @@
   function detach() { if (unsub) { try { unsub(); } catch (e) {} unsub = null; } }
   function close() {
     detach();
+    if (outUnsub) { try { outUnsub(); } catch (e) {} outUnsub = null; } outbox = {};
     if (visHandler) { document.removeEventListener('visibilitychange', visHandler); visHandler = null; }
     if (ov) { ov.remove(); ov = null; }
     document.documentElement.style.overflow = '';
@@ -143,10 +195,15 @@
     var ava = P ? P.avatarHTML(name, p.photo || '', p.lastActive || 0)
                 : '<span class="pres-ava">' + esc(name.charAt(0).toUpperCase()) + '</span>';
     var canDel = C && (m.uid === C.uid || isAdmin(C));
+    var rcpt = (C && m.uid === C.uid && outbox[m.id] && outbox[m.id].length)
+      ? '<div class="rcpt">' + outbox[m.id].map(function (r) {
+          return r.readAt ? '<span class="rd">✓✓ @' + esc(r.toName) + ' পড়েছেন</span> · ' + esc(clockText(r.readAt))
+                          : '✓ @' + esc(r.toName) + ' এখনো পড়েননি';
+        }).join(' &nbsp;·&nbsp; ') + '</div>' : '';
     return '<article class="msg">' + ava + '<div class="bd">' +
       '<div class="who">' + esc(name) + (window.ITQA_BADGES ? window.ITQA_BADGES.pillHTML(p.badges) : '') + (p.streak > 1 ? '<span style="color:#ea580c;font-weight:800">🔥' + bn(p.streak) + '</span>' : '') + '<span class="when">' + esc(timeText(m.createdAt)) +
       ' · ' + esc(leftText(m.expireAt)) + '</span></div>' +
-       '<div class="tx">' + highlightMentions(m.text) + '</div></div>' +
+       '<div class="tx">' + highlightMentions(m.text) + '</div>' + rcpt + '</div>' +
       (canDel ? '<button type="button" class="del" data-del="' + esc(m.id) + '" title="মুছে ফেলুন" aria-label="মুছে ফেলুন">🗑</button>' : '') +
       '</article>';
   }
@@ -242,13 +299,8 @@
     unsub = F.onSnapshot(q, function (snap) {
       msgs = []; lastDoc = null;
       snap.forEach(function (d) { msgs.push(toMsg(d)); lastDoc = d; });
-      if (seenIds) {
-        var me = myName(), C2 = cloud();
-        msgs.forEach(function (m) {
-          if (!seenIds[m.id] && C2 && m.uid !== C2.uid && m.text.indexOf('@' + me) >= 0) notifyMention(m);
-        });
-      }
       seenIds = {}; msgs.forEach(function (m) { seenIds[m.id] = 1; });
+      markMentionsRead();
       err = '';
       render(true);
       fetchProfiles(msgs);
@@ -275,7 +327,7 @@
     }).catch(function () { loadingOlder = false; err = 'আরো পুরনো লেখা আনা যায়নি।'; render(true); });
   }
 
-  var mSel = 0, mItems = [], seenIds = null, dirNames = null, dirLoading = false;
+  var mSel = 0, mItems = [], seenIds = null, dirNames = null, dirUsers = null, dirLoading = false;
   /* @mention সাজেশনের উৎস: সাম্প্রতিক লেখক + cache করা profile +
      নিজের নাম + (প্রথম @-এ একবার) publicProfiles থেকে সর্বোচ্চ
      ৩০ জন user — session-এ cache, তাই বারবার read খরচ হয় না।
@@ -299,16 +351,16 @@
     dirLoading = true;
     var F = C.M.fs;
     F.getDocs(F.query(F.collection(C.fdb, 'publicProfiles'), F.limit(30))).then(function (snap) {
-      dirNames = [];
+      dirNames = []; dirUsers = [];
       snap.forEach(function (d) {
         var x = d.data() || {};
         var n = String(x.name || '').replace(/\s+/g, ' ').trim().slice(0, 30);
-        if (n.length >= 2) dirNames.push(n);
+        if (n.length >= 2) { dirNames.push(n); dirUsers.push({ uid: d.id, name: n }); }
         if (!profiles[d.id]) profiles[d.id] = { name: n, photo: x.photo || '', lastActive: x.lastActive || 0, badges: x.badges };
       });
       dirLoading = false;
       if (ov) showMention();
-    }).catch(function () { dirLoading = false; dirNames = []; if (ov) showMention(); });
+    }).catch(function () { dirLoading = false; dirNames = []; dirUsers = []; if (ov) showMention(); });
   }
   function mentionQuery(ta) {
     var upto = ta.value.slice(0, ta.selectionStart);
@@ -343,9 +395,43 @@
     var pos = mq.start + ins.length;
     hideMention(); ta.focus(); ta.setSelectionRange(pos, pos); syncComposer();
   }
+  function knownUsers() {
+    var seen = {}, out = [];
+    function add(uid, name) {
+      name = String(name || '').replace(/\s+/g, ' ').trim().slice(0, 30);
+      if (uid && name.length >= 2 && name !== 'পরীক্ষার্থী' && !seen[uid]) { seen[uid] = 1; out.push({ uid: uid, name: name }); }
+    }
+    (dirUsers || []).forEach(function (u) { add(u.uid, u.name); });
+    msgs.concat(older).forEach(function (m) { add(m.uid, displayName(m)); });
+    Object.keys(profiles).forEach(function (u) { add(u, profiles[u] && profiles[u].name); });
+    return out;
+  }
+  /* mention record পাঠানো: deterministic id (msgId_toUid) — একই
+     message-এ একই user দুবার record পাবেন না। Rules publish না
+     থাকলে message তবু যাবে, শুধু notification record যাবে না। */
+  function writeMentions(msgId, text, now) {
+    var C = cloud(); if (!C) return;
+    var targets = resolveMentions(text, knownUsers(), C.uid);
+    if (!targets.length) return;
+    var F = C.M.fs;
+    targets.forEach(function (u) {
+      F.setDoc(F.doc(C.fdb, 'blogMentions', msgId + '_' + u.uid), {
+        toUid: u.uid, toName: u.name, fromUid: C.uid, fromName: myName(), msgId: msgId,
+        createdAt: F.Timestamp.fromMillis(now),
+        expireAt: F.Timestamp.fromMillis(now + DAY), readAt: null
+      }).catch(function () {});
+    });
+  }
   function notifyMention(m) {
+    var from = m.fromName || displayName(m);
+    /* Notification centre চালু থাকলে ওটাই floating + browser (permission
+       থাকলে) দুটোই দেবে; না থাকলে এখানকার in-app toast-ই আসবে —
+       mention notification কোনো অবস্থাতেই হারাবে না। */
+    if (window.TuringNotify && window.TuringNotify('🔔 ব্লগে mention', from + ' ব্লগে আপনাকে mention করেছেন', 'blog')) return;
     var t = document.createElement('div');
-    t.textContent = '🔔 ' + displayName(m) + ' ব্লগে আপনাকে mention করেছেন';
+    t.textContent = '🔔 ' + from + ' ব্লগে আপনাকে mention করেছেন — দেখতে চাপুন';
+    t.onclick = function () { t.remove(); open(); };
+    t.style.cursor = 'pointer';
     t.style.cssText = 'position:fixed;left:50%;top:calc(16px + env(safe-area-inset-top,0px));transform:translateX(-50%);background:rgba(20,20,25,.94);color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;z-index:2147483000;max-width:90vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.35)';
     document.body.appendChild(t);
     setTimeout(function () { t.remove(); }, 4500);
@@ -363,7 +449,8 @@
       uid: C.uid, name: myName(), text: text,
       createdAt: F.Timestamp.fromMillis(now),
       expireAt: F.Timestamp.fromMillis(now + DAY)
-    }).then(function () {
+    }).then(function (ref) {
+      if (ref && ref.id) writeMentions(ref.id, text, now);
       ta.value = ''; lsSet('turingBlogLast', String(Date.now())); bumpSent();
       err = ''; syncComposer();
       var list = ov && ov.querySelector('.list'); if (list) list.scrollTop = 0;
@@ -383,6 +470,86 @@
       render(true);
     }).catch(function () { err = 'মুছে ফেলা যায়নি।'; render(true); });
   }
+
+  /* ---- mention inbox: ব্লগ বন্ধ থাকলেও notification + unread badge ----
+     একটা ছোট listener শুধু নিজের mention-গুলোর ওপর (where toUid==me,
+     সর্বোচ্চ ৫০টা) — পুরো ব্লগের listener নয়, তাই quota খরচ সামান্য:
+     login-এ নিজের mention কয়টা আছে তত read, নতুন mention এলে ১ read। */
+  function toMention(d) {
+    var x = d.data() || {};
+    function ms(v) { return v && v.toMillis ? v.toMillis() : +v || 0; }
+    return { id: d.id, toUid: String(x.toUid || ''), toName: String(x.toName || '').slice(0, 30),
+             fromUid: String(x.fromUid || ''), fromName: String(x.fromName || '').slice(0, 30),
+             msgId: String(x.msgId || ''), createdAt: ms(x.createdAt), expireAt: ms(x.expireAt),
+             readAt: x.readAt ? ms(x.readAt) : null };
+  }
+  function paintBadge() {
+    var n = unreadCount(inbox);
+    document.querySelectorAll('[data-go="blog"]').forEach(function (b) {
+      var bd = b.querySelector('.blog-unread-badge');
+      if (!n) { if (bd) bd.remove(); return; }
+      if (!bd) { bd = document.createElement('span'); bd.className = 'blog-unread-badge'; b.appendChild(bd); }
+      bd.textContent = n > 99 ? bn(99) + '+' : bn(n);
+      b.setAttribute('aria-label', 'ব্লগ — ' + bn(n) + 'টা unread mention');
+    });
+  }
+  function listenInbox() {
+    var C = cloud(); if (!C || inboxUnsub) return;
+    var F = C.M.fs;
+    var q = F.query(F.collection(C.fdb, 'blogMentions'), F.where('toUid', '==', C.uid), F.limit(50));
+    inboxUnsub = F.onSnapshot(q, function (snap) {
+      var now = Date.now(), list = [];
+      snap.forEach(function (d) {
+        var m = toMention(d);
+        if (m.expireAt <= now) { F.deleteDoc(d.ref).catch(function () {}); return; }
+        list.push(m);
+      });
+      if (inboxSeen) {
+        list.forEach(function (m) {
+          if (!inboxSeen[m.id] && !m.readAt && !(ov && document.visibilityState !== 'hidden')) notifyMention(m);
+        });
+      }
+      inboxSeen = {}; list.forEach(function (m) { inboxSeen[m.id] = 1; });
+      inbox = list; paintBadge();
+      if (ov) markMentionsRead();
+    }, function () { /* rules publish না থাকলে badge আসবে না, ব্লগ চলবে */ });
+  }
+  /* ব্লগ খুলে message চোখে পড়লেই read: শুধু যেসব mention-এর message
+     এখন তালিকায় আছে সেগুলোই read হবে, বাকি unread badge-এ থাকবে */
+  function markMentionsRead() {
+    var C = cloud(); if (!C || !ov || document.visibilityState === 'hidden') return;
+    var visible = {};
+    msgs.concat(older).forEach(function (m) { visible[m.id] = 1; });
+    var F = C.M.fs, now = Date.now();
+    inbox.forEach(function (m) {
+      if (m.readAt || !visible[m.msgId] || markingRead[m.id]) return;
+      markingRead[m.id] = 1;
+      F.updateDoc(F.doc(C.fdb, 'blogMentions', m.id),
+        { readAt: F.Timestamp.fromMillis(now) }).catch(function () { delete markingRead[m.id]; });
+    });
+  }
+  /* sender-এর read receipt: ব্লগ খোলা থাকলেই নিজের পাঠানো mention-এর
+     status listener (where fromUid==me, সর্বোচ্চ ৫০টা) */
+  function listenOutbox() {
+    var C = cloud(); if (!C || outUnsub) return;
+    var F = C.M.fs;
+    var q = F.query(F.collection(C.fdb, 'blogMentions'), F.where('fromUid', '==', C.uid), F.limit(50));
+    outUnsub = F.onSnapshot(q, function (snap) {
+      var now = Date.now(); outbox = {};
+      snap.forEach(function (d) {
+        var m = toMention(d);
+        if (m.expireAt <= now) return;
+        (outbox[m.msgId] = outbox[m.msgId] || []).push(m);
+      });
+      if (ov) render(true);
+    }, function () {});
+  }
+  /* login হয়ে cloud ready হলেই inbox listener (blog.js idle-load হয়,
+     তাই ব্লগ না খুললেও badge/notification আসবে) */
+  var inboxTimer = setInterval(function () {
+    if (cloud()) { listenInbox(); if (inboxUnsub) clearInterval(inboxTimer); }
+  }, 2000);
+  setTimeout(function () { clearInterval(inboxTimer); }, 180000);
 
   function open() {
     close();
@@ -418,6 +585,8 @@
     document.addEventListener('visibilitychange', visHandler);
     render(false);
     listen();
+    listenInbox();
+    listenOutbox();
   }
 
   window.Blog = { open: open, close: close };

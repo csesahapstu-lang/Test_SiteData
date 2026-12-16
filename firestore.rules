@@ -153,6 +153,53 @@ service cloud.firestore {
         || (signedIn() && resource.data.expireAt <= request.time);
     }
 
+    // ব্লগ @mention notification + read receipt (মেয়াদ ২৪ ঘণ্টা):
+    // - sender শুধু নিজের নামে mention record পাঠাতে পারবে, নিজেকে নয়
+    // - পড়তে পারবে শুধু যাকে mention করা হয়েছে (notification/badge)
+    //   আর যে পাঠিয়েছে (read status দেখার জন্য); Gmail কোথাও নেই
+    // - recipient শুধু readAt বসাতে পারবে (null থেকে সময়), আর কিছু নয়
+    // - doc id হতে হবে msgId_toUid, যাতে এক message-এ duplicate না হয়
+    match /blogMentions/{docId} {
+      allow read: if signedIn()
+        && (resource.data.toUid == request.auth.uid
+            || resource.data.fromUid == request.auth.uid || isAdmin());
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(
+             ['toUid', 'toName', 'fromUid', 'fromName', 'msgId', 'createdAt', 'expireAt', 'readAt'])
+        && request.resource.data.fromUid == request.auth.uid
+        && request.resource.data.toUid is string
+        && request.resource.data.toUid.size() >= 1
+        && request.resource.data.toUid.size() <= 128
+        && request.resource.data.toUid != request.auth.uid
+        && request.resource.data.toName is string
+        && request.resource.data.toName.size() >= 2
+        && request.resource.data.toName.size() <= 30
+        && request.resource.data.fromName is string
+        && request.resource.data.fromName.size() >= 2
+        && request.resource.data.fromName.size() <= 30
+        && request.resource.data.msgId is string
+        && request.resource.data.msgId.size() >= 1
+        && request.resource.data.msgId.size() <= 128
+        && docId == request.resource.data.msgId + '_' + request.resource.data.toUid
+        && request.resource.data.readAt == null
+        && request.resource.data.createdAt is timestamp
+        && request.resource.data.createdAt <= request.time + duration.value(5, 'm')
+        && request.resource.data.createdAt >= request.time - duration.value(5, 'm')
+        && request.resource.data.expireAt is timestamp
+        && request.resource.data.expireAt == request.resource.data.createdAt + duration.value(24, 'h');
+      allow update: if signedIn()
+        && resource.data.toUid == request.auth.uid
+        && resource.data.readAt == null
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['readAt'])
+        && request.resource.data.readAt is timestamp
+        && request.resource.data.readAt <= request.time + duration.value(5, 'm')
+        && request.resource.data.readAt >= resource.data.createdAt;
+      allow delete: if isAdmin()
+        || (signedIn() && (resource.data.toUid == request.auth.uid
+            || resource.data.fromUid == request.auth.uid
+            || resource.data.expireAt <= request.time));
+    }
+
     // উপরের বাইরে সবকিছু বন্ধ
     match /{document=**} {
       allow read, write: if false;
