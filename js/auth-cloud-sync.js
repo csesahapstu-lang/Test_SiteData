@@ -878,7 +878,7 @@
     }
     if (changed && canReload()) { location.reload(); return; }
     if (!changed) clearReloadGuard();
-    st.armed = true;
+    st.armed = true; window.__turingAuthed = true;
     try { lset(LAST_KEY, JSON.stringify({ uid: u.uid, email: st.email })); } catch (e) {}
     showGate(false); renderAcct();
     try { if (window.__tsp) window.__tsp.auth(); } catch (e) {}
@@ -945,8 +945,8 @@
       // SDK লোড হয়নি (সম্ভবত অফলাইন)
       var last = null; try { last = JSON.parse(lget(LAST_KEY) || 'null'); } catch (x) {}
       if (last && last.uid && META.uid === last.uid) {
-        st.armed = true; st.offline = true; st.uid = null; st.email = last.email || '';
-        showGate(false); setStatus('off'); try { if (window.__tsp) window.__tsp.auth(); } catch (e) {} toast('অফলাইন মোড — ইন্টারনেট এলে সিঙ্ক হবে');
+        st.armed = true; st.offline = true; st.uid = null; window.__turingAuthed = true; st.email = last.email || '';
+        showGate(false); setStatus('off'); try { if (window.__tsp) window.__tsp.auth(); } catch (e) {} try { window.dispatchEvent(new Event('itqa-auth')); } catch (e) {} toast('অফলাইন মোড — ইন্টারনেট এলে সিঙ্ক হবে');
       } else {
         showGate(true);
         try { if (window.__tsp) window.__tsp.fail(); } catch (e) {}
