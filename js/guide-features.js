@@ -636,12 +636,10 @@ window.addGuideFeature({id:'data-guard-guide',
 bn:'<h3>🛡 প্রশ্নের সুরক্ষা (নতুন)</h3><ul>'+
 '<li>প্রশ্ন শুধু <b>login-এর পর</b> আসে, ছোট ছোট <b>group (ভাগে ভাগে)</b> করে — পুরো প্রশ্নব্যাংক একবারে ডিভাইসে নামে না।</li>'+
 '<li>ডিভাইসে cache থাকে <b>encrypted</b> অবস্থায়, মেয়াদ <b>৭ দিন</b>। মেয়াদ শেষ হলে আবার login করে নিতে হবে; offline পড়া এই ৭ দিনের মধ্যে চলবে।</li>'+
-'<li>পর্দায় আপনার <b>নামের হালকা watermark</b> থাকে — পড়ায় বাধা দেয় না, কিন্তু screenshot ছড়ালে কার account থেকে এসেছে বোঝা যায়।</li>'+
 '<li>সৎ কথা: login করা user প্রশ্ন দেখতেই পাবেন, তাই screenshot/copy পুরোপুরি আটকানো যায় না — এই ব্যবস্থা দ্রুত পুরো ব্যাংক চুরি করা অনেক কঠিন করে দেয়।</li></ul>',
 en:'<h3>🛡 Question protection (new)</h3><ul>'+
 '<li>Questions arrive only <b>after login</b>, in small <b>groups (chunks)</b> — the whole bank never downloads at once.</li>'+
 '<li>The device cache is <b>encrypted</b> with a <b>7-day</b> expiry; after that, log in again. Offline reading works within those 7 days.</li>'+
-'<li>A faint <b>watermark with your name</b> sits on screen — it does not block reading, but leaked screenshots can be traced to the account.</li>'+
 '<li>Honestly: a logged-in user can see the questions, so screenshots/copying cannot be stopped completely — this makes stealing the whole bank quickly much harder.</li></ul>'});
 window.GUIDE_LATEST={version:'2026.12.16ay',
  ids:['data-guard-guide','special-day-guide','greeting-quote-guide','ai-study-guide','whats-new-guide','notifications-guide','smoothness-guide','sa-sections-guide','viva-portal-guide','target-lock-guide','readiness-meter-guide','bedtime-revision-guide','speed-run-guide','certificate-guide','daily-puzzle-guide','one-minute-read-guide','revenge-test-guide','daily-missions-guide','syllabus-journey-guide','focus-timer-guide','study-buddy-guide','beat-record-guide','mystery-box-guide','mistake-book-guide','weekly-league-guide','lucky-test-guide','study-room-guide','streak-guide','circular-plan-guide','weakness-radar-guide','icon-sets-guide','mood-study-plan-guide','topic-badges-guide','blog-guide','guide-glow-guide'],
@@ -692,3 +690,4 @@ window.GUIDE_LATEST={version:'2026.12.16ay',
 })();
 
 })();
+

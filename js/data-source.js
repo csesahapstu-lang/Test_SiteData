@@ -109,6 +109,18 @@
   }
 
   /* ---------- Firestore থেকে একটা document পড়া ---------- */
+  /* Anti-fetch pacing: no bulk endpoint exists (parts only, max 25/group).
+     Remote part starts are paced; a rapid sequential burst pauses briefly.
+     Normal first load stays smooth: first 30 parts unpaced, then 120ms spacing. */
+  var fetchStarts=[];
+  function pace(){
+    var now=Date.now(); fetchStarts=fetchStarts.filter(function(t){return now-t<10000});
+    fetchStarts.push(now);
+    var wait=0;
+    if(fetchStarts.length>60) wait=4000; /* burst pause */
+    else if(fetchStarts.length>30) wait=120;
+    return wait?new Promise(function(r){setTimeout(r,wait)}):Promise.resolve();
+  }
   function fsGet(cloud, path) {
     var fs = cloud.M.fs;
     return fs.getDoc(fs.doc.apply(null, [cloud.fdb].concat(path.split('/'))))
@@ -215,6 +227,13 @@
     });
   };
   function loadRemote(cloud, name) {
+      var uid=(cloud.user&&cloud.user.uid)||(cloud.auth&&cloud.auth.currentUser&&cloud.auth.currentUser.uid)||'';
+      var bound=uid?idbGet('kv','boundUid').then(function(old){
+        if(old&&old!==uid){return idbDel('meta',name).then(function(){return idbPut('kv','boundUid',uid)})}
+        return idbPut('kv','boundUid',uid);
+      }):Promise.resolve();
+      return bound.then(function(){return loadRemoteInner(cloud,name)}); }
+  function loadRemoteInner(cloud, name) {
       return fsGet(cloud, 'content/' + docId(name)).then(function (meta) {
         if (!meta) return fromCache(name);
         var ids = allGroupIds(meta);
@@ -223,7 +242,7 @@
           return idbGet('groups', name + '|' + gid).then(function (rec) {
             if (rec && rec.hash === wantHash && fresh(rec)) return decryptJson(rec.enc);
             /* শুধু বদলানো group-ই download হবে */
-            return fsGet(cloud, 'content/' + docId(name) + '/parts/' + gid)
+            return pace().then(function(){return fsGet(cloud, 'content/' + docId(name) + '/parts/' + gid)})
               .then(function (part) {
                 if (!part || !Array.isArray(part.items)) throw new Error('part missing: ' + gid);
                 return encryptJson(part.items).then(function (encRec) {
