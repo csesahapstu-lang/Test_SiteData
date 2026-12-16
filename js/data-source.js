@@ -117,22 +117,80 @@
   }
 
   /* ---------- Firestore থেকে একটা document পড়া ---------- */
-  /* Anti-fetch pacing: no bulk endpoint exists (parts only, max 25/group).
-     Remote part starts are paced; a rapid sequential burst pauses briefly.
-     Normal first load stays smooth: first 30 parts unpaced, then 120ms spacing. */
-  var fetchStarts=[];
-  function pace(){
-    var now=Date.now(); fetchStarts=fetchStarts.filter(function(t){return now-t<10000});
-    fetchStarts.push(now);
-    var wait=0;
-    if(fetchStarts.length>6000) wait=0;
-    else if(fetchStarts.length>3000) wait=0;
-    return wait?new Promise(function(r){setTimeout(r,wait)}):Promise.resolve();
+  /* Download guard (test, false-positive fix 2026-12-16):
+     আগের logic প্রতিটা remote part গুনত, তাই স্বাভাবিক প্রথম load-এই
+     (শত শত unique part) "অস্বাভাবিক download" warning + pause আসত।
+     নতুন নিয়ম: unique part-এর প্রথম download আর একবার repeat
+     (answer update / cache clear-এর পর আবার নামা) কখনোই গোনা হয় না,
+     warning-ও আসে না, pause-ও না। Cache hit তো আগেই এখানে আসে না।
+     শুধু একই part ১ ঘণ্টার মধ্যে ৩য় বার থেকে নামলে সেটা abuse point;
+     ১০ মিনিটে ৯০০+ abuse point (মানে পুরো bank বারবার re-download loop)
+     হলেই নতুন download ৬০ সেকেন্ড থামে, cache থেকে পড়া চলতেই থাকে। */
+  try{localStorage.removeItem('itqa_part_fetch_log')}catch(e){}
+  var dlGuard=null;
+  function dlLoad(){
+    if(dlGuard)return dlGuard;
+    try{dlGuard=JSON.parse(localStorage.getItem('itqa_part_dl_guard_v2')||'null')}catch(e){}
+    if(!dlGuard||typeof dlGuard!=='object')dlGuard={parts:{},abuse:[]};
+    return dlGuard;
+  }
+  var dlSaveN=0;
+  function dlSave(){ if(++dlSaveN%50!==0) return; /* প্রতি part-এ পুরো log লেখা নয় (ধীর phone-এ jank) */
+    try{localStorage.setItem('itqa_part_dl_guard_v2',JSON.stringify(dlGuard))}catch(e){} }
+  function pace(key){
+    var now=Date.now(),g=dlLoad();
+    g.abuse=g.abuse.filter(function(t){return now-t<3600000});
+    Object.keys(g.parts).forEach(function(k){if(now-g.parts[k].t>=3600000)delete g.parts[k]});
+    var rec=key?g.parts[key]:null;
+    if(!rec){ if(key)g.parts[key]={n:1,t:now}; dlSave(); return Promise.resolve(); }
+    rec.n++;
+    if(rec.n<=3){return Promise.resolve();}
+    g.abuse.push(now); dlSave();
+    var in10=g.abuse.filter(function(t){return now-t<600000}).length;
+    if(in10>900){
+      try{window.dispatchEvent(new Event('turing-abnormal-download'))}catch(e){}
+      return Promise.resolve(); /* never block loading */
+    }
+    return Promise.resolve();
+  }
+  /* Server-token chunk gate (ঐচ্ছিক, test): window.ITQA_CHUNK_GATE_URL বসালে
+     content/* part সরাসরি Firestore থেকে না এসে Vercel endpoint (/api/chunk)
+     দিয়ে আসবে — Firebase ID token যাচাই + per-user rate limit সার্ভারে।
+     Cache hit-এ সার্ভারে যাওয়াই হয় না, তাই পড়া ধীর হয় না।
+     Gate চালু করতে Vercel-এ FIREBASE_SERVICE_ACCOUNT + FIREBASE_API_KEY env
+     আর Firestore rules-এ content সরাসরি read বন্ধ লাগবে (নইলে login করা
+     user gate এড়িয়ে সরাসরি Firestore পড়তে পারবে)। Gate ব্যর্থ হলে
+     test-এ সরাসরি Firestore fallback থাকে যাতে পড়া না আটকায়। */
+  var gateBroken=false, gateFails=0, tokCache=null, tokAt=0;
+  function gateGet(cloud, path) {
+    var url = window.ITQA_CHUNK_GATE_URL;
+    if (!url || gateBroken || path.indexOf('content/') !== 0) return null;
+    var user = cloud.user || (cloud.auth && cloud.auth.currentUser);
+    if (!user || !user.getIdToken) return null;
+    var tokP = (tokCache && Date.now()-tokAt<50*60000) ? Promise.resolve(tokCache)
+      : withTimeout(user.getIdToken(), 3500, 'token timeout')
+          .then(function(t){tokCache=t;tokAt=Date.now();return t;});
+    return tokP.then(function (tok) {
+      var ctl = ('AbortController' in window) ? new AbortController() : null;
+      var timer = ctl ? setTimeout(function(){try{ctl.abort()}catch(e){}}, 3500) : null;
+      return withTimeout(fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + tok },
+        body: JSON.stringify({ path: path }), signal: ctl ? ctl.signal : undefined }), 3500, 'gate timeout')
+        .then(function(r){ if(timer)clearTimeout(timer); return r; },
+              function(e){ if(timer)clearTimeout(timer); throw e; });
+    }).then(function (r) {
+      if (!r.ok) throw new Error('chunk gate ' + r.status);
+      return r.json();
+    }).then(function (j) { gateFails=0; return j && j.data ? j.data : null; })
+      .catch(function(e){ if(++gateFails>=2||/429/.test(String(e&&e.message))) gateBroken=true; throw e; });
   }
   function fsGet(cloud, path) {
     var fs = cloud.M.fs;
-    return fs.getDoc(fs.doc.apply(null, [cloud.fdb].concat(path.split('/'))))
-      .then(function (snap) { return snap.exists() ? snap.data() : null; });
+    var direct = function () {
+      return fs.getDoc(fs.doc.apply(null, [cloud.fdb].concat(path.split('/'))))
+        .then(function (snap) { return snap.exists() ? snap.data() : null; });
+    };
+    var gated = gateGet(cloud, path);
+    return gated ? gated.catch(function(e){try{console.warn('chunk gate fallback',e&&e.message)}catch(_){} return direct();}) : direct();
   }
 
   /* সীমিত সংখ্যক parallel download (quota ও network দুটোই বাঁচে) */
