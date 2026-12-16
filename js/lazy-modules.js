@@ -28,13 +28,16 @@ window.__lazyDone=function(){return done};
 /* Module icon-এ চাপ: lazy বাকি থাকলে আগে load, তারপর আসল click */
 var MODULE_GO={flashcards:1,visual:1,logic:1,skim:1,cloze:1,compare:1,syllabus:1,
  explorer:1,blog:1,circulars:1,plan:1,help:1};
+var navSeq=0;
 document.addEventListener('click',function(e){
+ var anyGo=e.target.closest?e.target.closest('[data-go]'):null;
+ if(anyGo)navSeq++;
  if(done)return;
  var t=e.target.closest?e.target.closest('[data-go]'):null;
  if(!t||!MODULE_GO[t.getAttribute('data-go')])return;
  e.preventDefault();e.stopPropagation();
  var old=t.textContent;t.style.opacity='.55';
- loadAll(function(){t.style.opacity='';t.click()});
+ var mySeq=navSeq;loadAll(function(){t.style.opacity='';if(mySeq===navSeq)t.click()});
 },true);
 /* CSS containment: লম্বা তালিকার card off-screen থাকলে render খরচ কম */
 try{
