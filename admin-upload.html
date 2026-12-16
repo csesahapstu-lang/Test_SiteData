@@ -14,7 +14,7 @@
 </head>
 <body>
 <h1>Firebase-এ প্রশ্নের JSON তোলা</h1>
-<p id="ver">Page version: 2026.12.16br — নিচে “script চালু ✓” না এলে পুরনো cache, page বন্ধ করে আবার খোলো।</p>
+<p id="ver">Page version: 2026.12.16bw — নিচে “script চালু ✓” না এলে পুরনো cache, page বন্ধ করে আবার খোলো।</p>
 <p>এই page দিয়ে questions-py.json, questions-cm.json, mcqs.json,
 flashcards.json আর syllabus-explorer.json তোমার নিজের Firebase (Firestore)-এ উঠবে। শুধু admin
 email দিয়ে login করলেই লেখা যাবে (firestore.rules অনুযায়ী)।
@@ -55,7 +55,7 @@ const firebaseConfig = {
   messagingSenderId: "618423845316",
   appId: "1:618423845316:web:b547fd0756500b35ef6491"
 };
-const FILES = ["questions-py.json", "questions-cm.json", "mcqs.json", "flashcards.json", "syllabus-explorer.json"];
+const FILES = ["questions-py.json", "questions-cm.json", "mcqs.json", "flashcards.json", "syllabus-explorer.json", "code-key.json"];
 const GROUP_MAX_ITEMS = 25;      /* প্রতি group-এ সর্বোচ্চ 25টি item */
 const GROUP_MAX_BYTES = 700000;  /* Firestore-এর 1 MiB সীমার নিরাপদে নিচে */
 const EXTRA_INLINE_MAX = 200000; /* এর বড় top-level array-ও group হবে */
