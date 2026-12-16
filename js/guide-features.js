@@ -548,9 +548,43 @@ en:'<h3>🎓 Chapter Certificate — finish a chapter, earn it with your name (n
 '<li>The name comes from your Account panel profile.</li></ol>'});
 
 
-window.GUIDE_LATEST={version:'2026.12.16ab',
- ids:['target-lock-guide','readiness-meter-guide','bedtime-revision-guide','speed-run-guide','certificate-guide','daily-puzzle-guide','one-minute-read-guide','revenge-test-guide','daily-missions-guide','syllabus-journey-guide','focus-timer-guide','study-buddy-guide','beat-record-guide','mystery-box-guide','mistake-book-guide','weekly-league-guide','lucky-test-guide','study-room-guide','streak-guide','circular-plan-guide','weakness-radar-guide','icon-sets-guide','mood-study-plan-guide','topic-badges-guide','blog-guide','guide-glow-guide'],
- titles:['টার্গেট লক','Target Lock','প্রস্তুতির মিটার','Readiness Meter','ঘুমানোর আগের রিভিশন','Bedtime Revision','স্পিড রান','Speed Run','অধ্যায় সার্টিফিকেট','Chapter Certificate','দিনের পাজল','Daily Puzzle','এক মিনিটের পড়া','One-minute Read','প্রতিশোধ পরীক্ষা','Revenge Test','আজকের মিশন',"Today's Missions",'সিলেবাস যাত্রা','Syllabus Journey','২৫ মিনিট ফোকাস','25-minute Focus','পড়ার সঙ্গী','Study Buddy','নিজের রেকর্ড ভাঙো','Beat Your Record','রহস্য বাক্স','Mystery Box','ভুলের খাতা','Mistake Book','সাপ্তাহিক লিগ','Weekly League','ভাগ্য পরীক্ষা','Lucky Test','পড়ার রুম','Study Room','স্ট্রিক','Streak','সার্কুলার থেকে প্ল্যান','Circular-to-Plan','দুর্বলতা রাডার','Weakness Radar','আইকন সেট','Icon Sets','মুড অনুযায়ী','Mood-based','টপিক ব্যাজ','Topic Badges','ব্লগ —','Blog —','জ্বলজ্বল','glows when']};
+
+/* ---------- ভাইভা পোর্টাল ---------- */
+window.addGuideFeature({id:'viva-portal-guide',
+bn:'<h3>🎤 ভাইভা পোর্টাল — বাংলা voice উত্তরে মূল্যায়ন (নতুন)</h3><ol>' +
+'<li>যেখানে: <b>🎯 Self Assessment</b> খুলে উপরের <b>✨ নতুন ফিচারসমূহ</b> tab-এ গেলেই দুইটা আলাদা কার্ড: <b>🎯 সিঙ্গেল ট্রায়াল</b> আর <b>🎤 ভাইভা পরীক্ষা</b> — যেটা দরকার সেটার বাটন চাপুন।</li>' +
+'<li><b>🎯 সিঙ্গেল ট্রায়াল:</b> একটা প্রশ্ন, উত্তর জমা দিলেই <b>সঙ্গে সঙ্গে মূল্যায়ন</b> — পুরো পরীক্ষায় বসতে হবে না। পরের single শুরু <b>৩ মিনিট পরে</b>, countdown দেখাবে। দিনে <b>৫টা</b> free single প্রশ্ন। মূল্যায়ন হয় written প্রশ্নের <b>model উত্তরের ভিত্তিতে</b> — Gemini ওই উত্তরের point মিলিয়েই নম্বর দেয়। প্রশ্ন পছন্দ না হলে <b>প্রশ্ন বদলান</b> চাপুন, মূল্যায়ন গোনা হবে না।</li>' +
+'<li><b>🎤 ভাইভা পরীক্ষা:</b> এক test-এ <b>৫টা প্রশ্ন</b>, দিনে সর্বোচ্চ <b>৬টা test</b> (মোট ৩০ প্রশ্ন)। প্রশ্নের মাঝে <b>৩ মিনিট বিরতি</b>, countdown দেখাবে।</li>' +
+'<li>প্রতিটা প্রশ্নে <b>🎙 রেকর্ড</b> চেপে বাংলায় voice-এ উত্তর বলুন (সর্বোচ্চ ২ মিনিট), অথবা লিখে উত্তর দিন। Mic permission চাইলে দিন; app-এ mic না চললে লিখে দেওয়া যাবে।</li>' +
+'<li>প্রশ্ন আসে মুখে বুঝিয়ে বলা যায় এমন conceptual ধরনের, ভিন্ন ভিন্ন topic থেকে — আঁকাআঁকি/diagram-এর প্রশ্ন আসে না, একই দিনে একই প্রশ্ন repeat-ও হয় না।</li>' +
+'<li>সীমা: একজনের দিনে সর্বোচ্চ <b>৩৫টা মূল্যায়ন</b> (৫ সিঙ্গেল + ৩০ ভাইভা পরীক্ষা), যাতে Gemini-এর ফ্রি দিনে ৫০০ request-এর মধ্যে সবাই সুযোগ পায়। বাকি কয়টা আছে কার্ডেই দেখা যাবে, পরদিন আবার reset হবে।</li>' +
+'<li>মূল্যায়নে পাবেন <b>১০-এ নম্বর</b>, কোন point ঠিক বলেছেন, কোনটা বাদ গেছে, আর বাংলায় মন্তব্য। ✅ <b>Gemini সংযুক্ত</b> — আসল AI মূল্যায়ন চালু, কিছু বসাতে হবে না।</li></ol>',
+
+en:'<h3>🎤 Viva Portal — Bengali voice answers, evaluated (new)</h3><ol>' +
+'<li>Where: open <b>🎯 Self Assessment</b> and tap the <b>✨ New Features</b> tab at the top; two separate cards are there: <b>🎯 Single Trial</b> and <b>🎤 Viva Exam</b> — tap the one you want.</li>' +
+'<li><b>🎯 সিঙ্গেল ট্রায়াল:</b> one question, evaluated <b>immediately on submit</b> — no full exam needed. The next single opens <b>after 3 minutes</b>, with a countdown. <b>5</b> free single questions per day. Evaluation is based on the written question <b>model answer</b> — Gemini marks against its points. Tap <b>Change question</b> if you dislike it; no evaluation is counted.</li>' +
+'<li><b>🎤 Viva Exam:</b> <b>5 questions</b> per test, max <b>6 tests a day</b> (30 questions), with a <b>3-minute break</b> between questions and a countdown.</li>' +
+'<li>For each question, tap <b>🎙 Record</b> and answer in Bengali by voice (max 2 minutes), or type your answer. Allow mic permission when asked; if the mic does not work in the app, typing always works.</li>' +
+'<li>Questions are conceptual ones you can explain aloud, from varied topics — no drawing/diagram questions, and no repeats within a day.</li>' +
+'<li>Limits: max <b>35 evaluations per person per day</b> (5 single + 30 viva exam), keeping everyone within Gemini\'s free 500 requests/day. Remaining counts show on the card and reset next day.</li>' +
+'<li>Evaluation gives a <b>score out of 10</b>, points you got right, points you missed, and feedback in Bengali. ✅ <b>Gemini connected</b> — real AI evaluation is on.</li></ol>'});
+
+/* ---------- Self Assessment দুই section ---------- */
+window.addGuideFeature({id:'sa-sections-guide',
+bn:'<h3>🗂 Self Assessment-এ দুইটা section (নতুন)</h3><ol>' +
+'<li><b>🎯 Self Assessment</b> খুললেই উপরে দুইটা tab: <b>✨ নতুন ফিচারসমূহ</b> আর <b>🎯 Self Assessment</b>।</li>' +
+'<li><b>✨ নতুন ফিচারসমূহ</b> tab-এ পরে যোগ হওয়া সব কার্ড একসঙ্গে: ভাইভা সিঙ্গেল ট্রায়াল ও ভাইভা পরীক্ষা, সাপ্তাহিক লিগ, ভাগ্য পরীক্ষা, প্রস্তুতির মিটার, নিজের রেকর্ড।</li>' +
+'<li><b>🎯 Self Assessment</b> tab-এ আসল পরীক্ষাগুলো আগের মতোই: দৈনিক পরীক্ষা, নতুন পরীক্ষা, লাইফ টোকেন, রিপোর্ট — নিচে হারিয়ে যাবে না।</li>' +
+'<li>Tab চাপলেই section বদলে যাবে, module বন্ধ করতে হবে না।</li></ol>',
+en:'<h3>🗂 Two sections inside Self Assessment (new)</h3><ol>' +
+'<li>Open <b>🎯 Self Assessment</b>; two tabs sit at the top: <b>✨ New Features</b> and <b>🎯 Self Assessment</b>.</li>' +
+'<li>The <b>✨ New Features</b> tab holds every later-added card together: Viva Single Trial and Viva Exam, Weekly League, Lucky Test, Readiness Meter, Beat Your Record.</li>' +
+'<li>The <b>🎯 Self Assessment</b> tab keeps the original exams: Daily Exam, New Exam, Life Tokens, Reports — nothing gets buried below.</li>' +
+'<li>Tap a tab to switch sections without closing the module.</li></ol>'});
+
+window.GUIDE_LATEST={version:'2026.12.16aj',
+ ids:['sa-sections-guide','viva-portal-guide','target-lock-guide','readiness-meter-guide','bedtime-revision-guide','speed-run-guide','certificate-guide','daily-puzzle-guide','one-minute-read-guide','revenge-test-guide','daily-missions-guide','syllabus-journey-guide','focus-timer-guide','study-buddy-guide','beat-record-guide','mystery-box-guide','mistake-book-guide','weekly-league-guide','lucky-test-guide','study-room-guide','streak-guide','circular-plan-guide','weakness-radar-guide','icon-sets-guide','mood-study-plan-guide','topic-badges-guide','blog-guide','guide-glow-guide'],
+ titles:['Self Assessment-এ দুইটা section','Two sections inside Self Assessment','ভাইভা পোর্টাল','Viva Portal','টার্গেট লক','Target Lock','প্রস্তুতির মিটার','Readiness Meter','ঘুমানোর আগের রিভিশন','Bedtime Revision','স্পিড রান','Speed Run','অধ্যায় সার্টিফিকেট','Chapter Certificate','দিনের পাজল','Daily Puzzle','এক মিনিটের পড়া','One-minute Read','প্রতিশোধ পরীক্ষা','Revenge Test','আজকের মিশন',"Today's Missions",'সিলেবাস যাত্রা','Syllabus Journey','২৫ মিনিট ফোকাস','25-minute Focus','পড়ার সঙ্গী','Study Buddy','নিজের রেকর্ড ভাঙো','Beat Your Record','রহস্য বাক্স','Mystery Box','ভুলের খাতা','Mistake Book','সাপ্তাহিক লিগ','Weekly League','ভাগ্য পরীক্ষা','Lucky Test','পড়ার রুম','Study Room','স্ট্রিক','Streak','সার্কুলার থেকে প্ল্যান','Circular-to-Plan','দুর্বলতা রাডার','Weakness Radar','আইকন সেট','Icon Sets','মুড অনুযায়ী','Mood-based','টপিক ব্যাজ','Topic Badges','ব্লগ —','Blog —','জ্বলজ্বল','glows when']};
 (function(){
  var KEY='turingGuideSeen_v1',L=window.GUIDE_LATEST,unseen=false;
  try{unseen=localStorage.getItem(KEY)!==L.version}catch(e){unseen=true}
