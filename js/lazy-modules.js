@@ -1,26 +1,29 @@
+/* 🔒 Feature code login-এর পেছনে (SUBRATA, 2026-12-16) — freeze fix ca: সব ধাপে timeout, module আলাদা yield-সহ, core navigation কখনো আটকায় না।
+   সব feature module একটা encrypted bundle (js/bundle.dat) আকারে থাকে —
+   login ছাড়া সরাসরি fetch করলে শুধু ciphertext পাওয়া যায়, code পড়া
+   যায় না। Decrypt-এর key Firestore-এর content/code-key_json doc-এ,
+   যেটা শুধু verified login করা user পড়তে পারে (rules: signedIn)।
+   Login হলেই key (১টা read, পরে device cache) + bundle (HTTP cache)
+   এনে decrypt করে module গুলো চালু হয়। ব্যর্থ হলে প্রশ্ন পড়া আটকায়
+   না, পরের click-এ আবার চেষ্টা হয়। */
 (function(){
 'use strict';
 var loading=false,done=false,waiters=[],started=false,failedUntil=0;
 function withTimeout(p,ms,label){return Promise.race([p,new Promise(function(_,rej){setTimeout(function(){rej(new Error(label||'timeout'))},ms)})])}
 function yieldNow(){return new Promise(function(res){if(window.requestIdleCallback){var d=false;requestIdleCallback(function(){if(!d){d=true;res()}},{timeout:120});setTimeout(function(){if(!d){d=true;res()}},160)}else setTimeout(res,0)})}
-var GO_ENC='AEqYDEgEMHkA3pK8o39J9l0t8bDmDDhqkqVDbIx91M2k8gLPNLSvYIGMzt+NNy4tzgs5b2GF4CDBtRIWK3mnqfV4lZKeOSln4aa6d5zoAI2bnVTiubBfWHzEgp7XWgJ0TeXGbswxOHB89ae2lIJalAsX0UwEKgR31mHhFtEHppZ+KHkJbDfR7dMvCX9FfZqRLWnOq8ipsD6/OLP5T5aVileegfYJkMawIvWZCu+s4JhbSJ2uz2IBylMGbfWdWreAiysDeljvdy2L4wSHUMnXVI5sEHRzBdDXZSCrd8v2ldRHjQ5iMDlt62tPZFQJYHwhqBVzlCDqdOqOJp6CTcTl1s97pVX51BfwJ/tWm+ki',goReady=false,wasAuthed=false;
-function authed(){var c=window.ITQA_CLOUD;return !!(c&&c.uid)}
-function decryptText(s){return fetchKey().then(function(k){var raw=b64buf(s);return withTimeout(crypto.subtle.importKey('raw',b64buf(k),{name:'AES-GCM'},false,['decrypt']),5000,'import timeout').then(function(key){return withTimeout(crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(0,12)},key,raw.slice(12)),8000,'decrypt timeout')})}).then(function(buf){return new TextDecoder().decode(buf)})}
-function fillNames(){
- var els=[].slice.call(document.querySelectorAll('[data-x],[data-xt],[data-xa]')),i=0;
- function step(){if(i>=els.length)return Promise.resolve();var el=els[i++],a=el.hasAttribute('data-x')?'data-x':el.hasAttribute('data-xt')?'data-xt':'data-xa';
-  return decryptText(el.getAttribute(a)).then(function(t){if(a==='data-x')el.textContent=t;else if(a==='data-xt')el.setAttribute('title',t);else el.setAttribute('aria-label',t);el.removeAttribute(a)}).catch(function(){}).then(function(){return i%8?step():yieldNow().then(step)})}
- return step();
+function dec(s){try{return decodeURIComponent(escape(atob(s)))}catch(e){return s}}
+function authed(){
+ if(window.__turingAuthed)return true;
+ var c=window.ITQA_CLOUD;return !!(c&&c.uid);
 }
-function fillGo(){if(goReady)return Promise.resolve();return decryptText(GO_ENC).then(function(t){var map=JSON.parse(t);document.querySelectorAll('[data-go]').forEach(function(el){var v=el.getAttribute('data-go');if(map[v])el.setAttribute('data-go',map[v])});goReady=true}).catch(function(){})}
-function fillGuide(){if(!window.__HELP_ENC||!window.__turingSetHelpText)return Promise.resolve();return decryptText(window.__HELP_ENC).then(function(t){window.__turingSetHelpText(t)}).catch(function(){})}
-function ensureSecurity(){if(!authed())return Promise.resolve();return fillNames().then(fillGo).then(fillGuide)}
-window.__turingEnsureSecurity=ensureSecurity;
+function fillNames(){
+ document.querySelectorAll('[data-x]').forEach(function(el){el.textContent=dec(el.getAttribute('data-x'));el.removeAttribute('data-x')});
+ document.querySelectorAll('[data-xt]').forEach(function(el){el.setAttribute('title',dec(el.getAttribute('data-xt')));el.removeAttribute('data-xt')});
+ document.querySelectorAll('[data-xa]').forEach(function(el){el.setAttribute('aria-label',dec(el.getAttribute('data-xa')));el.removeAttribute('data-xa')});
+}
 function b64buf(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
-var sessionKey=null;
-try{localStorage.removeItem('turing_ck')}catch(e){}
 function fetchKey(){
- if(sessionKey)return Promise.resolve(sessionKey);
+ try{var k=localStorage.getItem('turing_ck');if(k)return Promise.resolve(k)}catch(e){}
  var c=window.ITQA_CLOUD;
  if(!c||!c.M||!c.M.fs||!c.fdb)return Promise.reject(new Error('cloud not ready'));
  var fs=c.M.fs;
@@ -28,7 +31,7 @@ function fetchKey(){
   var d=snap.exists()?snap.data():null;
   var key=d&&d.extra&&d.extra.key;
   if(!key)throw new Error('code key missing');
-  sessionKey=key;
+  try{localStorage.setItem('turing_ck',key)}catch(e){}
   return key;
  });
 }
@@ -40,8 +43,9 @@ function fetchBundle(){
   .then(function(t){if(timer)clearTimeout(timer);return t},function(e){if(timer)clearTimeout(timer);throw e});
 }
 function runChunks(code){
- 
- var chunks=String(code).split(''),i=0;
+ /* 37 module আলাদা script হিসেবে, মাঝে yield — ফোনের main thread
+    একটানা block হবে না (আগে একটাই 878k script চলত, site freeze লাগত) */
+ var chunks=String(code).split('/*__TURING_MODULE_BREAK__*/'),i=0;
  function step(){
   if(i>=chunks.length)return Promise.resolve();
   var src=chunks[i++].trim();
@@ -69,18 +73,21 @@ function loadAll(cb){
  if(done){if(cb)cb();return}
  if(cb)waiters.push(cb);
  if(loading||!authed())return;
- loading=true;var attempt=0;
- function tryOnce(){attempt++;loadBundle().then(finish).catch(function(e){
-  sessionKey=null;try{localStorage.removeItem('turing_ck')}catch(_){}
-  if(attempt<3){setTimeout(tryOnce,attempt*1000);return}
-  loading=false;started=false;
-  try{console.warn('feature bundle load failed',e&&e.message)}catch(_){}
+ if(Date.now()<failedUntil){waiters.splice(0).forEach(function(cb2){try{cb2()}catch(_){}});return}
+ loading=true;
+ loadBundle().then(finish).catch(function(e){
+  loading=false;started=false;failedUntil=Date.now()+20000;
+  try{console.warn('feature bundle load failed, will retry',e&&e.message)}catch(_){}
+  /* key ভুল/পুরনো হলে cache মুছে পরের চেষ্টায় নতুন key আনবে */
+  try{localStorage.removeItem('turing_ck')}catch(_){}
   waiters.splice(0).forEach(function(cb2){try{cb2()}catch(_){}});
- })}
- tryOnce();
+ });
 }
 window.__lazyLoadAll=loadAll;
 window.__lazyDone=function(){return done};
+var MODULE_GO={flashcards:1,visual:1,logic:1,skim:1,cloze:1,compare:1,syllabus:1,
+ explorer:1,blog:1,circulars:1,plan:1,help:1,self:1,wrong:1,reminisce:1,daily:1,
+ settings:1,account:1,search:1};
 var navSeq=0;
 function coreGo(key){
  try{
@@ -111,7 +118,8 @@ document.addEventListener('click',function(e){
  var t=anyGo;
  if(!t)return;
  var key=t.getAttribute('data-go');
- 
+ /* core navigation bundle-এর অপেক্ষা করবে না — সরাসরি core handler-এ যাক,
+    পাশাপাশি bundle load শুরু হোক। আগে সব click আটকে থাকত = freeze। */
  if(CORE_GO[key]){e.preventDefault();e.stopPropagation();coreGo(key);loadAll();return}
  e.preventDefault();e.stopPropagation();
  t.style.opacity='.55';
@@ -124,7 +132,8 @@ document.addEventListener('click',function(e){
    toast.style.cssText='position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:rgba(20,20,25,.92);color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;z-index:2147483000';
    document.body.appendChild(toast);setTimeout(function(){toast.remove()},2600)}catch(_){}
  }
- ensureSecurity().then(function(){if(goReady&&!done){loadAll(release)}else if(done){release()}else{loadAll(release)}});
+ loadAll(release);
+ setTimeout(release,12000);
 },true);
 try{
  var st=document.createElement('style');
@@ -134,11 +143,9 @@ try{
  document.head.appendChild(st);
 }catch(e){}
 function begin(){
- if(!authed()){if(wasAuthed){wasAuthed=false;sessionKey=null;try{localStorage.removeItem('turing_ck')}catch(e){}location.reload()}return}
- wasAuthed=true;
- if(started)return;started=true;
- var kick=function(){ensureSecurity().then(function(){loadAll()})};
- if(window.requestIdleCallback)requestIdleCallback(kick,{timeout:3500});else setTimeout(kick,300);
+ if(started||!authed())return;started=true;fillNames();
+ if(window.requestIdleCallback)requestIdleCallback(function(){loadAll()},{timeout:3500});
+ else setTimeout(loadAll,1200);
 }
 window.addEventListener('itqa-auth',begin);
 var tries=0,poll=setInterval(function(){
