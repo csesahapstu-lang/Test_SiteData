@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>JSON Test — Turing IT Job Solution</title>
+<title>Data File Test</title>
 <style>
   * { box-sizing: border-box; }
   body { margin:0; font-family: Georgia, 'Noto Serif Bengali', serif; background:#f7f4ee; color:#1c2433; }
@@ -34,17 +34,17 @@
 </head>
 <body>
 <div class="wrap">
-  <h1>JSON Test</h1>
-  <div class="sub">Turing · IT Job Solution</div>
+  <h1>Data File Test</h1>
+  <div class="sub">Local check</div>
 
   <div class="note">
     এটা শুধু test — কিছুই upload হচ্ছে না। Fileগুলো শুধু তোমার এই device-এর browser-এই খুলবে।
-    সব ঠিক হলে <a href="admin-upload.html">admin-upload.html</a> দিয়ে Firebase-এ তোলো।
+    সব ঠিক হলে <a href="admin-upload.html">upload page</a> দিয়ে তোলো।
   </div>
 
   <label class="pick" for="files">
-    JSON file বেছে নাও
-    <small>questions-py.json, questions-cm.json, mcqs.json, flashcards.json — একসাথে কয়েকটাও বেছে নিতে পারো</small>
+    Data file বেছে নাও
+    <small>একসাথে কয়েকটা file-ও বেছে নিতে পারো</small>
   </label>
   <input type="file" id="files" accept=".json,application/json" multiple>
 
@@ -71,7 +71,7 @@ function fmtSize(n) {
   return (n / 1024 / 1024).toFixed(2) + " MB";
 }
 
-/* item array খোঁজা: top-level array, অথবা পরিচিত key, অথবা সবচেয়ে বড় list */
+/* item array খোঁজা */
 function findItems(data) {
   if (Array.isArray(data)) return { key: "(top-level array)", items: data };
   if (data && typeof data === "object") {
@@ -127,7 +127,7 @@ function renderItem(it, idx) {
           (it && it.id ? " · " + esc(it.id) : "") +
           (it && it.chapter ? " · " + esc(it.chapter) : "") +
           (it && it.cat ? " · " + esc(it.cat) : "") + '</div>';
-  h += '<div class="q">' + esc(qText(it) || "(প্রশ্ন নেই)") + '</div>';
+  h += '<div class="q">' + esc(qText(it) || "(লেখা নেই)") + '</div>';
   const opts = it && (it.opts || it.options);
   if (Array.isArray(opts)) {
     const ans = (it.ans !== undefined) ? it.ans : it.answer;
@@ -175,13 +175,13 @@ function renderFile(file, text) {
       : ' · <span class="ok">✓ কোনো সমস্যা পাওয়া যায়নি</span>') +
     "</div>" +
     '<ul class="checks">' +
-      problemLine("প্রশ্ন/term আছে কিনা", p.noQ) +
+      problemLine("মূল লেখা আছে কিনা", p.noQ) +
       problemLine("Options ঠিক আছে কিনা", p.noOpts) +
-      problemLine("সঠিক উত্তরের নম্বর ঠিক আছে কিনা", p.badAns) +
-      problemLine("উত্তর/ব্যাখ্যা আছে কিনা", p.noAnsText) +
-      problemLine("Definition আছে কিনা", p.noDef) +
+      problemLine("সঠিক নম্বর ঠিক আছে কিনা", p.badAns) +
+      problemLine("বিস্তারিত লেখা আছে কিনা", p.noAnsText) +
+      problemLine("সংজ্ঞা আছে কিনা", p.noDef) +
     "</ul>" +
-    '<input class="search" type="search" placeholder="খুঁজে দেখো… (প্রশ্নের লেখা লিখলেই মিলিয়ে দেখাবে)">' +
+    '<input class="search" type="search" placeholder="খুঁজে দেখো…">' +
     '<div class="count"></div><div class="list"></div>';
   out.appendChild(box);
 

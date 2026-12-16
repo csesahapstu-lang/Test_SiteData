@@ -210,13 +210,13 @@
   function assemble(name, meta, groupItems) {
     var extra = meta.extra || {};
     if (meta.extraJson) { try { extra = JSON.parse(meta.extraJson); } catch (e) {} }
-    if (name === 'flashcards.json' && extra.value) return extra.value; /* পুরনো upload */
+    if (name === '\u0066\u006c\u0061\u0073\u0068\u0063\u0061\u0072\u0064\u0073.json' && extra.value) return extra.value; /* পুরনো upload */
     var items = [];
     (meta.groups || []).forEach(function (g) {
       var arr = groupItems[g.id] || [];
       for (var i = 0; i < arr.length; i++) items.push(arr[i]);
     });
-    if (name === 'flashcards.json') {
+    if (name === '\u0066\u006c\u0061\u0073\u0068\u0063\u0061\u0072\u0064\u0073.json') {
       var fout = {};
       Object.keys(extra).forEach(function (k) { fout[k] = extra[k]; });
       fout.flashcards = items;
@@ -292,7 +292,7 @@
     }).catch(function () { return null; });
   }
 
-  /* ---------- মূল loader: app.js / flashcards.js এটাই ডাকবে ---------- */
+  /* ---------- মূল loader: app.js / feature.js এটাই ডাকবে ---------- */
   window.ITQA_DATA_LOADER = function (name) {
     return waitReady(10000).then(function (cloud) {
       if (!cloud) {
