@@ -1581,7 +1581,7 @@ header>*{position:relative;z-index:1}
 .syl-btnrow>button{flex:1;margin:0!important;width:auto!important}
 
 /* ===== fcStyle ===== */
-/* ===== feature ===== */
+/* ===== Flashcards ===== */
 #fcBtn{width:100%;margin-top:6px;display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 14px;border-radius:14px;font:inherit;font-weight:700;color:var(--fg);cursor:pointer;border:1.5px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,#8b5cf6,#ec4899,#f59e0b) border-box;box-shadow:0 4px 14px rgba(139,92,246,.18);transition:transform .2s,box-shadow .2s}
 #fcBtn:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(139,92,246,.28)}
 #fcBtn .fcb-n{font-size:11px;font-weight:800;color:#fff;background:linear-gradient(135deg,#8b5cf6,#ec4899);padding:2px 8px;border-radius:999px}
@@ -1913,7 +1913,7 @@ body.rail-on header,body.rail-on header#studyDrawer{
   main{padding-left:max(12px, env(safe-area-inset-left,0px))!important}
 }
 
-/* feature & Syllabus opened from rail icons — hide duplicate sidebar buttons */
+/* Self Assessment & Syllabus opened from rail icons — hide duplicate sidebar buttons */
 #sp-search #saBtn,
 #sp-search #sylBtn,
 #sp-search .syl-btnrow{display:none!important}
@@ -2042,7 +2042,7 @@ header:not([data-sp=account]):not([data-sp=settings]):not([data-sp=admin]) #role
 .thb-act button{width:auto;margin:0}
 
 
-/* ===== visualization (feature) ===== */
+/* ===== visualization (Algorithm Lab) ===== */
 #appRail .ri-vis{color:#86efac}
 #appRail .ri-vis:hover,#appRail .ri-vis.active{color:#bbf7d0;background:rgba(34,197,94,.16)}
 #appRail button.ri.ri-vis{--ic:#22c55e}
@@ -2110,7 +2110,7 @@ header .mcq-toolbar select,header .book-toolbar select{width:100%!important;min-
   body.side-off.rail-gone #sideHandle{left:0}
   body[style*="overflow: hidden"] #sideHandle{display:none}
 }
-/* feature fills the whole screen */
+/* Algorithm Lab fills the whole screen */
 .vis-md{position:fixed!important;inset:0!important;width:auto!important;height:auto!important;max-width:none!important;max-height:none!important;margin:0!important;border-radius:0!important;display:flex;flex-direction:column}
 .vis-md .vis-top{flex:none}
 .vis-md .vis-frame{flex:1;width:100%;min-height:0;border:0;max-width:none}

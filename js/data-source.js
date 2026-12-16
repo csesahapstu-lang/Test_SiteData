@@ -55,7 +55,9 @@
     return dbP;
   }
   function idb(store, mode, fn) {
-    return openDb().then(function (db) {
+    /* IndexedDB আটকে গেলে (কিছু WebView/private mode) প্রশ্ন load যেন
+       চিরদিন ঝুলে না থাকে — timeout হলে cache ছাড়াই Firebase পথে যাবে। */
+    return withTimeout(openDb(), 2500, 'idb open timeout').then(function (db) {
       return new Promise(function (resolve, reject) {
         var tx = db.transaction(store, mode);
         var req = fn(tx.objectStore(store));
@@ -63,11 +65,11 @@
         tx.onerror = function () { reject(tx.error); };
         tx.onabort = function () { reject(tx.error); };
       });
-    });
+    }).then(function (v) { return v; });
   }
-  function idbGet(store, key) { return idb(store, 'readonly', function (s) { return s.get(key); }); }
-  function idbPut(store, key, val) { return idb(store, 'readwrite', function (s) { return s.put(val, key); }); }
-  function idbDel(store, key) { return idb(store, 'readwrite', function (s) { return s.delete(key); }); }
+  function idbGet(store, key) { return withTimeout(idb(store, 'readonly', function (s) { return s.get(key); }), 2500, 'idb get timeout'); }
+  function idbPut(store, key, val) { return withTimeout(idb(store, 'readwrite', function (s) { return s.put(val, key); }), 2500, 'idb put timeout'); }
+  function idbDel(store, key) { return withTimeout(idb(store, 'readwrite', function (s) { return s.delete(key); }), 2500, 'idb del timeout'); }
   /* Cache (IndexedDB/crypto) ব্যর্থ হলেও আসল user আটকাবে না:
      cache পড়া/লেখার error গিলে সরাসরি Firebase থেকে পড়া হবে। */
   function idbGetSafe(store,key){return idbGet(store,key).catch(function(){return null})}
@@ -81,24 +83,24 @@
   var keyP = null;
   function getKey() {
     if (keyP) return keyP;
-    keyP = idbGet('kv', 'aesKey').then(function (k) {
+    keyP = withTimeout(idbGet('kv', 'aesKey'), 2500, 'key timeout').then(function (k) {
       if (k) return k;
-      return crypto.subtle.generateKey({ name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt'])
-        .then(function (k2) { return idbPut('kv', 'aesKey', k2).then(function () { return k2; }); });
-    });
+      return withTimeout(crypto.subtle.generateKey({ name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']), 2500, 'key gen timeout')
+        .then(function (k2) { return idbPut('kv', 'aesKey', k2).catch(function () {}).then(function () { return k2; }); });
+    }).catch(function (e) { keyP = null; throw e; });
     return keyP;
   }
   function encryptJson(value) {
     return getKey().then(function (key) {
       var iv = crypto.getRandomValues(new Uint8Array(12));
-      return crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, key, enc.encode(JSON.stringify(value)))
+      return withTimeout(crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, key, enc.encode(JSON.stringify(value))), 5000, 'encrypt timeout')
         .then(function (buf) { return { iv: iv, data: buf }; });
     });
   }
   function decryptJson(rec) {
     if (!rec) return Promise.resolve(null);
     return getKey().then(function (key) {
-      return crypto.subtle.decrypt({ name: 'AES-GCM', iv: rec.iv }, key, rec.data);
+      return withTimeout(crypto.subtle.decrypt({ name: 'AES-GCM', iv: rec.iv }, key, rec.data), 5000, 'decrypt timeout');
     }).then(function (buf) { return JSON.parse(dec.decode(buf)); })
       .catch(function () { return null; });
   }
@@ -210,13 +212,13 @@
   function assemble(name, meta, groupItems) {
     var extra = meta.extra || {};
     if (meta.extraJson) { try { extra = JSON.parse(meta.extraJson); } catch (e) {} }
-    if (name === '\u0066\u006c\u0061\u0073\u0068\u0063\u0061\u0072\u0064\u0073.json' && extra.value) return extra.value; /* পুরনো upload */
+    if (name === 'flashcards.json' && extra.value) return extra.value; /* পুরনো upload */
     var items = [];
     (meta.groups || []).forEach(function (g) {
       var arr = groupItems[g.id] || [];
       for (var i = 0; i < arr.length; i++) items.push(arr[i]);
     });
-    if (name === '\u0066\u006c\u0061\u0073\u0068\u0063\u0061\u0072\u0064\u0073.json') {
+    if (name === 'flashcards.json') {
       var fout = {};
       Object.keys(extra).forEach(function (k) { fout[k] = extra[k]; });
       fout.flashcards = items;
@@ -292,7 +294,7 @@
     }).catch(function () { return null; });
   }
 
-  /* ---------- মূল loader: app.js / feature.js এটাই ডাকবে ---------- */
+  /* ---------- মূল loader: app.js / flashcards.js এটাই ডাকবে ---------- */
   window.ITQA_DATA_LOADER = function (name) {
     return waitReady(10000).then(function (cloud) {
       if (!cloud) {

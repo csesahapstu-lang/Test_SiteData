@@ -1095,12 +1095,12 @@ const HELP = {
 <li><b>📤 শেয়ার</b> — প্রতিটি প্রশ্নের উত্তর ছবি (PNG) বা PDF আকারে শেয়ার/সেভ</li>
 <li>দুর্বল টপিক সাজেশন</li>
 <li>মোট ও অধ্যায়ভিত্তিক অগ্রগতি বার</li>
-<li><b>🕰 \u0052\u0065\u006d\u0069\u006e\u0069\u0073\u0063\u0065</b> — ডেইলি প্রগ্রেস (অধ্যায় অনুযায়ী) ও আজকের লগ</li>
-<li><b>📅 \u0044\u0061\u0079 \u0074\u006f \u0064\u0061\u0079 progress</b> — গত ৭ দিনের কোন দিন কোন প্রশ্ন পড়েছেন</li>
+<li><b>🕰 Reminisce</b> — ডেইলি প্রগ্রেস (অধ্যায় অনুযায়ী) ও আজকের লগ</li>
+<li><b>📅 Day to day progress</b> — গত ৭ দিনের কোন দিন কোন প্রশ্ন পড়েছেন</li>
 <li>মুছা/রিসেটের আগে অ্যাপের ভেতরের কনফার্ম উইন্ডো (ফিল্টার রিসেট, সময় মুছুন, লগ, ফ্ল্যাশকার্ড অগ্রগতি, প্রশ্ন মোছা)</li>
 <li><b>🎨 থিম</b> (১১টি), <b>🌐 ভাষা</b>, <b>🔤 ফন্ট</b> (১০টি), <b>🔢 সাইজ</b> (১–৫) — এক লাইনে আইকন দিয়ে</li>
 <li>অ্যাডমিন: Written ও MCQ — দুটোতেই নতুন যোগ ও পুরাতন আপডেট, MCQ-তে ব্যাখ্যা যোগ/আপডেট ও কার্ডেই ✎ সম্পাদনা, JSON এক্সপোর্ট/ইমপোর্ট, পাসকোড</li>
-<li><b>🎯 \u0053\u0065\u006c\u0066 \u0041\u0073\u0073\u0065\u0073\u0073\u006d\u0065\u006e\u0074</b> — সময়বাঁধা MCQ পরীক্ষা, লাইফ টোকেন ও রিপোর্ট</li>
+<li><b>🎯 Self Assessment</b> — সময়বাঁধা MCQ পরীক্ষা, লাইফ টোকেন ও রিপোর্ট</li>
 <li><b>📚 সিলেবাস</b> — নিজের সিলেবাস যোগ করে টপিক ধরে টিক দেওয়া</li>
 <li><b>🃏 ফ্ল্যাশকার্ড</b> ও <b>🧠 ব্লারটিং</b> — গুরুত্বপূর্ণ টার্মিনোলজি মুখস্থ ও যাচাই</li>
 <li><b>📄 প্রগ্রেস রিপোর্ট</b> — গত ১–৭ দিনের পড়ার রিপোর্ট PDF / ছবিতে</li>
@@ -1125,7 +1125,7 @@ const HELP = {
 <ul>
 <li>খুলতে <b>☰</b> বোতাম চাপুন, বা স্ক্রিনের বাঁ প্রান্ত থেকে ডানে সোয়াইপ করুন।</li>
 <li>বন্ধ করতে বাইরে ট্যাপ, <b>✕</b>, বামে সোয়াইপ বা কীবোর্ডে <b>Esc</b>। সার্চ বক্সে <b>Enter</b> দিলেও মেনু বন্ধ হয়ে ফল দেখায়।</li>
-<li>সাইডবারে আছে: থিম/ভাষা/ফন্ট/সাইজ, অ্যাডমিন লগইন, সার্চ, দুর্বল টপিক, তিন আইকন বাটন, <b>📝 MCQ প্র্যাকটিস</b>, <b>🎯 \u0053\u0065\u006c\u0066 \u0041\u0073\u0073\u0065\u0073\u0073\u006d\u0065\u006e\u0074</b>, <b>📚 সিলেবাস</b>, <b>🃏 ফ্ল্যাশকার্ড</b>, \u0052\u0065\u006d\u0069\u006e\u0069\u0073\u0063\u0065 লগ, \u0044\u0061\u0079 \u0074\u006f \u0064\u0061\u0079 ও <b>📄 প্রগ্রেস রিপোর্ট</b> বাটন।</li>
+<li>সাইডবারে আছে: থিম/ভাষা/ফন্ট/সাইজ, অ্যাডমিন লগইন, সার্চ, দুর্বল টপিক, তিন আইকন বাটন, <b>📝 MCQ প্র্যাকটিস</b>, <b>🎯 Self Assessment</b>, <b>📚 সিলেবাস</b>, <b>🃏 ফ্ল্যাশকার্ড</b>, Reminisce লগ, Day to day ও <b>📄 প্রগ্রেস রিপোর্ট</b> বাটন।</li>
 <li><b>তিন আইকন বাটন</b> (সার্চ বক্সের নিচে এক লাইনে) — প্রতিটি আইকনের নিচে ছোট লেখা আছে, যাতে আইকন না চিনলেও কাজ বোঝা যায়:
 <ul>
 <li><b>রিসেট</b> (ফিল্টার আইকন) — বর্তমান পার্টের সব ফিল্টার ফাঁকা করে (নিশ্চিত করতে বলবে)।</li>
@@ -1185,30 +1185,30 @@ const HELP = {
 <ul>
 <li>Written-এ ওপরে <b>মোট অগ্রগতি</b> ও <b>অধ্যায় অগ্রগতি</b> বার থাকে। গণনা শুধু বর্তমান পার্টের প্রশ্ন ধরে হয়। অধ্যায় বাছাই না থাকলে সব অধ্যায়ের ছোট বার দেখায়।</li>
 <li>MCQ-তে আলাদা বার আছে (সম্পন্ন MCQ ধরে), সাথে সঠিক/ভুলের হার।</li>
-<li>এছাড়া সাইডবারে আরও দুই ধরনের প্রগ্রেস আছে — নিচে \u0052\u0065\u006d\u0069\u006e\u0069\u0073\u0063\u0065 ও \u0044\u0061\u0079 \u0074\u006f \u0064\u0061\u0079 দেখুন।</li>
+<li>এছাড়া সাইডবারে আরও দুই ধরনের প্রগ্রেস আছে — নিচে Reminisce ও Day to day দেখুন।</li>
 </ul>
-<h3>🕰 \u0052\u0065\u006d\u0069\u006e\u0069\u0073\u0063\u0065 — ডেইলি প্রগ্রেস ও আজকের লগ</h3>
+<h3>🕰 Reminisce — ডেইলি প্রগ্রেস ও আজকের লগ</h3>
 <ul>
 <li>সাইডবারের এই অংশে ওপরে <b>ডেইলি প্রগ্রেস (অধ্যায় অনুযায়ী)</b>: আজ কোন অধ্যায়ের কতগুলো প্রশ্ন পড়েছেন তার বার।</li>
 <li>নিচে লগ: কোন প্রশ্ন কখন থেকে কখন, কত সময়। <b>ক্রম</b> বদলে “প্রথম → শেষ” বা “শেষ → প্রথম” করা যায়; পছন্দ মনে থাকে।</li>
-<li>রাত ১২টার পর এটি নিজে রিসেট হয়ে যায়, এবং আগের দিনের পড়া প্রশ্নগুলো আগে \u0044\u0061\u0079 \u0074\u006f \u0064\u0061\u0079-তে চলে যায়।</li>
+<li>রাত ১২টার পর এটি নিজে রিসেট হয়ে যায়, এবং আগের দিনের পড়া প্রশ্নগুলো আগে Day to day-তে চলে যায়।</li>
 <li><b>⏱ সময় মুছুন</b> — সব প্রশ্নের জমা সময় মুছে। <b>🗑 লগ মুছুন</b> — শুধু আজকের লগ ও ডেইলি বার মুছে। দুটোতেই অ্যাপের ভেতরেই একটি কনফার্ম উইন্ডো আসে: <b>বাতিল</b> বা <b>মুছুন</b> চাপুন (বাইরে ট্যাপ বা Esc দিলে বাতিল)।</li>
 <li>ডিভাইসের স্থানীয় সময় ধরা হয়।</li>
 </ul>
-<h3>📅 \u0044\u0061\u0079 \u0074\u006f \u0064\u0061\u0079 progress — গত ৭ দিন</h3>
+<h3>📅 Day to day progress — গত ৭ দিন</h3>
 <ul>
-<li>\u0052\u0065\u006d\u0069\u006e\u0069\u0073\u0063\u0065-এর নিচে এই অংশ। আজকের দিন বাদে আগের ৭ দিন, নতুন থেকে পুরোনো ক্রমে।</li>
+<li>Reminisce-এর নিচে এই অংশ। আজকের দিন বাদে আগের ৭ দিন, নতুন থেকে পুরোনো ক্রমে।</li>
 <li>প্রতি দিনের সারিতে: তারিখ, কতগুলো প্রশ্ন পড়া হলো, একটি বার, আর পড়া প্রশ্নের নম্বর (যেমন <b>Ch12Q3</b> = অধ্যায় ১২-এর ৩ নম্বর)। প্রশ্নের নাম দেখায় না।</li>
 <li>বার দৈর্ঘ্য ৭ দিনের সবচেয়ে বেশি পড়া দিনের সাথে তুলনা করে হয়।</li>
 <li>এই লগ নিজে নিজে জমে (রাত ১২টায় বা অ্যাপ নতুন দিনে খুললে)। হাতে কিছু করতে হয় না; ৭ দিনের বেশি পুরোনো ডেটা সরে যায়।</li>
-<li>\u0052\u0065\u006d\u0069\u006e\u0069\u0073\u0063\u0065-এর “লগ রিসেট” \u0044\u0061\u0079 \u0074\u006f \u0064\u0061\u0079-র আগের দিনের ডেটা মোছে না।</li>
+<li>Reminisce-এর “লগ রিসেট” Day to day-র আগের দিনের ডেটা মোছে না।</li>
 </ul>
 <h3>📝 MCQ প্র্যাকটিস</h3>
 <ul>
 <li>MCQ মোডে দুই পার্ট: <b>Previous Year</b> (আপাতত ফাঁকা) ও <b>Custom Made</b> (আগের সব MCQ)।</li>
 <li>অপশনে ট্যাপ করে উত্তর দিন; ঠিক/ভুল দেখায়। <b>উত্তর ও ব্যাখ্যা দেখুন</b> / <b>উত্তর লুকাও</b> বোতামে ব্যাখ্যা খোলে/বন্ধ হয়। প্রশ্নে স্টারও দেওয়া যায়।</li>
 <li>ফিল্টার: অধ্যায়, লেভেল, স্ট্যাটাস। নিচে <b>আরও MCQ</b> চেপে আরও দেখুন।</li>
-<li>ওপরে MCQ-এর নিজস্ব অগ্রগতি বার ও সঠিকতার হার।</li><li><b>🎯 Wrong ট্র্যাকিং → \u004e\u0065\u0078\u0074 \u0052\u0065\u0061\u0064</b>: ট্র্যাকিং চালু করলে ভুল অপশন দাগানো MCQ নিজে থেকে \u004e\u0065\u0078\u0074 \u0052\u0065\u0061\u0064-এ জমা হয়। স্ট্যাটাস থেকে বা <b>📌 \u004e\u0065\u0078\u0074 \u0052\u0065\u0061\u0064</b> বোতাম চেপে শুধু সেগুলো আবার পড়ুন, সাজানোর ক্রম বেছে নিন, <b>📄 PDF রিপোর্ট</b> বানিয়ে সেভ/শেয়ার করুন। কার্ডের <b>✕ আনমার্ক</b> দিয়ে একটি বা <b>সব আনমার্ক</b> দিয়ে সবগুলো সরান। ট্র্যাকিং বন্ধ থাকলে সবকিছু আগের মতোই চলে, \u004e\u0065\u0078\u0074 \u0052\u0065\u0061\u0064 সক্রিয় থাকে না।</li>
+<li>ওপরে MCQ-এর নিজস্ব অগ্রগতি বার ও সঠিকতার হার।</li><li><b>🎯 Wrong ট্র্যাকিং → Next Read</b>: ট্র্যাকিং চালু করলে ভুল অপশন দাগানো MCQ নিজে থেকে Next Read-এ জমা হয়। স্ট্যাটাস থেকে বা <b>📌 Next Read</b> বোতাম চেপে শুধু সেগুলো আবার পড়ুন, সাজানোর ক্রম বেছে নিন, <b>📄 PDF রিপোর্ট</b> বানিয়ে সেভ/শেয়ার করুন। কার্ডের <b>✕ আনমার্ক</b> দিয়ে একটি বা <b>সব আনমার্ক</b> দিয়ে সবগুলো সরান। ট্র্যাকিং বন্ধ থাকলে সবকিছু আগের মতোই চলে, Next Read সক্রিয় থাকে না।</li>
 <li>কোনো MCQ-তে ব্যাখ্যা না থাকলে উত্তর খুললে “ব্যাখ্যা এখনো যোগ করা হয়নি” দেখায়। ব্যাখ্যায় নতুন লাইন দিলে তা লাইন ভেঙেই দেখায়।</li>
 <li>অ্যাডমিন লগইন থাকলে প্রতিটি MCQ কার্ডে <b>✎ সম্পাদনা / ব্যাখ্যা</b> বোতাম আসে।</li>
 </ul>
@@ -1232,10 +1232,10 @@ const HELP = {
 <li><b>JSON এক্সপোর্ট / ইমপোর্ট</b> (প্রশ্ন ও MCQ সহ), <b>পাসকোড বদলান</b>, <b>লোকাল পরিবর্তন মুছুন</b>।</li>
 <li>অ্যাডমিন পরিবর্তন শুধু এই ডিভাইস/ব্রাউজারে সেভ হয়। সবার জন্য প্রকাশ করতে এক্সপোর্ট করা questions-py.json, questions-cm.json ও mcqs.json দিয়ে সার্ভারের ফাইল বদলান।</li>
 </ul>
-<h3>🎯 \u0053\u0065\u006c\u0066 \u0041\u0073\u0073\u0065\u0073\u0073\u006d\u0065\u006e\u0074</h3>
+<h3>🎯 Self Assessment</h3>
 <ul>
-<li>সাইডবারের <b>🎯 \u0053\u0065\u006c\u0066 \u0041\u0073\u0073\u0065\u0073\u0073\u006d\u0065\u006e\u0074</b> বাটনে খোলে — নিজের প্রস্তুতি যাচাইয়ের সময়বাঁধা MCQ পরীক্ষা। প্রশ্ন সংখ্যা (২০–৫০), অধ্যায় ও লেভেল (সহজ / মাঝারি / কঠিন) বেছে <b>▶ পরীক্ষা শুরু করুন</b> চাপুন।</li>
-<li>পাস করলে <b>🛡 লাইফ টোকেন</b> মেলে; ফলাফল <b>📋 রিপোর্ট</b> ট্যাবে ৩০ দিন থাকে। মার্ক, সময় ও টোকেনের পূর্ণ নিয়ম এই গাইডের একদম নিচের <b>\u0053\u0065\u006c\u0066 \u0041\u0073\u0073\u0065\u0073\u0073\u006d\u0065\u006e\u0074</b> অংশে আছে।</li>
+<li>সাইডবারের <b>🎯 Self Assessment</b> বাটনে খোলে — নিজের প্রস্তুতি যাচাইয়ের সময়বাঁধা MCQ পরীক্ষা। প্রশ্ন সংখ্যা (২০–৫০), অধ্যায় ও লেভেল (সহজ / মাঝারি / কঠিন) বেছে <b>▶ পরীক্ষা শুরু করুন</b> চাপুন।</li>
+<li>পাস করলে <b>🛡 লাইফ টোকেন</b> মেলে; ফলাফল <b>📋 রিপোর্ট</b> ট্যাবে ৩০ দিন থাকে। মার্ক, সময় ও টোকেনের পূর্ণ নিয়ম এই গাইডের একদম নিচের <b>Self Assessment</b> অংশে আছে।</li>
 </ul>
 <h3>📚 সিলেবাস</h3>
 <ul>
@@ -1257,14 +1257,14 @@ const HELP = {
 </ul>
 <h3>📄 প্রগ্রেস রিপোর্ট (PDF / ছবি)</h3>
 <ul>
-<li>সাইডবারে <b>📅 \u0044\u0061\u0079 \u0074\u006f \u0064\u0061\u0079 progress</b>-এর নিচে <b>📄 প্রগ্রেস রিপোর্ট ডাউনলোড (PDF / ছবি)</b> বাটন আছে।</li>
+<li>সাইডবারে <b>📅 Day to day progress</b>-এর নিচে <b>📄 প্রগ্রেস রিপোর্ট ডাউনলোড (PDF / ছবি)</b> বাটন আছে।</li>
 <li>উইন্ডোতে কত দিনের রিপোর্ট চাই তা বেছে নিন (আজ থেকে শুরু করে ১ থেকে ৭ দিন); নিচে পড়া প্রশ্ন, সেশন ও মোট সময়ের সারাংশ দেখায়। <b>রিপোর্ট তৈরি করুন</b> চাপলে প্রিভিউ আসে।</li>
 <li>রিপোর্টে প্রতিদিনের অধ্যায়ভিত্তিক পড়া, শুরু–শেষ ও সময়, এবং স্টার / রিভিশন / দুর্বল অবস্থা থাকে। শুধু <b>Written</b> প্রশ্ন ধরা হয়; স্টার, রিভিশন ও দুর্বল অবস্থা রিপোর্ট তৈরির সময়কার।</li>
 <li>তৈরির পর <b>PDF</b> ও <b>ছবি</b> বোতামে শেয়ার বা সেভ করা যায় (ফোনে শেয়ার মেনু, কম্পিউটারে ডাউনলোড); <b>ছবি দেখুন</b> চেপে ছবি দেখাও যায়। রিপোর্ট একাধিক পাতার হতে পারে।</li>
 </ul>
 <h3>⬅ ব্যাক বাটন ও অ্যাপ বন্ধ</h3>
 <ul>
-<li>ব্যাক চাপলে আগে সবচেয়ে উপরের খোলা অংশ বন্ধ হয়: কনফার্ম/শেয়ার উইন্ডো, সাইডবার, \u0053\u0065\u006c\u0066 \u0041\u0073\u0073\u0065\u0073\u0073\u006d\u0065\u006e\u0074, সিলেবাস, ফ্ল্যাশকার্ড; MCQ মোডে থাকলে Written-এ ফেরে।</li>
+<li>ব্যাক চাপলে আগে সবচেয়ে উপরের খোলা অংশ বন্ধ হয়: কনফার্ম/শেয়ার উইন্ডো, সাইডবার, Self Assessment, সিলেবাস, ফ্ল্যাশকার্ড; MCQ মোডে থাকলে Written-এ ফেরে।</li>
 <li>হোমে থাকা অবস্থায় ব্যাক চাপলে “⚠️ সতর্কতা: আপনি কি অ্যাপটি বন্ধ করতে চান?” উইন্ডো আসে। <b>না, থাকব</b> চাপলে অ্যাপেই থাকবেন; <b>হ্যাঁ, বন্ধ করুন</b> চাপলে তবেই বের হবে।</li>
 </ul>
 <h3>ডেটা কোথায় থাকে?</h3>
@@ -1296,14 +1296,14 @@ const HELP = {
 <li><b>📤 Share</b> — share or save any answer as an image (PNG) or PDF</li>
 <li>Weak topic suggestions</li>
 <li>Overall &amp; per-chapter progress bars</li>
-<li><b>🕰 \u0052\u0065\u006d\u0069\u006e\u0069\u0073\u0063\u0065</b> — daily progress (by chapter) &amp; today’s log</li>
-<li><b>📅 \u0044\u0061\u0079 \u0074\u006f \u0064\u0061\u0079 progress</b> — what you read on each of the last 7 days</li>
+<li><b>🕰 Reminisce</b> — daily progress (by chapter) &amp; today’s log</li>
+<li><b>📅 Day to day progress</b> — what you read on each of the last 7 days</li>
 <li>In-app confirm window before deleting/resetting (reset filters, clear time, logs, flashcard progress, deleting a question)</li>
 <li><b>🎨 Theme</b> (11), <b>🌐 Language</b>, <b>🔤 Font</b> (10), <b>🔢 Size</b> (1–5) — one icon row</li>
 <li>Admin: Written and MCQ both — add new &amp; update old, MCQ explanation add/update and in-card ✎ edit, JSON export/import, passcode</li>
-<li><b>🎯 \u0053\u0065\u006c\u0066 \u0041\u0073\u0073\u0065\u0073\u0073\u006d\u0065\u006e\u0074</b> — timed MCQ exam, Life Tokens and reports</li>
+<li><b>🎯 Self Assessment</b> — timed MCQ exam, Life Tokens and reports</li>
 <li><b>📚 Syllabus</b> — add your syllabus and tick off topics</li>
-<li><b>🃏 \u0046\u006c\u0061\u0073\u0068\u0063\u0061\u0072\u0064\u0073</b> and <b>🧠 Blurting</b> — memorise and self-check key terminology</li>
+<li><b>🃏 Flashcards</b> and <b>🧠 Blurting</b> — memorise and self-check key terminology</li>
 <li><b>📄 Progress report</b> — last 1–7 days of reading as PDF / image</li>
 <li><b>⬅ Back button</b> and the exit confirmation</li>
 <li>Where data is stored</li>
@@ -1326,7 +1326,7 @@ const HELP = {
 <ul>
 <li>Open with the <b>☰</b> button or by swiping right from the left screen edge.</li>
 <li>Close by tapping outside, <b>✕</b>, swiping left or pressing <b>Esc</b>. Pressing <b>Enter</b> in the search box also closes it and shows results.</li>
-<li>It holds: theme/language/font/size, admin login, search, weak topics, three icon buttons, <b>📝 MCQ practice</b>, <b>🎯 \u0053\u0065\u006c\u0066 \u0041\u0073\u0073\u0065\u0073\u0073\u006d\u0065\u006e\u0074</b>, <b>📚 Syllabus</b>, <b>🃏 \u0046\u006c\u0061\u0073\u0068\u0063\u0061\u0072\u0064\u0073</b>, the \u0052\u0065\u006d\u0069\u006e\u0069\u0073\u0063\u0065 log, \u0044\u0061\u0079 \u0074\u006f \u0064\u0061\u0079 and the <b>📄 Progress report</b> button.</li>
+<li>It holds: theme/language/font/size, admin login, search, weak topics, three icon buttons, <b>📝 MCQ practice</b>, <b>🎯 Self Assessment</b>, <b>📚 Syllabus</b>, <b>🃏 Flashcards</b>, the Reminisce log, Day to day and the <b>📄 Progress report</b> button.</li>
 <li><b>Three icon buttons</b> (one row below the search box) — each icon has a small text label so the purpose is clear even if you do not recognise the icon:
 <ul>
 <li><b>Reset</b> (filter icon) — clears all filters of the current part (asks to confirm).</li>
@@ -1386,30 +1386,30 @@ const HELP = {
 <ul>
 <li>Written shows an <b>overall</b> and a <b>chapter</b> bar, counted only within the current part. With no chapter selected, small bars for every chapter appear.</li>
 <li>MCQ has its own bars (done MCQs) plus accuracy.</li>
-<li>The sidebar has two more kinds of progress — see \u0052\u0065\u006d\u0069\u006e\u0069\u0073\u0063\u0065 and \u0044\u0061\u0079 \u0074\u006f \u0064\u0061\u0079 below.</li>
+<li>The sidebar has two more kinds of progress — see Reminisce and Day to day below.</li>
 </ul>
-<h3>🕰 \u0052\u0065\u006d\u0069\u006e\u0069\u0073\u0063\u0065 — daily progress &amp; today’s log</h3>
+<h3>🕰 Reminisce — daily progress &amp; today’s log</h3>
 <ul>
 <li>At the top: <b>Daily progress (by chapter)</b> — bars showing how many questions of each chapter you read today.</li>
 <li>Below it, the log: which question, from when to when, and how long. Change the <b>order</b> (first → last / last → first); the choice is remembered.</li>
-<li>After 12:00 AM it resets itself, and the previous day’s read questions are first sent to \u0044\u0061\u0079 \u0074\u006f \u0064\u0061\u0079.</li>
+<li>After 12:00 AM it resets itself, and the previous day’s read questions are first sent to Day to day.</li>
 <li><b>⏱ Reset time</b> clears all accumulated reading times. <b>🗑 Reset log</b> clears only today’s log and daily bars. Both open an in-app confirm window: tap <b>Cancel</b> or <b>Remove</b> (tapping outside or Esc cancels).</li>
 <li>The device’s local time is used.</li>
 </ul>
-<h3>📅 \u0044\u0061\u0079 \u0074\u006f \u0064\u0061\u0079 progress — last 7 days</h3>
+<h3>📅 Day to day progress — last 7 days</h3>
 <ul>
-<li>Shown below \u0052\u0065\u006d\u0069\u006e\u0069\u0073\u0063\u0065: the 7 days before today, newest first.</li>
+<li>Shown below Reminisce: the 7 days before today, newest first.</li>
 <li>Each day shows the date, how many questions were read, a bar, and the question numbers (e.g. <b>Ch12Q3</b> = chapter 12, question 3) — no question titles.</li>
 <li>Bar length is relative to your busiest day of the 7.</li>
 <li>It fills automatically (at midnight, or when you open the app on a new day). Data older than 7 days drops off.</li>
-<li>“Reset log” in \u0052\u0065\u006d\u0069\u006e\u0069\u0073\u0063\u0065 does not erase earlier days here.</li>
+<li>“Reset log” in Reminisce does not erase earlier days here.</li>
 </ul>
 <h3>📝 MCQ practice</h3>
 <ul>
 <li>Two parts: <b>Previous Year</b> (empty for now) and <b>Custom Made</b> (all earlier MCQs).</li>
 <li>Tap an option to answer; right/wrong is shown. <b>Show answer &amp; explanation</b> / <b>Hide answer</b> toggles the explanation. You can star questions too.</li>
 <li>Filters: chapter, level, status. Tap <b>More MCQ</b> to load more.</li>
-<li>MCQ has its own progress bar and accuracy rate on top.</li><li><b>🎯 Wrong-answer tracking → \u004e\u0065\u0078\u0074 \u0052\u0065\u0061\u0064</b>: with tracking ON, an MCQ where you pick a wrong option is saved to \u004e\u0065\u0078\u0074 \u0052\u0065\u0061\u0064 automatically. Re-read only those from the Status filter or the <b>📌 \u004e\u0065\u0078\u0074 \u0052\u0065\u0061\u0064</b> button, pick a sort order, and make a <b>📄 PDF report</b> to save or share. Use <b>✕ Unmark</b> on a card (or <b>Unmark all</b>) to remove them. With tracking OFF everything works as before and \u004e\u0065\u0078\u0074 \u0052\u0065\u0061\u0064 stays inactive.</li>
+<li>MCQ has its own progress bar and accuracy rate on top.</li><li><b>🎯 Wrong-answer tracking → Next Read</b>: with tracking ON, an MCQ where you pick a wrong option is saved to Next Read automatically. Re-read only those from the Status filter or the <b>📌 Next Read</b> button, pick a sort order, and make a <b>📄 PDF report</b> to save or share. Use <b>✕ Unmark</b> on a card (or <b>Unmark all</b>) to remove them. With tracking OFF everything works as before and Next Read stays inactive.</li>
 <li>If an MCQ has no explanation yet, opening the answer shows “No explanation added yet.” Line breaks in an explanation are kept.</li>
 <li>When logged in as admin, every MCQ card gets an <b>✎ Edit / explanation</b> button.</li>
 </ul>
@@ -1433,10 +1433,10 @@ const HELP = {
 <li><b>JSON export / import</b> (questions and MCQs), <b>Change passcode</b>, <b>Clear local changes</b>.</li>
 <li>Admin changes are saved only on this device/browser. To publish for everyone, replace the server’s questions-py.json, questions-cm.json and mcqs.json with the exported files.</li>
 </ul>
-<h3>🎯 \u0053\u0065\u006c\u0066 \u0041\u0073\u0073\u0065\u0073\u0073\u006d\u0065\u006e\u0074</h3>
+<h3>🎯 Self Assessment</h3>
 <ul>
-<li>Open it from the <b>🎯 \u0053\u0065\u006c\u0066 \u0041\u0073\u0073\u0065\u0073\u0073\u006d\u0065\u006e\u0074</b> button in the sidebar — a timed MCQ exam to check your preparation. Choose the number of questions (20–50), the chapters and a level (Easy / Medium / Hard), then press <b>▶ Start exam</b>.</li>
-<li>Passing earns a <b>🛡 Life Token</b>; results stay in the <b>📋 Reports</b> tab for 30 days. The full rules for marks, time and tokens are in the <b>\u0053\u0065\u006c\u0066 \u0041\u0073\u0073\u0065\u0073\u0073\u006d\u0065\u006e\u0074</b> part at the very bottom of this guide.</li>
+<li>Open it from the <b>🎯 Self Assessment</b> button in the sidebar — a timed MCQ exam to check your preparation. Choose the number of questions (20–50), the chapters and a level (Easy / Medium / Hard), then press <b>▶ Start exam</b>.</li>
+<li>Passing earns a <b>🛡 Life Token</b>; results stay in the <b>📋 Reports</b> tab for 30 days. The full rules for marks, time and tokens are in the <b>Self Assessment</b> part at the very bottom of this guide.</li>
 </ul>
 <h3>📚 Syllabus</h3>
 <ul>
@@ -1446,9 +1446,9 @@ const HELP = {
 <li>Use the <b>🔍 search</b> box to find a topic and <b>↕ All</b> to open/close every card at once. Close with <b>✕</b>, Esc or Back.</li>
 <li>The syllabus and your ticks are saved on this device, and also synced when you are signed in to Cloud Sync.</li>
 </ul>
-<h3>🃏 \u0046\u006c\u0061\u0073\u0068\u0063\u0061\u0072\u0064\u0073 &amp; 🧠 Blurting</h3>
+<h3>🃏 Flashcards &amp; 🧠 Blurting</h3>
 <ul>
-<li>The <b>🃏 \u0046\u006c\u0061\u0073\u0068\u0063\u0061\u0072\u0064\u0073</b> button in the sidebar (with the card count beside it) opens key-terminology cards. The front shows the term, its category and, where available, how many question-bank questions it appeared in.</li>
+<li>The <b>🃏 Flashcards</b> button in the sidebar (with the card count beside it) opens key-terminology cards. The front shows the term, its category and, where available, how many question-bank questions it appeared in.</li>
 <li>Tap a card to flip it: definition, key points, a <b>💡 memory trick</b> and a <b>⚡ quick check</b> (a small MCQ). Tap the empty area of the card to flip back.</li>
 <li>Use <b>‹ ›</b> for the previous/next card (keyboard <b>← →</b>), <b>Space</b> to flip and <b>Esc</b> to close.</li>
 <li>Mark a card <b>✓ Know</b> or <b>↻ Review again</b>. The chips at the top (<b>All / Review again / Know</b>) filter the deck, and a progress bar shows how many you have mastered.</li>
@@ -1458,14 +1458,14 @@ const HELP = {
 </ul>
 <h3>📄 Progress report (PDF / image)</h3>
 <ul>
-<li>Under <b>📅 \u0044\u0061\u0079 \u0074\u006f \u0064\u0061\u0079 progress</b> in the sidebar there is a <b>📄 Download progress report (PDF / image)</b> button.</li>
+<li>Under <b>📅 Day to day progress</b> in the sidebar there is a <b>📄 Download progress report (PDF / image)</b> button.</li>
 <li>In the window pick how many days you want (1 to 7, counting from today); a summary of questions read, sessions and total time is shown. Press the generate button to get a preview.</li>
 <li>The report lists, per day, what you read by chapter with start, end and time, plus Star / Revision / Weak status. Only <b>Written</b> questions are included, and the status reflects the moment the report is created.</li>
 <li>Afterwards use the <b>PDF</b> and <b>image</b> buttons to share or save (share sheet on phones, download on a computer); <b>View image</b> shows the picture. A report can have several pages.</li>
 </ul>
 <h3>⬅ Back button &amp; closing the app</h3>
 <ul>
-<li>Back first closes the topmost open layer: a confirm/share window, the sidebar, \u0053\u0065\u006c\u0066 \u0041\u0073\u0073\u0065\u0073\u0073\u006d\u0065\u006e\u0074, Syllabus or \u0046\u006c\u0061\u0073\u0068\u0063\u0061\u0072\u0064\u0073; in MCQ mode it returns to Written.</li>
+<li>Back first closes the topmost open layer: a confirm/share window, the sidebar, Self Assessment, Syllabus or Flashcards; in MCQ mode it returns to Written.</li>
 <li>Pressing Back on the home screen shows “⚠️ Warning: do you want to close the app?”. <b>No, stay</b> keeps you in the app; the app closes only if you press <b>Yes, close</b>.</li>
 </ul>
 <h3>Where is data stored?</h3>
@@ -1495,7 +1495,7 @@ function showHelp(on){
 
 window.addEventListener('beforeunload',stopAllTimers);window.addEventListener('visibilitychange',()=>{if(document.hidden)stopAllTimers()});
 $('resetStudyTime')&&($('resetStudyTime').onclick=()=>{if(!confirm(LANG==='en'?'Reset all accumulated reading times?':'সব প্রশ্নের জমা পড়ার সময় রিসেট করবেন?'))return;Object.keys(openTimers).forEach(k=>delete openTimers[k]);openAnswers.clear();S.time={};S.lastRead={};saveMarks();render();renderRem();});
-$('resetRemLogs')&&($('resetRemLogs').onclick=()=>{if(!confirm(LANG==='en'?'Clear today’s \u0052\u0065\u006d\u0069\u006e\u0069\u0073\u0063\u0065 logs?':'আজকের \u0052\u0065\u006d\u0069\u006e\u0069\u0073\u0063\u0065 লগ মুছে ফেলবেন?'))return;REM={date:localDayKey(),entries:[]};saveRem();renderRem();});
+$('resetRemLogs')&&($('resetRemLogs').onclick=()=>{if(!confirm(LANG==='en'?'Clear today’s Reminisce logs?':'আজকের Reminisce লগ মুছে ফেলবেন?'))return;REM={date:localDayKey(),entries:[]};saveRem();renderRem();});
 /* ===== Extension: Written/MCQ parts, per-part filters, Day-to-day, in-app confirm, MCQ admin ===== */
 var WPART=(function(){try{return localStorage.getItem('itqa_wpart')==='cm'?'cm':'py'}catch(e){return 'py'}})();
 var MPART=(function(){try{var p=localStorage.getItem('itqa_mpart');return p==='py'||p==='website'?p:'cm'}catch(e){return 'cm'}})();
@@ -1545,7 +1545,7 @@ function relabel(){var en=LANG==='en';
  set('sizeSel',{'15':'1','16':'2','18':'3','20':'4','22':'5'});
  set('mcqSt',en?{all:'All status',done:'Done',undone:'Pending',star:'Starred'}:{all:'সব স্ট্যাটাস',done:'সম্পন্ন',undone:'বাকি',star:'স্টার'})}
 var _al=applyLang;applyLang=function(){_al.apply(this,arguments);relabel();try{renderRem()}catch(e){}};
-/* ---- \u0052\u0065\u006d\u0069\u006e\u0069\u0073\u0063\u0065 -> \u0044\u0061\u0079 \u0074\u006f \u0064\u0061\u0079 ---- */
+/* ---- Reminisce -> Day to day ---- */
 function dtdLoad(){try{return JSON.parse(localStorage.getItem('itqa_dtd')||'{}')||{}}catch(e){return {}}}
 function archiveRem(r){try{if(!r||!r.date||!Array.isArray(r.entries))return;var ids=[];r.entries.forEach(function(e){if(e&&e.id&&ids.indexOf(e.id)<0)ids.push(e.id)});if(!ids.length)return;
   try{var fl=JSON.parse(localStorage.getItem('itqa_dtd_full')||'{}')||{},oe=fl[r.date]||[],sn={};oe.forEach(function(q){sn[q.id+'|'+q.startAt]=1});r.entries.forEach(function(q){if(q&&q.id&&!sn[q.id+'|'+q.startAt])oe.push({id:q.id,startAt:q.startAt,endAt:q.endAt,seconds:q.seconds})});fl[r.date]=oe;var fk=Object.keys(fl).sort();while(fk.length>7)delete fl[fk.shift()];localStorage.setItem('itqa_dtd_full',JSON.stringify(fl))}catch(x){}
@@ -1564,7 +1564,7 @@ function renderDtd(){var box=$('dtdBody');if(!box)return;var en=LANG==='en',o=dt
  for(var n=1;n<=7;n++){var d=new Date();d.setDate(d.getDate()-n);var k=localDayKey(d),ids=(o[k]||[]).slice().sort(cmpId);days.push({d:d,ids:ids});mx=Math.max(mx,ids.length);tot+=ids.length}
  var h=days.map(function(x){var p=Math.round(x.ids.length*100/mx),lab=x.d.toLocaleDateString(en?'en-US':'bn-BD',{weekday:'short',day:'numeric',month:'short'});
   return '<div style="padding:8px 0;border-bottom:1px solid var(--border)"><div class="progress-label"><span><b>'+esc(lab)+'</b></span><span>'+x.ids.length+(en?' read':'টি পড়া')+'</span></div><div class="progress-track"><div class="progress-fill" style="width:'+p+'%"></div></div><div>'+(x.ids.length?x.ids.map(function(i){return '<span class="dchip">'+esc(codeOf(i))+'</span>'}).join(''):'<span class="meta">'+(en?'No reading':'পড়া হয়নি')+'</span>')+'</div></div>'}).join('');
- var t=$('dtdTitle'),pl=$('dtdPill'),sm=$('dtdSummary');if(t)t.textContent='📅 \u0044\u0061\u0079 \u0074\u006f \u0064\u0061\u0079 progress';if(pl)pl.textContent=en?'7 days':'৭ দিন';if(sm)sm.textContent=(en?'Last 7 days: ':'গত ৭ দিনে: ')+tot+(en?' questions read':'টি প্রশ্ন পড়া হয়েছে');
+ var t=$('dtdTitle'),pl=$('dtdPill'),sm=$('dtdSummary');if(t)t.textContent='📅 Day to day progress';if(pl)pl.textContent=en?'7 days':'৭ দিন';if(sm)sm.textContent=(en?'Last 7 days: ':'গত ৭ দিনে: ')+tot+(en?' questions read':'টি প্রশ্ন পড়া হয়েছে');
  if(h!==_lastDtd){_lastDtd=h;box.innerHTML=h}}
 var _rr=renderRem;renderRem=function(){_rr.apply(this,arguments);renderDaily();renderDtd()};
 /* ---- in-app confirm window (works inside the app, unlike window.confirm) ---- */
@@ -1576,7 +1576,7 @@ function appConfirm(msg,okText,fn){var old=document.getElementById('amod');if(ol
  function close(){w.remove();document.removeEventListener('keydown',kd)}function kd(e){if(e.key==='Escape')close()}
  c.onclick=close;k.onclick=function(){close();fn()};w.onclick=function(e){if(e.target===w)close()};document.addEventListener('keydown',kd);
  bar.appendChild(c);bar.appendChild(k);b.appendChild(p);b.appendChild(bar);w.appendChild(b);document.body.appendChild(w);k.focus()}
-$('resetRemLogs')&&($('resetRemLogs').onclick=function(){appConfirm(LANG==='en'?'Remove today’s \u0052\u0065\u006d\u0069\u006e\u0069\u0073\u0063\u0065 logs?':'আজকের \u0052\u0065\u006d\u0069\u006e\u0069\u0073\u0063\u0065 লগ মুছে ফেলবেন?',LANG==='en'?'Remove':'মুছুন',function(){REM={date:localDayKey(),entries:[]};saveRem();renderRem()})});
+$('resetRemLogs')&&($('resetRemLogs').onclick=function(){appConfirm(LANG==='en'?'Remove today’s Reminisce logs?':'আজকের Reminisce লগ মুছে ফেলবেন?',LANG==='en'?'Remove':'মুছুন',function(){REM={date:localDayKey(),entries:[]};saveRem();renderRem()})});
 $('resetStudyTime')&&($('resetStudyTime').onclick=function(){appConfirm(LANG==='en'?'Reset all accumulated reading times?':'সব প্রশ্নের জমা পড়ার সময় রিসেট করবেন?',LANG==='en'?'Reset':'রিসেট',function(){Object.keys(openTimers).forEach(function(k){delete openTimers[k]});openAnswers.clear();S.time={};S.lastRead={};saveMarks();render();renderRem()})});
 /* ---- MCQ add / update (admin) ---- */
 var MCQL={};try{MCQL=JSON.parse(localStorage.getItem('itqa_mcq_local')||'{}')||{}}catch(e){MCQL={}}
@@ -2010,7 +2010,7 @@ document.addEventListener('touchstart',e=>{const t=e.touches[0];x0=t.clientX;y0=
 document.addEventListener('touchend',e=>{if(x0===null)return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=Math.abs(t.clientY-y0);
 if(dy<60){if(!B.classList.contains('menu')&&x0<24&&dx>60)open();else if(B.classList.contains('menu')&&dx<-60)close()}x0=null},{passive:true});
 
-/* ===== MCQ Wrong-answer tracking -> feature ===== */
+/* ===== MCQ Wrong-answer tracking -> Next Read ===== */
 var NR_ON=false,NR={},NR_SORT='new';
 function nrLoad(){try{NR_ON=localStorage.getItem('itqa_nr_on')==='1'}catch(e){NR_ON=false}
  try{var o=JSON.parse(localStorage.getItem('itqa_nr')||'{}');NR=(o&&typeof o==='object'&&!Array.isArray(o))?o:{}}catch(e){NR={}}
@@ -2021,27 +2021,27 @@ function nrHas(id){return nrOn()&&!!NR[id]}
 function nrAdd(id,w){if(NR[id]){if(w!=null)NR[id].w=w}else NR[id]={t:Date.now(),w:(w==null?-1:w)};nrSave()}
 function nrDel(id){delete NR[id];nrSave()}
 function NRT(){return LANG==='en'?{
- title:'🎯 Wrong-answer tracking → \u004e\u0065\u0078\u0074 \u0052\u0065\u0061\u0064',hintOn:'ON: MCQs you answer wrongly are saved to \u004e\u0065\u0078\u0074 \u0052\u0065\u0061\u0064 automatically.',hintOff:'OFF: practice as usual. \u004e\u0065\u0078\u0074 \u0052\u0065\u0061\u0064 stays inactive.',
- view:function(n){return '📌 \u004e\u0065\u0078\u0074 \u0052\u0065\u0061\u0064 ('+n+')'},back:'↩ Back to all MCQs',pdf:'📄 PDF report',clear:'Unmark all',opt:'📌 \u004e\u0065\u0078\u0074 \u0052\u0065\u0061\u0064',
- tag:'📌 \u004e\u0065\u0078\u0074 \u0052\u0065\u0061\u0064',un:'✕ Unmark',empty:'No MCQ in \u004e\u0065\u0078\u0074 \u0052\u0065\u0061\u0064 yet. With tracking ON, MCQs you answer wrongly will appear here.',
+ title:'🎯 Wrong-answer tracking → Next Read',hintOn:'ON: MCQs you answer wrongly are saved to Next Read automatically.',hintOff:'OFF: practice as usual. Next Read stays inactive.',
+ view:function(n){return '📌 Next Read ('+n+')'},back:'↩ Back to all MCQs',pdf:'📄 PDF report',clear:'Unmark all',opt:'📌 Next Read',
+ tag:'📌 Next Read',un:'✕ Unmark',empty:'No MCQ in Next Read yet. With tracking ON, MCQs you answer wrongly will appear here.',
  sort:{'new':'Newest first','old':'Oldest first',ch:'By chapter',easy:'Easy → Hard',hard:'Hard → Easy'},
- clearQ:'Remove every MCQ from \u004e\u0065\u0078\u0074 \u0052\u0065\u0061\u0064?',clearOk:'Unmark all',
- backQ:function(n){return 'Also add the '+n+' MCQs you answered wrongly before to \u004e\u0065\u0078\u0074 \u0052\u0065\u0061\u0064?'},backOk:'Add them',
- mTitle:'\u004e\u0065\u0078\u0074 \u0052\u0065\u0061\u0064 report',scope:'Which questions?',scAll:function(n){return 'All \u004e\u0065\u0078\u0074 \u0052\u0065\u0061\u0064 ('+n+')'},scView:function(n){return 'Current part & filters ('+n+')'},
- info:function(n){return n+' MCQs in this report'},none:'No MCQ to include in the report.',gen:'Generated',rTitle:'\u004e\u0065\u0078\u0074 \u0052\u0065\u0061\u0064 report (MCQ)',nq:function(n){return n+' MCQs'},
+ clearQ:'Remove every MCQ from Next Read?',clearOk:'Unmark all',
+ backQ:function(n){return 'Also add the '+n+' MCQs you answered wrongly before to Next Read?'},backOk:'Add them',
+ mTitle:'Next Read report',scope:'Which questions?',scAll:function(n){return 'All Next Read ('+n+')'},scView:function(n){return 'Current part & filters ('+n+')'},
+ info:function(n){return n+' MCQs in this report'},none:'No MCQ to include in the report.',gen:'Generated',rTitle:'Next Read report (MCQ)',nq:function(n){return n+' MCQs'},
  sumHd:'Summary',sTotal:'Total MCQs',sCh:'Chapters',sOrd:'Order',right:'Correct',your:'Your answer',exp:'Explanation',added:'Added',ch:'Chapter ',
- note:'Correct answers are green and your wrong answer is red. Built from your \u004e\u0065\u0078\u0074 \u0052\u0065\u0061\u0064 list at the time of creating this report.'
+ note:'Correct answers are green and your wrong answer is red. Built from your Next Read list at the time of creating this report.'
 }:{
- title:'🎯 Wrong ট্র্যাকিং → \u004e\u0065\u0078\u0074 \u0052\u0065\u0061\u0064',hintOn:'চালু: ভুল উত্তর দাগানো MCQ নিজে থেকে \u004e\u0065\u0078\u0074 \u0052\u0065\u0061\u0064-এ জমা হবে।',hintOff:'বন্ধ: আগের মতোই পড়ুন। \u004e\u0065\u0078\u0074 \u0052\u0065\u0061\u0064 সক্রিয় থাকবে না।',
- view:function(n){return '📌 \u004e\u0065\u0078\u0074 \u0052\u0065\u0061\u0064 ('+n+')'},back:'↩ সব MCQ-তে ফিরুন',pdf:'📄 PDF রিপোর্ট',clear:'সব আনমার্ক',opt:'📌 \u004e\u0065\u0078\u0074 \u0052\u0065\u0061\u0064',
- tag:'📌 \u004e\u0065\u0078\u0074 \u0052\u0065\u0061\u0064',un:'✕ আনমার্ক',empty:'\u004e\u0065\u0078\u0074 \u0052\u0065\u0061\u0064-এ এখনো কোনো MCQ নেই। ট্র্যাকিং চালু রেখে ভুল উত্তর দাগালে এখানে জমা হবে।',
+ title:'🎯 Wrong ট্র্যাকিং → Next Read',hintOn:'চালু: ভুল উত্তর দাগানো MCQ নিজে থেকে Next Read-এ জমা হবে।',hintOff:'বন্ধ: আগের মতোই পড়ুন। Next Read সক্রিয় থাকবে না।',
+ view:function(n){return '📌 Next Read ('+n+')'},back:'↩ সব MCQ-তে ফিরুন',pdf:'📄 PDF রিপোর্ট',clear:'সব আনমার্ক',opt:'📌 Next Read',
+ tag:'📌 Next Read',un:'✕ আনমার্ক',empty:'Next Read-এ এখনো কোনো MCQ নেই। ট্র্যাকিং চালু রেখে ভুল উত্তর দাগালে এখানে জমা হবে।',
  sort:{'new':'সর্বশেষ আগে','old':'পুরাতন আগে',ch:'অধ্যায় অনুযায়ী',easy:'সহজ → কঠিন',hard:'কঠিন → সহজ'},
- clearQ:'\u004e\u0065\u0078\u0074 \u0052\u0065\u0061\u0064 থেকে সব MCQ সরিয়ে ফেলবেন?',clearOk:'সব আনমার্ক',
- backQ:function(n){return 'আগে যে '+n+'টি MCQ-তে ভুল উত্তর দিয়েছিলেন সেগুলোও \u004e\u0065\u0078\u0074 \u0052\u0065\u0061\u0064-এ যোগ করবেন?'},backOk:'যোগ করুন',
- mTitle:'\u004e\u0065\u0078\u0074 \u0052\u0065\u0061\u0064 রিপোর্ট',scope:'কোন প্রশ্নগুলো?',scAll:function(n){return 'সব \u004e\u0065\u0078\u0074 \u0052\u0065\u0061\u0064 ('+n+'টি)'},scView:function(n){return 'বর্তমান পার্ট ও ফিল্টার অনুযায়ী ('+n+'টি)'},
- info:function(n){return 'রিপোর্টে '+n+'টি MCQ থাকবে'},none:'রিপোর্টের জন্য কোনো MCQ নেই।',gen:'তৈরির সময়',rTitle:'\u004e\u0065\u0078\u0074 \u0052\u0065\u0061\u0064 রিপোর্ট (MCQ)',nq:function(n){return n+'টি MCQ'},
+ clearQ:'Next Read থেকে সব MCQ সরিয়ে ফেলবেন?',clearOk:'সব আনমার্ক',
+ backQ:function(n){return 'আগে যে '+n+'টি MCQ-তে ভুল উত্তর দিয়েছিলেন সেগুলোও Next Read-এ যোগ করবেন?'},backOk:'যোগ করুন',
+ mTitle:'Next Read রিপোর্ট',scope:'কোন প্রশ্নগুলো?',scAll:function(n){return 'সব Next Read ('+n+'টি)'},scView:function(n){return 'বর্তমান পার্ট ও ফিল্টার অনুযায়ী ('+n+'টি)'},
+ info:function(n){return 'রিপোর্টে '+n+'টি MCQ থাকবে'},none:'রিপোর্টের জন্য কোনো MCQ নেই।',gen:'তৈরির সময়',rTitle:'Next Read রিপোর্ট (MCQ)',nq:function(n){return n+'টি MCQ'},
  sumHd:'সারসংক্ষেপ',sTotal:'মোট MCQ',sCh:'অধ্যায়',sOrd:'ক্রম',right:'সঠিক',your:'আপনার উত্তর',exp:'ব্যাখ্যা',added:'যোগ',ch:'অধ্যায় ',
- note:'সঠিক উত্তর সবুজ ও আপনার ভুল উত্তর লাল রঙে দেখানো হয়েছে। রিপোর্ট তৈরির সময়ের \u004e\u0065\u0078\u0074 \u0052\u0065\u0061\u0064 তালিকা থেকে বানানো।'}}
+ note:'সঠিক উত্তর সবুজ ও আপনার ভুল উত্তর লাল রঙে দেখানো হয়েছে। রিপোর্ট তৈরির সময়ের Next Read তালিকা থেকে বানানো।'}}
 function nrCount(){return MCQ_DB.filter(function(x){return inMPart(x)&&NR[x.id]}).length}
 function nrTotal(){return MCQ_DB.filter(function(x){return NR[x.id]}).length}
 function nrSortList(a){var ix=new Map();MCQ_DB.forEach(function(x,i){ix.set(x.id,i)});
@@ -2102,7 +2102,7 @@ $('nrView')&&($('nrView').onclick=function(){var s=$('mcqSt');if(!s||!nrOn())ret
 $('nrSort')&&($('nrSort').onchange=function(){NR_SORT=this.value;try{localStorage.setItem('itqa_nr_sort',NR_SORT)}catch(e){}mcqLimit=20;renderMcq()});
 $('nrClear')&&($('nrClear').onclick=function(){var T=NRT();appConfirm(T.clearQ,T.clearOk,function(){NR={};nrSave();if(mcqMode)renderMcq();else nrUi()})});
 $('nrPdf')&&($('nrPdf').onclick=function(){nrReportOpen()});
-/* ---- feature report (PDF / image), reuses the progress-report page engine ---- */
+/* ---- Next Read report (PDF / image), reuses the progress-report page engine ---- */
 RP_CSS+='.nr-qw{padding-top:8px}.nr-q{border:1px solid #cbd5e1;border-radius:10px;background:#fff;padding:9px 12px 8px}'+
 '.nr-qh{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:12px;color:#475569;margin-bottom:2px}'+
 '.nr-o{font-size:13px;line-height:1.45;border:1px solid #cbd5e1;border-radius:8px;padding:3px 10px;margin:4px 0 0;overflow-wrap:anywhere}'+

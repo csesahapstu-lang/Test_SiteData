@@ -16,7 +16,7 @@
   var META_KEY = 'itqa_sync_meta', LAST_KEY = 'itqa_auth_last', DEV_KEY = 'itqa_sync_dev';
   // এই কী-গুলো সিঙ্ক হয় না: অ্যাডমিনের বড় কনটেন্ট ডিবি, ক্যাশ ও সিঙ্ক নিজের মেটা
   var DENY = { itqa_adm_lock: 1, itqa_adm: 1, itqa_db: 1, itqa_db_backup: 1, itqa_sync_meta: 1, itqa_auth_last: 1, itqa_sync_dev: 1, itqa_daily: 1, turingFlashcards_cache_v1: 1 };
-  function syncable(k) { return typeof k === 'string' && !DENY[k] && (k.indexOf('itqa') === 0 || k === 'turing\u0046\u006c\u0061\u0073\u0068\u0063\u0061\u0072\u0064\u0073_v1'); }
+  function syncable(k) { return typeof k === 'string' && !DENY[k] && (k.indexOf('itqa') === 0 || k === 'turingFlashcards_v1'); }
   function lget(k) { try { return rawGet.call(LS, k); } catch (e) { return null; } }
   function lset(k, v) { rawSet.call(LS, k, v); }
   function lrem(k) { rawRem.call(LS, k); }

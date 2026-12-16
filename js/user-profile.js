@@ -29,7 +29,7 @@
     return p.length >= 2 ? p : 'পরীক্ষার্থী';
   }
   /* নাম set না থাকলে Gmail-এর prefix থেকে automatic নাম (পরে edit করা যাবে);
-     prefix থেকে নাম না হলে Anonymous + uid-র ছোট অংশ, যাতে \u006d\u0065\u006e\u0074\u0069\u006f\u006e কাজ করে */
+     prefix থেকে নাম না হলে Anonymous + uid-র ছোট অংশ, যাতে mention কাজ করে */
   function autoName(email, uid) {
     var n = fallbackName(email);
     if (n === 'পরীক্ষার্থী') n = 'Anonymous ' + String(uid || '').slice(0, 4);
@@ -92,7 +92,7 @@
     return Promise.all(want.map(function (u) {
       return C.M.fs.getDoc(C.M.fs.doc(C.fdb, 'publicProfiles', u)).then(function (s) {
         var x = (s && s.exists && s.exists()) ? (s.data() || {}) : null;
-        var v = x ? { name: cleanName(x.name), photo: (typeof x.photo === 'string' && x.photo.indexOf('data:image/') === 0) ? x.photo : '', lastActive: +x.lastActive || 0, \u0062\u0061\u0064\u0067\u0065s: Array.isArray(x.\u0062\u0061\u0064\u0067\u0065s) ? x.\u0062\u0061\u0064\u0067\u0065s.slice(0, 3) : [], \u0073\u0074\u0072\u0065\u0061\u006b: +x.\u0073\u0074\u0072\u0065\u0061\u006b || 0, room: x.room || '', todayCount: +x.todayCount || 0 } : null;
+        var v = x ? { name: cleanName(x.name), photo: (typeof x.photo === 'string' && x.photo.indexOf('data:image/') === 0) ? x.photo : '', lastActive: +x.lastActive || 0, badges: Array.isArray(x.badges) ? x.badges.slice(0, 3) : [], streak: +x.streak || 0, room: x.room || '', todayCount: +x.todayCount || 0 } : null;
         pubCache[u] = { t: Date.now(), v: v }; out[u] = v;
       }).catch(function () { pubCache[u] = { t: Date.now(), v: null }; });
     })).then(function () { return out; });
@@ -264,7 +264,7 @@
         } catch (e) {}
       }
       /* নাম একদম না থাকলে Gmail মিলিয়ে automatic নাম বসিয়ে save —
-         ব্লগ/\u006d\u0065\u006e\u0074\u0069\u006f\u006e/dashboard-এ নাম দেখাবে, পরে Account panel থেকে edit করা যাবে */
+         ব্লগ/mention/dashboard-এ নাম দেখাবে, পরে Account panel থেকে edit করা যাবে */
       if (!prof.name) { prof.name = autoName(prof.email || C.email, C.uid); prof.auto = true; }
       if (prof.name && cleanName(x.name) !== prof.name) saveProfile({ name: prof.name });
       prof.loaded = true; cacheSave(); render(); announce(); startBeat(); beat(false);
