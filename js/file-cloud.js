@@ -112,8 +112,11 @@
   function donePend(name) { var p = jget(PK, {}); if (name === true) delete p.all; else p.names = (p.names || []).filter(function (x) { return x !== name; }); if (p.all || (p.names && p.names.length)) jset(PK, p); else localStorage.removeItem(PK); }
 
   /* ---------- সিঙ্ক ---------- */
+  var lastSyncRun = 0;
   async function syncRun(manFiles, manT) {
     if (!ready()) return;
+    if (!manFiles && Date.now() - lastSyncRun < 60000) return;
+    lastSyncRun = Date.now();
     var c = C(), fs = c.M.fs, pend = jget(PK, {}), seen = jget(SK, {}), now = Date.now(), i, n;
     if (pend.all) { await cdelAll(); donePend(true); }
     for (i = 0; i < (pend.names || []).length; i++) { await cdel(fid(pend.names[i])); donePend(pend.names[i]); }

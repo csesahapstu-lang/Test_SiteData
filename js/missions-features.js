@@ -419,7 +419,7 @@
         };
       });
     };
-    if (buddyCache && Date.now() - buddyAt < 10 * 60000) { renderList(buddyCache); return; }
+    if (buddyCache && Date.now() - buddyAt < 30 * 60000) { renderList(buddyCache); return; }
     var F = C.M.fs;
     F.getDocs(F.query(F.collection(C.fdb, 'publicProfiles'), F.limit(50)))
       .then(function (snap) {

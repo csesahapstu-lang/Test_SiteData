@@ -501,7 +501,10 @@ function dRefreshMine(){var C=dCloud();if(!C)return;var min=dToday()-DCLOUD+1;
    if(r.day>dToday()-DLOC&&!dAll().some(function(x){return dKey(x)===dKey(r)&&x.status==='done'&&!x.up})){var c={};Object.keys(r).forEach(function(k){if(k!=='expireAt')c[k]=r[k]});c.up=1;dPut(c)}});
   dMine().forEach(function(r){if(!keep[dKey(r)])keep[dKey(r)]=r});
   dDrawMine(Object.keys(keep).map(function(k){return keep[k]}))}).catch(function(){})}
+var dDashCache={};
 function dDash(){var el=$('saDash'),C=dCloud(),day=DS.day,lv=DS.lv;if(!el)return;
+ var ck=day+'_'+lv,cc=dDashCache[ck];
+ if(cc&&Date.now()-cc.t<60000&&cc.html){el.innerHTML=cc.html;return}
  if(!C){el.innerHTML='<div class="sa-hint">ড্যাশবোর্ড দেখতে ইন্টারনেট ও লগইন লাগবে। সংযোগ হলে ↻ রিফ্রেশ চাপুন।</div>';return}
  el.innerHTML='<div class="sa-hint">⏳ লোড হচ্ছে…</div>';
  dQuery(C,'day',day).then(function(a){
@@ -516,6 +519,7 @@ function dDash(){var el=$('saDash'),C=dCloud(),day=DS.day,lv=DS.lv;if(!el)return
   '<div class="sa-tw"><table class="sa-tbl"><thead><tr><th>ক্রম</th><th>নাম</th><th>মার্ক</th><th>সঠিক</th><th>ভুল</th><th>সময়</th></tr></thead><tbody>'+
   done.map(function(r,i){var p=pub[r.uid]||{},nm=p.name||r.name,P=window.ITQA_PRESENCE;
    return'<tr'+(r.uid===C.uid?' style="font-weight:700;background:rgba(31,106,165,.15)"':'')+'><td>'+nb(i+1)+'</td><td><span class="sa-user">'+(P?P.avatarHTML(nm,p.photo,p.lastActive):'')+'<span>'+esc(nm)+'</span>'+(window.ITQA_BADGES?window.ITQA_BADGES.pillHTML(p.badges):'')+'</span></td><td>'+fn(+r.score)+'</td><td>'+nb(+r.right)+'</td><td>'+nb(+r.wrong)+'</td><td>'+ft(+r.used)+'</td></tr>'}).join('')+'</tbody></table></div>';
+  dDashCache[day+'_'+lv]={t:Date.now(),html:el.innerHTML};
  }).catch(function(e){el.innerHTML='<div class="sa-hint">লোড করা যায়নি ('+esc((e&&e.code)||'error')+')। ↻ রিফ্রেশ চাপুন।</div>'})}
 root.addEventListener('change',function(e){if(e.target.id==='saDDay'){DS.day=+e.target.value;dDash()}});
 window.addEventListener('itqa-profile',function(){if(!root.hidden&&V.view==='day'&&!ACT)render()});

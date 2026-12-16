@@ -345,7 +345,7 @@
           '<b>' + bn(r.score) + '</b></div>';
       }).join('') + '</div>';
     };
-    if (leagueCache && Date.now() - leagueAt < 10 * 60000) { renderRows(leagueCache); return; }
+    if (leagueCache && Date.now() - leagueAt < 30 * 60000) { renderRows(leagueCache); return; }
     var F = C.M.fs, today = dayNum();
     F.getDocs(F.query(F.collection(C.fdb, 'dailyScores'),
       F.where('day', '>', today - 7), F.orderBy('day', 'desc'), F.limit(300)))
@@ -442,7 +442,7 @@
     var C = cloud();
     if (!C || roomUnsub) { if (!C) { roomMembers = []; renderRooms(); } return; }
     var F = C.M.fs;
-    roomUnsub = F.onSnapshot(F.query(F.collection(C.fdb, 'publicProfiles'), F.limit(50)), function (snap) {
+    roomUnsub = F.onSnapshot(F.query(F.collection(C.fdb, 'publicProfiles'), F.where('room', '!=', ''), F.limit(50)), function (snap) {
       roomMembers = [];
       snap.forEach(function (d) {
         var x = d.data() || {};

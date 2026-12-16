@@ -200,7 +200,7 @@
     var t = Date.now(); (META.base = META.base || {})[k] = t;
     bumpSyncMeta(DEV, k, { t: t, n: 0, del: 1, dev: DEV });
   }
-  var CONF = {};
+  var CONF = {}; var remoteBumpT = 0, confGap = true; /* অন্য ডিভাইসের meta bump না এলে flush-এ conflict-check read নয় */
   function jparse(v) { try { return JSON.parse(v); } catch (e) { return null; } }
   function isConf(k, x, l) { return !MIG_PREF.test(k) && META.dirty[k] && META.base && META.base[k] && x.t !== META.base[k] && x.dev !== DEV && x.dev !== 'sys' && l !== null && x.v !== l && x.v !== cview(k, l); }
   async function remoteConf(k) {
@@ -257,11 +257,11 @@
         var v = lget(k), cv = v === null ? null : cview(k, v);
         if (v === null) { await delRemote(k); delete lastPushed[k]; }
         else if (cv === null) { if (remoteN[k]) await delRemote(k); delete lastPushed[k]; }   // পুরোটাই ৭ দিনের পুরনো → ক্লাউডে রাখা হবে না
-        else if (lastPushed[k] !== cv) { if (await remoteConf(k)) { showConf(); continue; } await putRemote(k, cv); lastPushed[k] = cv; }
+        else if (lastPushed[k] !== cv) { if ((confGap || remoteBumpT > ((META.base || {})[k] || 0) || !(META.base || {})[k]) && await remoteConf(k)) { showConf(); continue; } await putRemote(k, cv); lastPushed[k] = cv; }
         if (lget(k) === v) delete META.dirty[k];          // পাঠানোর মাঝে মান বদলালে dirty থেকে যাবে
       } catch (e) { failed = true; break; }
     }
-    saveMeta(); flushing = false;
+    saveMeta(); flushing = false; confGap = false;
     if (failed) { setStatus('err'); clearTimeout(tmr); tmr = setTimeout(flush, 30000); return; }
     setStatus('ok'); touchProfile(false);
     if (again || Object.keys(META.dirty).some(function (k) { return !CONF[k]; })) { again = false; schedule(); }
@@ -439,6 +439,7 @@
       var x = snap.data() || {}, t = +x.t || 0;
       if (!t || t <= (META.metaT || 0) || x.dev === DEV) return;
       if (x.dev === 'sys') { META.metaT = t; saveMeta(); return; }   // মেয়াদ-ছাঁটাই, ব্যানার নয়
+      remoteBumpT = t;
       banner();
     }, function () {});
     if (unsubP) { try { unsubP(); } catch (e) {} unsubP = null; }
@@ -541,10 +542,13 @@
       files.forEach(function (f) { if ((f.ts || 0) > maxTs) maxTs = f.ts; });
       var ref = M.fs.doc(fdb, 'users', st.uid, 'devices', DEV);
       if (!n && !mk.length && !files.length) { await M.fs.deleteDoc(ref); return; }
-      var d = { label: devLabel(), t: Date.now(), sig: n + '-' + mk.length + '-' + files.length + '-' + maxTs,
+      var sig0 = n + '-' + mk.length + '-' + files.length + '-' + maxTs;
+      try { if (localStorage.getItem('itqa_inv_sig') === sig0) return; } catch (e) {}
+      var d = { label: devLabel(), t: Date.now(), sig: sig0,
         cnt: { items: n, keys: mk.length, files: files.length }, keys: mk.slice(0, 100), files: files.map(function (f) { return f.name; }).slice(0, 200), ids: encIds(ids) };
       if (JSON.stringify(d).length > 700000) { d.ids = {}; d.noids = true; }
       await M.fs.setDoc(ref, d);
+      try { localStorage.setItem('itqa_inv_sig', sig0); } catch (e) {}
     } catch (e) {}
   }
   async function missingOf(x) {
@@ -560,6 +564,7 @@
   /* ---- ডাটা মাইগ্রেশন চালু হওয়ার শর্ত যাচাই ---- */
   async function checkMig(manual) {
     if (!M || !st.uid || st.offline || mig.busy) return;
+    if (!manual) { try { if (Date.now() - (+localStorage.getItem('itqa_mig_check') || 0) < DAYMS) return; localStorage.setItem('itqa_mig_check', String(Date.now())); } catch (e) {} }
     try {
       var snap = await M.fs.getDocs(M.fs.collection(fdb, 'users', st.uid, 'devices')), docs = [], list = [], i;
       snap.forEach(function (d) { if (d.id !== DEV) docs.push({ id: d.id, x: d.data() || {} }); });
@@ -923,7 +928,7 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bindDom); else bindDom();
 
   window.addEventListener('online', function () { if (!M) boot(); else if (st.uid) { st.offline = false; flush(); } });
-  window.addEventListener('offline', function () { if (st.uid) setStatus('off'); });
+  window.addEventListener('offline', function () { confGap = true; if (st.uid) setStatus('off'); });
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden' && st.uid) flush(); });
   window.addEventListener('pagehide', function () { if (st.uid) flush(); });
   setInterval(function () { if (st.uid && Object.keys(META.dirty).length && !flushing) flush(); }, 60000);

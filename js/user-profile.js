@@ -58,8 +58,8 @@
     } catch (e) {}
   }
   /* ---------------- public profile + presence ---------------- */
-  var ACTIVE_MS = 180000;               /* ৩ মিনিটের মধ্যে heartbeat = active */
-  var BEAT_MS = 90000, lastBeat = 0, beatIv = null;
+  var ACTIVE_MS = 300000;               /* ৩ মিনিটের মধ্যে heartbeat = active */
+  var BEAT_MS = 150000, lastBeat = 0, beatIv = null, beatFull = false;
   function isActive(ts) { ts = +ts || 0; var n = Date.now(); return ts > 0 && n - ts < ACTIVE_MS && ts - n < 60000; }
   function agoText(ts) {
     ts = +ts || 0; if (!ts) return 'কখনো active ছিল না';
@@ -86,7 +86,7 @@
     (uids || []).forEach(function (u) {
       if (!u || out[u] !== undefined) return;
       var c = pubCache[u];
-      if (c && now - c.t < 60000) out[u] = c.v; else { out[u] = null; want.push(u); }
+      if (c && now - c.t < 180000) out[u] = c.v; else { out[u] = null; want.push(u); }
     });
     if (!C || !want.length) return Promise.resolve(out);
     return Promise.all(want.map(function (u) {
@@ -106,7 +106,7 @@
     if (!force && now - lastBeat < BEAT_MS) return;
     if (document.visibilityState && document.visibilityState !== 'visible' && !force) return;
     lastBeat = now;
-    var payload = { name: examName(), photo: prof.photo || '', lastActive: now };
+    var payload = (force || !beatFull) ? { name: examName(), photo: prof.photo || '', lastActive: now } : { lastActive: now }; beatFull = true;
     C.M.fs.setDoc(C.M.fs.doc(C.fdb, 'publicProfiles', C.uid), payload, { merge: true })
       .catch(function () {
         C.M.fs.setDoc(C.M.fs.doc(C.fdb, 'users', C.uid), { lastSeen: now }, { merge: true }).catch(function () {});

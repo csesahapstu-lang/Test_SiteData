@@ -189,6 +189,18 @@
   window.ITQA_DATA_LOADER = function (name) {
     return waitReady(120000).then(function (cloud) {
       if (!cloud) return fromCache(name); /* login হয়নি/অফলাইন: শুধু cache */
+      return idbGet('meta', name + '|checked').then(function (chk) {
+        if (chk && Date.now() - (+chk.t || 0) < 3600000) {
+          return fromCache(name).then(function (cached) {
+            if (cached) return cached;
+            return loadRemote(cloud, name);
+          });
+        }
+        return loadRemote(cloud, name);
+      });
+    });
+  };
+  function loadRemote(cloud, name) {
       return fsGet(cloud, 'content/' + docId(name)).then(function (meta) {
         if (!meta) return fromCache(name);
         var ids = allGroupIds(meta);
@@ -215,7 +227,8 @@
             return JSON.stringify(assemble(name, meta, groupItems));
           });
         });
+      }).then(function (txt) {
+        return idbPut('meta', name + '|checked', { t: Date.now() }).then(function () { return txt; });
       }).catch(function () { return fromCache(name); });
-    });
-  };
+  }
 })();
