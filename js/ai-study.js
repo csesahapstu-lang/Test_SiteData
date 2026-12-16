@@ -1,7 +1,7 @@
 /* 🤖 AI পড়ার পরামর্শ (SUBRATA, 2026-12-16)
    Next Read + ভুলের খাতা + MCQ progress-এর topic হিসাব Gemini-কে পাঠিয়ে
    দুর্বল concept, কেন ভুল হচ্ছে, আজকের সাজানো suggestion percentage অনুযায়ী: ৫০% MCQ + ২৫% written + ২৫% Syllabus Explorer topic, সর্বোচ্চ ৪০টা (২০+১০+১০)। Next Read+ভুলের খাতার weak pool কম হলে মোটও অনুপাতে কমে, যেমন weak ২০ হলে ১০+৫+৫ (SUBRATA 2026-12-16)।
-   - দিনে ১টা request/user, ফলাফল cache (itqa_ai_study), পরের দিন refresh।
+   - প্রতি ১ ঘণ্টায় ১টা request/user, দিনে সর্বোচ্চ ৮টা, ফলাফল cache (itqa_ai_study)।
    - ব্যক্তিগত data যায় না — শুধু topic-এর হিসাব আর ভুল প্রশ্নের লেখা (সর্বোচ্চ ১৫টা)।
    - Gemini না পেলে স্থানীয় হিসাবেই পরামর্শ (label সহ)। */
 (function(){
@@ -146,7 +146,7 @@ function itemsHTML(c){
 function cardHTML(){
  var c=cached();
  var h='<div class="card" id="aiStudyCard"><h3>🤖 AI পড়ার পরামর্শ</h3>'+
-  '<p class="sub" style="margin:0 0 8px">Next Read ও ভুলের খাতার ভুল বিশ্লেষণ করে দুর্বল concept, কেন ভুল হচ্ছে আর আজকের সাজানো suggestion percentage অনুযায়ী — ৫০% MCQ, ২৫% written, ২৫% Explorer topic, সর্বোচ্চ ৪০টা। Weak প্রশ্ন কম হলে মোটও অনুপাতে কমবে। দিনে ১ বার, ব্যক্তিগত data যায় না — শুধু topic-এর হিসাব।</p>';
+  '<p class="sub" style="margin:0 0 8px">Next Read ও ভুলের খাতার ভুল বিশ্লেষণ করে দুর্বল concept, কেন ভুল হচ্ছে আর আজকের সাজানো suggestion percentage অনুযায়ী — ৫০% MCQ, ২৫% written, ২৫% Explorer topic, সর্বোচ্চ ৪০টা। Weak প্রশ্ন কম হলে মোটও অনুপাতে কমবে। প্রতি ১ ঘণ্টায় ১ বার, দিনে সর্বোচ্চ ৮ বার, ব্যক্তিগত data যায় না — শুধু topic-এর হিসাব।</p>';
  if(c&&c.result){
   var r=c.result;
   h+='<div style="font-size:13.5px;line-height:1.65">'+
@@ -157,7 +157,8 @@ function cardHTML(){
    '<b>আজকের পরামর্শ:</b> '+esc(r.advice||'')+'</div>'+
    '<p class="sub" style="margin:8px 0 0">📊 আজকের মোট <b>'+((c.counts||{}).total||((c.ids||[]).length+(c.wids||[]).length+(c.expTopics||[]).length))+'টা</b> (weak প্রশ্ন '+(c.weakTotal!=null?c.weakTotal:'—')+'টা): 🎯 MCQ '+(c.ids||[]).length+'টা (৫০%) · ✍️ Written '+(c.wids||[]).length+'টা (২৫%) · 🧭 Explorer '+(c.expTopics||[]).length+'টা (২৫%)</p>'+
    itemsHTML(c)+'<div class="row"><button type="button" class="pri" id="aiStart">▶ '+(c.ids||[]).length+' MCQ একসাথে শুরু করুন</button></div>'+
-   '<p class="sub" style="margin:8px 0 0">কাল আবার নতুন পরামর্শ আসবে।</p>';
+   '<p class="sub" style="margin:8px 0 0">আজ '+(c.uses||1)+'/৮ বার নেওয়া হয়েছে। '+( (c.uses||1)>=8 ? 'আজকের সীমা শেষ, কাল আবার।' : (Date.now()-(c.ts||0)<3600000 ? 'পরের পরামর্শ '+Math.ceil((3600000-(Date.now()-(c.ts||0)))/60000)+' মিনিট পর নেওয়া যাবে।' : 'এখন নতুন পরামর্শ নেওয়া যাবে।'))+'</p>'+
+   (((c.uses||1)<8&&Date.now()-(c.ts||0)>=3600000)?'<div class="row"><button type="button" class="pri" id="aiGen">🤖 নতুন পরামর্শ নিন</button></div><p class="sub" id="aiMsg" style="margin:8px 0 0"></p>':'');
  }else{
   h+='<div class="row"><button type="button" class="pri" id="aiGen">🤖 আজকের পরামর্শ নিন</button></div>'+
    '<p class="sub" id="aiMsg" style="margin:8px 0 0"></p>';
@@ -176,11 +177,11 @@ function bindCard(card){
   .then(function(r){return r.json()})
   .then(function(r){
    var result=(r&&!r.error&&(r.weakConcepts||r.advice))?r:localAdvice(a);
-   try{localStorage.setItem(KEY,JSON.stringify({date:today(),result:result,ids:a.ids,wids:a.wids,expTopics:a.expTopics,counts:a.counts,weakTotal:a.weakTotal}))}catch(e){}
+   try{localStorage.setItem(KEY,JSON.stringify({date:today(),ts:Date.now(),uses:((cached()||{}).uses||0)+1,result:result,ids:a.ids,wids:a.wids,expTopics:a.expTopics,counts:a.counts,weakTotal:a.weakTotal}))}catch(e){}
    inject(true);
   })
   .catch(function(){
-   try{localStorage.setItem(KEY,JSON.stringify({date:today(),result:localAdvice(a),ids:a.ids,wids:a.wids,expTopics:a.expTopics,counts:a.counts,weakTotal:a.weakTotal}))}catch(e){}
+   try{localStorage.setItem(KEY,JSON.stringify({date:today(),ts:Date.now(),uses:((cached()||{}).uses||0)+1,result:localAdvice(a),ids:a.ids,wids:a.wids,expTopics:a.expTopics,counts:a.counts,weakTotal:a.weakTotal}))}catch(e){}
    inject(true);
   });
  };

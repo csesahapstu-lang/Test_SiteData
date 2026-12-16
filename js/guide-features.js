@@ -616,11 +616,11 @@ window.addGuideFeature({id:'ai-study-guide',
 bn:'<h3>🤖 AI পড়ার পরামর্শ (নতুন)</h3><ol>'+
 '<li>কোথায়: <b>স্টাডি প্ল্যান</b> module-এর উপরের কার্ডে। <b>আজকের পরামর্শ নিন</b> চাপ দিন।</li>'+
 '<li>Next Read, ভুলের খাতা ও MCQ progress বিশ্লেষণ করে Gemini দুর্বল concept, কেন ভুল হচ্ছে আর আজকের পরামর্শ দেবে। <b>আজকের suggestion</b> আসবে <b>percentage অনুযায়ী: ৫০% MCQ, ২৫% written, ২৫% Syllabus Explorer topic</b>, সর্বোচ্চ <b>৪০টা (২০+১০+১০)</b>। Next Read ও ভুলের খাতা মিলিয়ে weak প্রশ্ন কম হলে মোটও একই অনুপাতে কমবে — যেমন weak ২০টা হলে <b>১০ MCQ + ৫ written + ৫ topic</b>, weak ৮টা হলে <b>৪+২+২</b> — প্রতিটায় চাপ দিলে আসল প্রশ্ন/topic খুলবে।</li>'+
-'<li>দিনে <b>১টা</b> request, ফলাফল সারাদিন cache থাকে, কাল নতুন পরামর্শ। ব্যক্তিগত data যায় না — শুধু topic-এর হিসাব আর ভুল প্রশ্নের লেখা। অন্তত ৫টা MCQ উত্তর দেওয়া থাকতে হবে।</li></ol>',
+'<li>প্রতি <b>১ ঘণ্টায় ১টা</b> request, দিনে সর্বোচ্চ <b>৮টা</b>, ফলাফল cache থাকে। ব্যক্তিগত data যায় না — শুধু topic-এর হিসাব আর ভুল প্রশ্নের লেখা। অন্তত ৫টা MCQ উত্তর দেওয়া থাকতে হবে।</li></ol>',
 en:'<h3>🤖 AI Study Advice (new)</h3><ol>'+
 '<li>Where: the top card in the <b>Study Plan</b> module. Tap <b>Get today\'s advice</b>.</li>'+
 '<li>Gemini analyses Next Read, your Mistake Book and MCQ progress for weak concepts, why mistakes repeat, and today\'s advice. Today\'s suggestion follows <b>percentages: 50% MCQ, 25% written, 25% Syllabus Explorer topics</b>, up to <b>40 (20+10+10)</b>. If your weak pool (Next Read + Mistake Book) is smaller, the total scales down in the same ratio — weak 20 gives <b>10 MCQ + 5 written + 5 topics</b>, weak 8 gives <b>4+2+2</b>. Tap any item to open it, or start all MCQs together.</li>'+
-'<li><b>One</b> request a day, cached all day, refreshed tomorrow. No personal data is sent — only topic stats and wrong-question text. Answer at least 5 MCQs first.</li></ol>'});
+'<li><b>One</b> request per hour, at most <b>8 a day</b>, result cached. No personal data is sent — only topic stats and wrong-question text. Answer at least 5 MCQs first.</li></ol>'});
 
 window.GUIDE_LATEST={version:'2026.12.16ap',
  ids:['ai-study-guide','whats-new-guide','notifications-guide','smoothness-guide','sa-sections-guide','viva-portal-guide','target-lock-guide','readiness-meter-guide','bedtime-revision-guide','speed-run-guide','certificate-guide','daily-puzzle-guide','one-minute-read-guide','revenge-test-guide','daily-missions-guide','syllabus-journey-guide','focus-timer-guide','study-buddy-guide','beat-record-guide','mystery-box-guide','mistake-book-guide','weekly-league-guide','lucky-test-guide','study-room-guide','streak-guide','circular-plan-guide','weakness-radar-guide','icon-sets-guide','mood-study-plan-guide','topic-badges-guide','blog-guide','guide-glow-guide'],
