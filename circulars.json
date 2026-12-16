@@ -1,89 +1,8 @@
 {
- "updatedAt": "2026-12-15T14:55:34.408Z",
+ "updatedAt": "2026-12-16T01:57:07.510Z",
  "feedGeneratedAt": "2026-12-15T09:04:40.692Z",
  "credit": "তথ্যসূত্র: Teletalk Alljobs ও Bangladesh Bank e-Recruitment (board.akibh.dev-এর public feed থেকে সংগৃহীত)। আবেদনের আগে official notice-এ যাচাই করুন।",
  "items": [
-  {
-   "id": "bb-erecruitment:f0381f0cf102",
-   "type": "viva",
-   "title": "Schedule of Viva Voce for the Post of Senior Officer (ANE/ANSE) of 02 Banks.",
-   "org": "Bangladesh Bank",
-   "date": "2026-12-15",
-   "publishedAt": "2026-12-06",
-   "link": "https://erecruitment.bb.org.bd/career/20261206_bscs_381_1796544469.pdf",
-   "vacancies": null,
-   "jobs": [],
-   "it": false,
-   "source": "Bangladesh Bank e-Recruitment"
-  },
-  {
-   "id": "teletalk-alljobs:6df8dcebbf08",
-   "type": "circular",
-   "title": "DC Office Chattogram(DCCTG)",
-   "org": "DC Office Chattogram",
-   "date": "2026-12-15",
-   "publishedAt": "2026-12-01",
-   "link": "https://dcctg.teletalk.com.bd/",
-   "vacancies": 74,
-   "jobs": [
-    "Tracer",
-    "Credit Checking Cum Sairat Assistant",
-    "Certificate Assistant",
-    "Certificate Peshkar",
-    "Mutation Cum Certificate Assistant",
-    "Nazir Cum Cashier"
-   ],
-   "it": false,
-   "source": "Teletalk Alljobs"
-  },
-  {
-   "id": "teletalk-alljobs:80f2bf943243",
-   "type": "circular",
-   "title": "DC Office Sirajganj (DCSIRAJGANJ)",
-   "org": "DC Office Sirajganj",
-   "date": "2026-12-15",
-   "publishedAt": "2026-11-25",
-   "link": "https://dcsirajganj.teletalk.com.bd/",
-   "vacancies": 43,
-   "jobs": [
-    "Cleaner",
-    "Bearer",
-    "Security Guard",
-    "Office Support Staff",
-    "Accounts Assistant",
-    "Office Assistant-Cum-Computer Typist"
-   ],
-   "it": true,
-   "source": "Teletalk Alljobs"
-  },
-  {
-   "id": "teletalk-alljobs:c3627e01d0b9",
-   "type": "circular",
-   "title": "Dhaka South City Corporation (DSCC)",
-   "org": "Dhaka South City Corporation",
-   "date": "2026-12-15",
-   "publishedAt": "2026-11-24",
-   "link": "https://dscc.teletalk.com.bd/dscc_2024_2026/",
-   "vacancies": 6,
-   "jobs": [
-    "Registration Assistant (Birth-Death Registration)"
-   ],
-   "it": false,
-   "source": "Teletalk Alljobs"
-  },
-  {
-   "id": "bb-erecruitment:c45e2fc47614",
-   "type": "result",
-   "title": "List of primarily selected candidate for the post of Principal Officer (Doctor) (Grade-6) (Job ID: 25121) of Janata Bank PLC.",
-   "org": "Bangladesh Bank",
-   "date": "2026-12-15",
-   "publishedAt": "2026-11-15",
-   "link": "https://erecruitment.bb.org.bd/career/20261115_bscs_1_1794725947.pdf",
-   "vacancies": null,
-   "jobs": [],
-   "it": false,
-   "source": "Bangladesh Bank e-Recruitment"
-  },
   {
    "id": "teletalk-alljobs:0a2cc5a329c8",
    "type": "circular",
@@ -1199,6 +1118,87 @@
    "date": "2027-01-31",
    "publishedAt": "2026-12-10",
    "link": "https://erecruitment.bb.org.bd/career/20261210_bscs_384_1796880349.pdf",
+   "vacancies": null,
+   "jobs": [],
+   "it": false,
+   "source": "Bangladesh Bank e-Recruitment"
+  },
+  {
+   "id": "bb-erecruitment:f0381f0cf102",
+   "type": "viva",
+   "title": "Schedule of Viva Voce for the Post of Senior Officer (ANE/ANSE) of 02 Banks.",
+   "org": "Bangladesh Bank",
+   "date": "2026-12-15",
+   "publishedAt": "2026-12-06",
+   "link": "https://erecruitment.bb.org.bd/career/20261206_bscs_381_1796544469.pdf",
+   "vacancies": null,
+   "jobs": [],
+   "it": false,
+   "source": "Bangladesh Bank e-Recruitment"
+  },
+  {
+   "id": "teletalk-alljobs:6df8dcebbf08",
+   "type": "circular",
+   "title": "DC Office Chattogram(DCCTG)",
+   "org": "DC Office Chattogram",
+   "date": "2026-12-15",
+   "publishedAt": "2026-12-01",
+   "link": "https://dcctg.teletalk.com.bd/",
+   "vacancies": 74,
+   "jobs": [
+    "Tracer",
+    "Credit Checking Cum Sairat Assistant",
+    "Certificate Assistant",
+    "Certificate Peshkar",
+    "Mutation Cum Certificate Assistant",
+    "Nazir Cum Cashier"
+   ],
+   "it": false,
+   "source": "Teletalk Alljobs"
+  },
+  {
+   "id": "teletalk-alljobs:80f2bf943243",
+   "type": "circular",
+   "title": "DC Office Sirajganj (DCSIRAJGANJ)",
+   "org": "DC Office Sirajganj",
+   "date": "2026-12-15",
+   "publishedAt": "2026-11-25",
+   "link": "https://dcsirajganj.teletalk.com.bd/",
+   "vacancies": 43,
+   "jobs": [
+    "Cleaner",
+    "Bearer",
+    "Security Guard",
+    "Office Support Staff",
+    "Accounts Assistant",
+    "Office Assistant-Cum-Computer Typist"
+   ],
+   "it": true,
+   "source": "Teletalk Alljobs"
+  },
+  {
+   "id": "teletalk-alljobs:c3627e01d0b9",
+   "type": "circular",
+   "title": "Dhaka South City Corporation (DSCC)",
+   "org": "Dhaka South City Corporation",
+   "date": "2026-12-15",
+   "publishedAt": "2026-11-24",
+   "link": "https://dscc.teletalk.com.bd/dscc_2024_2026/",
+   "vacancies": 6,
+   "jobs": [
+    "Registration Assistant (Birth-Death Registration)"
+   ],
+   "it": false,
+   "source": "Teletalk Alljobs"
+  },
+  {
+   "id": "bb-erecruitment:c45e2fc47614",
+   "type": "result",
+   "title": "List of primarily selected candidate for the post of Principal Officer (Doctor) (Grade-6) (Job ID: 25121) of Janata Bank PLC.",
+   "org": "Bangladesh Bank",
+   "date": "2026-12-15",
+   "publishedAt": "2026-11-15",
+   "link": "https://erecruitment.bb.org.bd/career/20261115_bscs_1_1794725947.pdf",
    "vacancies": null,
    "jobs": [],
    "it": false,
