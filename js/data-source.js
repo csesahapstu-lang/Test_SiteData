@@ -117,8 +117,8 @@
     var now=Date.now(); fetchStarts=fetchStarts.filter(function(t){return now-t<10000});
     fetchStarts.push(now);
     var wait=0;
-    if(fetchStarts.length>60) wait=4000; /* burst pause */
-    else if(fetchStarts.length>30) wait=120;
+    if(fetchStarts.length>6000) wait=0;
+    else if(fetchStarts.length>3000) wait=0;
     return wait?new Promise(function(r){setTimeout(r,wait)}):Promise.resolve();
   }
   function fsGet(cloud, path) {
@@ -237,7 +237,7 @@
       return fsGet(cloud, 'content/' + docId(name)).then(function (meta) {
         if (!meta) return fromCache(name);
         var ids = allGroupIds(meta);
-        return mapLimit(ids, 3, function (gid) {
+        return mapLimit(ids, 8, function (gid) {
           var wantHash = hashOf(meta, gid);
           return idbGet('groups', name + '|' + gid).then(function (rec) {
             if (rec && rec.hash === wantHash && fresh(rec)) return decryptJson(rec.enc);
