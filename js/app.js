@@ -115,7 +115,7 @@ setInterval(function(){ensureRemDay();Object.keys(openTimers).forEach(function(i
 var REMOTE_FP=null;
 /* questions.json (লিখিত) ও mcqs.json (MCQ) আলাদা ফাইল; দুটো একসাথে (parallel) লোড হয় */
 /* ===== JSON লোডিং ও fallback স্ট্যাটাস ===== */
-var JST={files:{},src:{q:'seed',m:'builtin'},phase:'idle',open:false,dismissed:false};
+var JST={files:{},src:{q:'none',m:'builtin'},phase:'idle',open:false,dismissed:false};
 var JST_NAMES=['questions-py.json','questions-cm.json','mcqs.json'];
 function jstEn(){try{return LANG==='en'}catch(e){return false}}
 function jstSet(n,st,info){JST.files[n]={st:st,info:info==null?'':info};try{jstRender()}catch(e){}}
@@ -226,10 +226,10 @@ function jstRender(){
   var off2=(typeof navigator!=='undefined'&&navigator.onLine===false),dt=jstDate(ts);
   msg=T('💾 '+(off2?'ইন্টারনেট নেই':'সার্ভার পাওয়া যায়নি')+' — শেষবার সফলভাবে লোড করা কপি ব্যবহার হচ্ছে'+(dt?' ('+dt+')':''),
         '💾 '+(off2?'Offline':'Server unreachable')+' — using the last successfully loaded copy'+(dt?' ('+dt+')':''));
- }else if(bad.length||JST.src.q==='seed'){
+ }else if(bad.length||JST.src.q==='none'){
   cls='warn';retry=true;
   var off=(typeof navigator!=='undefined'&&navigator.onLine===false);
-  var qs=JST.src.q==='local'?T('এই ডিভাইসের সেভ করা কপি','this device’s saved copy'):JST.src.q==='server'?T('সার্ভার','server'):T('অ্যাপের built-in সেট','built-in set');
+  var qs=JST.src.q==='local'?T('এই ডিভাইসের সেভ করা কপি','this device’s saved copy'):JST.src.q==='server'?T('সার্ভার','server'):T('login করলে আসবে','available after login');
   var ms=JST.src.m==='server'?T('সার্ভার','server'):T('built-in সেট','built-in set');
   msg=T('⚠️ সব প্রশ্ন লোড হয়নি'+(off?' (ইন্টারনেট নেই)':'')+' — প্রশ্ন: '+qs+' · MCQ: '+ms,
         '⚠️ Not all questions loaded'+(off?' (offline)':'')+' — Questions: '+qs+' · MCQ: '+ms);
@@ -277,7 +277,7 @@ async function fetchRemote(name){
  return r.ok?await r.text():null}
 function mergeMcqs(a){if(!Array.isArray(a))return;const ix=new Map();MCQ_DB.forEach(function(x,i){ix.set(x.id,i)});a.forEach(function(x){if(!x||!x.id)return;if(ix.has(x.id))MCQ_DB[ix.get(x.id)]=x;else{ix.set(x.id,MCQ_DB.length);MCQ_DB.push(x)}})}
 async function load(){
- let data=JSON.parse($('seed').textContent);
+ let data=null; /* private: প্রশ্ন শুধু login-এর পর Firebase + encrypted device cache থেকে; public seed নেই */
  JST.phase='loading';JST.files={};JST_NAMES.forEach(function(n){jstSet(n,'loading')});
  try{
   const nul=function(){return null};
@@ -307,6 +307,7 @@ async function load(){
    if(REMOTE_FP&&j.base!==REMOTE_FP){try{await idbPut('itqa_db_backup',{questions:j.questions,base:j.base});await idbDel('itqa_db')}catch(e){}}
    else{data=j;local=true;JST.src.q='local'}}
  }catch(e){}
+ if(!data)data={questions:[]};
  try{const m=localStorage.getItem('itqa');if(m)S=JSON.parse(m)}catch(e){}
  S.read=S.read||{};S.star=S.star||{};S.rev=S.rev||{};S.dis=S.dis||{};S.rtag=(S.rtag&&typeof S.rtag==='object'&&!Array.isArray(S.rtag))?S.rtag:{};S.time=(S.time&&typeof S.time==='object'&&!Array.isArray(S.time))?S.time:{};S.lastRead=(S.lastRead&&typeof S.lastRead==='object'&&!Array.isArray(S.lastRead))?S.lastRead:{};
  if(!S.v2){ // one-time: old versions saved auto-flagged slow questions permanently in S.rev; drop those (questions with recorded time), keep manual ones
