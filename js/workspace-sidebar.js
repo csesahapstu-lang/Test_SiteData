@@ -606,15 +606,17 @@
  function injectSylTabs(){
   var syl=document.getElementById('sylRoot');
   if(syl&&!syl.hidden&&!syl.querySelector('#sylTabs')){
-   syl.insertBefore(tabBar('sylTabs',[['syl','📚 সিলেবাস'],['exp','🧭 এক্সপ্লোরার']],'syl',function(k){
+   syl.insertBefore(tabBar('sylTabs',[['syl','📚 সিলেবাস'],['exp','🧭 এক্সপ্লোরার'],['yt','📺 টিউটোরিয়াল']],'syl',function(k){
     if(k==='exp'){try{window.SylAPI&&window.SylAPI.close()}catch(e){} if(window.SylExplorer)window.SylExplorer.open();}
+    if(k==='yt'){try{window.SylAPI&&window.SylAPI.close()}catch(e){} if(window.YtTutorials)window.YtTutorials.open();}
    }),syl.firstChild);
   }
   var sx=document.getElementById('sxRoot');
   if(sx&&!sx.hidden&&!sx.querySelector('#sylTabs')){
    var host=sx.querySelector('.sx-in')||sx;
-   host.insertBefore(tabBar('sylTabs',[['syl','📚 সিলেবাস'],['exp','🧭 এক্সপ্লোরার']],'exp',function(k){
+   host.insertBefore(tabBar('sylTabs',[['syl','📚 সিলেবাস'],['exp','🧭 এক্সপ্লোরার'],['yt','📺 টিউটোরিয়াল']],'exp',function(k){
     if(k==='syl'){try{window.SylExplorer&&window.SylExplorer.close&&window.SylExplorer.close()}catch(e){sx.hidden=true} try{window.SylAPI&&window.SylAPI.open()}catch(e){}}
+    if(k==='yt'){try{window.SylExplorer&&window.SylExplorer.close&&window.SylExplorer.close()}catch(e){sx.hidden=true} if(window.YtTutorials)window.YtTutorials.open();}
    }),host.firstChild);
   }
  }

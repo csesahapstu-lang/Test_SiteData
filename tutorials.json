@@ -1,0 +1,543 @@
+{
+ "updatedAt": "2026-12-16",
+ "note": "Short subtopic videos 4-25min, ranked by public comment/view/like, language no priority. Whole syllabus added gradually.",
+ "totalSubtopics": 165,
+ "sections": {
+  "Data structure & Algorithm": [
+   {
+    "sub": "Time Complexity",
+    "id": "9TlHvipP5yA",
+    "title": "1.5.1 Time Complexity #1",
+    "channel": "Abdul Bari",
+    "lang": "en",
+    "duration": 584,
+    "views": 3314558,
+    "likes": 44974,
+    "comments": 1000
+   },
+   {
+    "sub": "Space Complexity",
+    "id": "aWKEBEg55ps",
+    "title": "Time & Space Complexity - Big O Notation - DSA Course in Python Lecture 1",
+    "channel": "Greg Hogg",
+    "lang": "en",
+    "duration": 1061,
+    "views": 467927,
+    "likes": 5780,
+    "comments": 137
+   },
+   {
+    "sub": "Array Matrix Multiplication Row Major Column Major",
+    "id": "jzdQqoG1tZs",
+    "title": "C Program for Matrix Multiplication (Part 2)",
+    "channel": "Neso Academy",
+    "lang": "en",
+    "duration": 499,
+    "views": 604526,
+    "likes": 10209,
+    "comments": 246
+   },
+   {
+    "sub": "Linked list operations",
+    "id": "N6dOwBde7-M",
+    "title": "Learn Linked Lists in 13 minutes 🔗",
+    "channel": "Bro Code",
+    "lang": "en",
+    "duration": 804,
+    "views": 946842,
+    "likes": 21074,
+    "comments": 346
+   },
+   {
+    "sub": "Stack infix prefix postfix",
+    "id": "PAceaOSnxQs",
+    "title": "3.6 Infix to Postfix using Stack | Data Structure and Algorithm",
+    "channel": "Jenny's Lectures CS IT",
+    "lang": "hi",
+    "duration": 1209,
+    "views": 2597351,
+    "likes": 41671,
+    "comments": 1100
+   },
+   {
+    "sub": "Queue circular queue deque priority queue",
+    "id": "7z_HXFZqXqc",
+    "title": "Learn Priority Queue data structures in 5 minutes 🥇",
+    "channel": "Bro Code",
+    "lang": "en",
+    "duration": 300,
+    "views": 281556,
+    "likes": 5099,
+    "comments": 128
+   },
+   {
+    "sub": "Tree Heap BST",
+    "id": "AE5I0xACpZs",
+    "title": "What Is a Binary Heap?",
+    "channel": "Spanning Tree",
+    "lang": "en",
+    "duration": 524,
+    "views": 296630,
+    "likes": 8109,
+    "comments": 209
+   },
+   {
+    "sub": "Graph BFS DFS MST Kruskal Prim",
+    "id": "pcKY4hjDrxk",
+    "title": "5.1 Graph Traversals - BFS & DFS -Breadth First Search and Depth First Search",
+    "channel": "Abdul Bari",
+    "lang": "en",
+    "duration": 1110,
+    "views": 5357181,
+    "likes": 92983,
+    "comments": 2000
+   },
+   {
+    "sub": "Dynamic Programming vs Divide and Conquer",
+    "id": "5bOYwb2CxFE",
+    "title": "Differnce Between Divide and conquer and dynamic programming||Design Analysis and Algorithm",
+    "channel": "Institute Academy",
+    "lang": "en",
+    "duration": 279,
+    "views": 34849,
+    "likes": 355,
+    "comments": 10
+   },
+   {
+    "sub": "Huffman Coding",
+    "id": "co4_ahEDCho",
+    "title": "3.4 Huffman Coding - Greedy Method",
+    "channel": "Abdul Bari",
+    "lang": "en",
+    "duration": 1052,
+    "views": 2460322,
+    "likes": 40907,
+    "comments": 1100
+   },
+   {
+    "sub": "Hashing",
+    "id": "KyUTuwz_b7Q",
+    "title": "Hash Tables and Hash Functions",
+    "channel": "Computer Science Lessons",
+    "lang": "en",
+    "duration": 833,
+    "views": 1798273,
+    "likes": 47036,
+    "comments": 1500
+   },
+   {
+    "sub": "Sorting Searching binary search quick sort",
+    "id": "7h1s2SojIRw",
+    "title": "2.8.1  QuickSort Algorithm",
+    "channel": "Abdul Bari",
+    "lang": "en",
+    "duration": 822,
+    "views": 4113049,
+    "likes": 68245,
+    "comments": 1800
+   }
+  ],
+  "Database": [
+   {
+    "sub": "Data vs Information",
+    "id": "cE-9oP-JoeU",
+    "title": "Difference Between Data & Information Explained With Examples",
+    "channel": "FST Study",
+    "lang": "en",
+    "duration": 351,
+    "views": 82238,
+    "likes": 700,
+    "comments": 22
+   },
+   {
+    "sub": "DBMS vs RDBMS",
+    "id": "Fa0Q-5DMUBg",
+    "title": "DBMS vs RDBMS | Differences Explained in 10 mins | Database Management Systems |  Great Learning",
+    "channel": "Great Learning",
+    "lang": "en",
+    "duration": 707,
+    "views": 36907,
+    "likes": 625,
+    "comments": 23
+   },
+   {
+    "sub": "DBMS vs File System advantages",
+    "id": "ZtVw2iuFI2w",
+    "title": "Lec-3: File  System vs DBMS | Disadvantages of File System | DBMS Advantages",
+    "channel": "Gate Smashers",
+    "lang": "en",
+    "duration": 780,
+    "views": 2722404,
+    "likes": 50774,
+    "comments": 1100
+   },
+   {
+    "sub": "Database Architecture",
+    "id": "8_W5JT7Jz2Y",
+    "title": "Database System Architecture - Part 1",
+    "channel": "Neso Academy",
+    "lang": "en",
+    "duration": 873,
+    "views": 326567,
+    "likes": 3950,
+    "comments": 54
+   },
+   {
+    "sub": "Database Abstraction levels",
+    "id": "2ie8fvgIsOU",
+    "title": "DBMS - Data abstraction",
+    "channel": "TutorialsPoint",
+    "lang": "en",
+    "duration": 252,
+    "views": 161129,
+    "likes": 2063,
+    "comments": 35
+   },
+   {
+    "sub": "Schema and Instance",
+    "id": "cOzq67n2yN4",
+    "title": "Instances and Schemas in DBMS",
+    "channel": "Neso Academy",
+    "lang": "en",
+    "duration": 572,
+    "views": 197364,
+    "likes": 3246,
+    "comments": 31
+   },
+   {
+    "sub": "ACID Property",
+    "id": "-GS0OxFJsYQ",
+    "title": "Lec-88: ACID Properties of a Transaction | Database Management System",
+    "channel": "Gate Smashers",
+    "lang": "en",
+    "duration": 837,
+    "views": 2157359,
+    "likes": 45106,
+    "comments": 768
+   },
+   {
+    "sub": "Keys in DBMS primary foreign candidate",
+    "id": "_UZLrD_R0T4",
+    "title": "Keys in RDBMS",
+    "channel": "Neso Academy",
+    "lang": "en",
+    "duration": 1369,
+    "views": 705381,
+    "likes": 12422,
+    "comments": 280
+   },
+   {
+    "sub": "Deadlock in DBMS Coffman",
+    "id": "ee-wg9q29f0",
+    "title": "Deadlock in database | DBMS | Lec-63 | Bhanu Priya",
+    "channel": "Education 4u",
+    "lang": "en",
+    "duration": 894,
+    "views": 292052,
+    "likes": 3633,
+    "comments": 78
+   },
+   {
+    "sub": "RAID levels",
+    "id": "U-OCdTeZLac",
+    "title": "What is RAID 0, 1, 5, & 10?",
+    "channel": "PowerCert Animated Videos",
+    "lang": "en",
+    "duration": 304,
+    "views": 3157324,
+    "likes": 61666,
+    "comments": 1300
+   },
+   {
+    "sub": "PL/SQL Trigger Cursor",
+    "id": "R3fvX_xf5P4",
+    "title": "PL/SQL tutorial 14 : Introduction of PL/SQL Triggers in Oracle Database By Manish sharma",
+    "channel": "Manish Sharma",
+    "lang": "en",
+    "duration": 355,
+    "views": 384817,
+    "likes": 4140,
+    "comments": 40
+   },
+   {
+    "sub": "Normalization 1NF 2NF 3NF BCNF",
+    "id": "ABwD8IYByfk",
+    "title": "What is Normalization in SQL? | Database Normalization Forms - 1NF, 2NF, 3NF, BCNF | Edureka",
+    "channel": "edureka!",
+    "lang": "en",
+    "duration": 764,
+    "views": 1090285,
+    "likes": 17735,
+    "comments": 150
+   },
+   {
+    "sub": "SQL Joins",
+    "id": "G3lJAxg1cy8",
+    "title": "Learn MySQL joins in 5 minutes!",
+    "channel": "Bro Code",
+    "lang": "en",
+    "duration": 303,
+    "views": 1077274,
+    "likes": 24804,
+    "comments": 566
+   },
+   {
+    "sub": "Indexing B+ tree",
+    "id": "K1a2Bk8NrYQ",
+    "title": "Understanding B-Trees: The Data Structure Behind Modern Databases",
+    "channel": "Spanning Tree",
+    "lang": "en",
+    "duration": 759,
+    "views": 1271032,
+    "likes": 44683,
+    "comments": 771
+   },
+   {
+    "sub": "Transaction schedule serializability",
+    "id": "zv0ba0Iok1Y",
+    "title": "Lec-98: Conflict Serializability | Precedence Graph | Transaction | DBMS",
+    "channel": "Gate Smashers",
+    "lang": "en",
+    "duration": 737,
+    "views": 1884713,
+    "likes": 39015,
+    "comments": 741
+   },
+   {
+    "sub": "ER diagram",
+    "id": "obb7SlUmKQE",
+    "title": "DBMS - Entity Relationship Diagram",
+    "channel": "TutorialsPoint",
+    "lang": "en",
+    "duration": 316,
+    "views": 1283569,
+    "likes": 15677,
+    "comments": 168
+   }
+  ],
+  "Networking": [
+   {
+    "sub": "OSI vs TCP/IP model",
+    "id": "vv4y_uOneC0",
+    "title": "OSI Model Explained | OSI Animation | Open System Interconnection Model | OSI 7 layers | TechTerms",
+    "channel": "TechTerms",
+    "lang": "en",
+    "duration": 999,
+    "views": 6425203,
+    "likes": 193677,
+    "comments": 4100
+   },
+   {
+    "sub": "TCP vs UDP",
+    "id": "uwoD5YsGACg",
+    "title": "TCP vs UDP Comparison",
+    "channel": "PowerCert Animated Videos",
+    "lang": "en",
+    "duration": 277,
+    "views": 2066692,
+    "likes": 49076,
+    "comments": 1000
+   },
+   {
+    "sub": "Network Devices hub switch router",
+    "id": "1z0ULvg_pW8",
+    "title": "Hub, Switch, & Router Explained - What's the difference?",
+    "channel": "PowerCert Animated Videos",
+    "lang": "en",
+    "duration": 441,
+    "views": 6384040,
+    "likes": 115100,
+    "comments": 2800
+   },
+   {
+    "sub": "Protocols port numbers",
+    "id": "g2fT-g9PX9o",
+    "title": "Network Ports Explained",
+    "channel": "PowerCert Animated Videos",
+    "lang": "en",
+    "duration": 632,
+    "views": 2804211,
+    "likes": 80517,
+    "comments": 1100
+   },
+   {
+    "sub": "Static vs Dynamic Routing",
+    "id": "23a6_qexTvs",
+    "title": "Static Routing - CompTIA Network+ N10-009 - 2.1",
+    "channel": "Professor Messer",
+    "lang": "en",
+    "duration": 441,
+    "views": 124695,
+    "likes": 1378,
+    "comments": 27
+   },
+   {
+    "sub": "Routing Algorithm distance vector link state",
+    "id": "bdh2kfgxVuw",
+    "title": "5.2 Routing algorithms: link state routing",
+    "channel": "JimKurose",
+    "lang": "en",
+    "duration": 1218,
+    "views": 167824,
+    "likes": 2118,
+    "comments": 36
+   },
+   {
+    "sub": "Bellman Ford Algorithm",
+    "id": "FtN3BYH2Zes",
+    "title": "4.4 Bellman Ford Algorithm - Single Source Shortest Path - Dynamic Programming",
+    "channel": "Abdul Bari",
+    "lang": "en",
+    "duration": 1032,
+    "views": 2526656,
+    "likes": 38492,
+    "comments": 947
+   },
+   {
+    "sub": "MAC Address",
+    "id": "UrG7RTWIJak",
+    "title": "What is a MAC Address?",
+    "channel": "Techquickie",
+    "lang": "en",
+    "duration": 326,
+    "views": 987245,
+    "likes": 20401,
+    "comments": 743
+   },
+   {
+    "sub": "Switching Technique circuit packet",
+    "id": "-HlJ4psu5aU",
+    "title": "Switching Techniques in Computer Networks",
+    "channel": "Neso Academy",
+    "lang": "en",
+    "duration": 755,
+    "views": 1154277,
+    "likes": 21018,
+    "comments": 452
+   },
+   {
+    "sub": "Firewall IDS IPS",
+    "id": "l7FeR1MIRFY",
+    "title": "IDS vs IPS vs Firewall #networksecurity #firewall #IPS #IDS",
+    "channel": "TechWithEase",
+    "lang": "en",
+    "duration": 361,
+    "views": 117819,
+    "likes": 1662,
+    "comments": 42
+   },
+   {
+    "sub": "Error Control CRC Hamming",
+    "id": "X8jsijhllIA",
+    "title": "But what are Hamming codes? The origin of error correction",
+    "channel": "3Blue1Brown",
+    "lang": "en",
+    "duration": 1205,
+    "views": 3094308,
+    "likes": 102783,
+    "comments": 2200
+   },
+   {
+    "sub": "Flow Control congestion control",
+    "id": "ReQiSK8W3Ag",
+    "title": "Flow Control",
+    "channel": "Neso Academy",
+    "lang": "en",
+    "duration": 315,
+    "views": 574405,
+    "likes": 7790,
+    "comments": 65
+   },
+   {
+    "sub": "IP Addressing subnetting",
+    "id": "s_Ntt6eTn94",
+    "title": "Subnet Mask - Explained",
+    "channel": "PowerCert Animated Videos",
+    "lang": "en",
+    "duration": 1074,
+    "views": 4501074,
+    "likes": 109792,
+    "comments": 2900
+   },
+   {
+    "sub": "DNS DHCP",
+    "id": "mpQZVYPuDGU",
+    "title": "How a DNS Server (Domain Name System) works.",
+    "channel": "PowerCert Animated Videos",
+    "lang": "en",
+    "duration": 364,
+    "views": 5827275,
+    "likes": 111288,
+    "comments": 2200
+   },
+   {
+    "sub": "HTTP HTTPS",
+    "id": "hExRDVZHhig",
+    "title": "SSL, TLS, HTTP, HTTPS Explained",
+    "channel": "PowerCert Animated Videos",
+    "lang": "en",
+    "duration": 391,
+    "views": 2848138,
+    "likes": 52650,
+    "comments": 924
+   }
+  ],
+  "Operating System": [
+   {
+    "sub": "CPU Scheduling Algorithm",
+    "id": "WYo1SpUh9FI",
+    "title": "FCFS(First Come First Serve) CPU Scheduling Algorithm with example | Operating System",
+    "channel": "Jenny's Lectures CS IT",
+    "lang": "hi",
+    "duration": 1069,
+    "views": 1408351,
+    "likes": 19072,
+    "comments": 549
+   },
+   {
+    "sub": "Thread vs Process",
+    "id": "IKG1P4rgm54",
+    "title": "Difference between processes and threads",
+    "channel": "CodeVault",
+    "lang": "en",
+    "duration": 630,
+    "views": 150632,
+    "likes": 3647,
+    "comments": 110
+   },
+   {
+    "sub": "Deadlock Bankers Algorithm",
+    "id": "7gMLNiEz3nw",
+    "title": "L-4.5: Deadlock Avoidance Banker's Algorithm with Example |With English Subtitles",
+    "channel": "Gate Smashers",
+    "lang": "hi",
+    "duration": 1444,
+    "views": 4175119,
+    "likes": 86657,
+    "comments": 2200
+   },
+   {
+    "sub": "Paging Algorithm",
+    "id": "8rcUs5RutX0",
+    "title": "L-5.22: Page Replacement Introduction | FIFO Page Replacement algorithm | Operating System",
+    "channel": "Gate Smashers",
+    "lang": "hi",
+    "duration": 966,
+    "views": 2941415,
+    "likes": 48132,
+    "comments": 1700
+   },
+   {
+    "sub": "Virtual Memory Page Fault",
+    "id": "o2_iCzS9-ZQ",
+    "title": "L-5.19: Virtual Memory | Page fault | Significance of virtual memory | Operating System",
+    "channel": "Gate Smashers",
+    "lang": "hi",
+    "duration": 1217,
+    "views": 1856466,
+    "likes": 37708,
+    "comments": 799
+   }
+  ]
+ }
+}
