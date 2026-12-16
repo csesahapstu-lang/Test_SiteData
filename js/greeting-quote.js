@@ -99,7 +99,7 @@ function render(p,quote,author){
  var gone=false;
  function hide(){if(gone)return;gone=true;el.style.opacity='0';el.style.transform='translateX(-50%) translateY(-16px)';setTimeout(function(){el.remove()},500)}
  el.addEventListener('click',hide);
- setTimeout(hide,5000);
+ setTimeout(hide,10000);
 }
 function renderSpecial(sp,quote,author){
  var n=name();
@@ -118,7 +118,7 @@ function renderSpecial(sp,quote,author){
  var gone=false;
  function hide(){if(gone)return;gone=true;el.style.opacity='0';el.style.transform='translateX(-50%) translateY(-16px)';setTimeout(function(){el.remove()},500)}
  el.addEventListener('click',hide);
- setTimeout(hide,5000);
+ setTimeout(hide,10000);
 }
 function show(){
  var now=new Date(),p=periodFor(now.getHours()),today=dayKey(now);
