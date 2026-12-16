@@ -1,6 +1,6 @@
 (function(){
 'use strict';
-var B=window.SXP_DATA,SRC=document.currentScript&&document.currentScript.src,cur=-1,q='',root,KD='itqa_explorer_done',done={};
+var B=null,loading=false,cur=-1,q='',root,KD='itqa_explorer_done',done={};
 try{done=JSON.parse(localStorage.getItem(KD))||{}}catch(e){}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function bn(n){return String(n).replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'[d]})}
@@ -20,7 +20,7 @@ function render(){
  else{var s=B[cur];h='<h2>অধ্যায় '+bn(cur+1)+': '+esc(s.h)+'</h2><ul>'+s.t.map(function(t,j){return '<li><a href="#" data-j="'+j+'" style="color:inherit">'+esc(t.t)+'</a></li>'}).join('')+'</ul>'+topics(s,cur)+'<p style="display:flex;justify-content:space-between;margin-top:30px">'+(cur?'<button data-c="'+(cur-1)+'">আগের অধ্যায়</button>':'<span></span>')+(cur<B.length-1?'<button data-c="'+(cur+1)+'">পরের অধ্যায়</button>':'')+'</p>'}
  p.innerHTML=h}
 function open(){
- if(!B){if(window.SXP_DATA)B=window.SXP_DATA;else{var sc=document.createElement('script');sc.src=SRC.replace('explorer.js','explorer-data.js');sc.onload=open;sc.onerror=function(){sc.remove();alert('বইয়ের ডেটা লোড হয়নি। js ফোল্ডারে syllabus-explorer-data.js আছে কি না দেখো।')};document.head.appendChild(sc);return}}
+ if(!B){if(loading)return;loading=true;/* Private: login-এর পর Firebase থেকে */if(!window.ITQA_DATA_LOADER){loading=false;alert('আগে login করো।');return}window.ITQA_DATA_LOADER('syllabus-explorer.json').then(function(t){loading=false;if(!t)throw 0;B=JSON.parse(t);open()}).catch(function(){loading=false;alert('ডেটা আসেনি। login দেখো; admin-কে syllabus-explorer.json Firebase-এ তুলতে হবে।')});return}
  if(!root){var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
   root=document.createElement('div');root.id='sxp';root.innerHTML='<div class="bar"><button data-c="-1">সূচিপত্র</button><input type="search" placeholder="টপিক খুঁজুন"><button data-x>বন্ধ</button></div><div class="pg"></div>';document.body.appendChild(root);
   root.addEventListener('click',function(e){var t=e.target.closest('[data-c],[data-x],[data-j]');if(!t)return;

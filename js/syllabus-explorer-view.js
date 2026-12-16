@@ -67,12 +67,17 @@
   });
  }
  function load(){
-  if(window.SXP_DATA){data=window.SXP_DATA;home();return}
   box.textContent='লোড হচ্ছে…';
-  var sc=el('script');sc.src='js/syllabus-explorer-data.js?v=2026.12.14';
-  sc.onload=function(){data=window.SXP_DATA||[];home()};
-  sc.onerror=function(){sc.remove();box.textContent='ডেটা লোড হয়নি। js/syllabus-explorer-data.js ফাইলটি আছে কিনা দেখে আবার খোলো।'};
-  document.head.appendChild(sc);
+  /* Private: data শুধু login-এর পর Firebase থেকে (data-source.js, encrypted cache) */
+  if(!window.ITQA_DATA_LOADER){box.textContent='আগে login করো, তারপর সিলেবাস এক্সপ্লোরার খুলবে।';return}
+  window.ITQA_DATA_LOADER('syllabus-explorer.json').then(function(t){
+   if(!t)throw new Error('no-data');
+   data=JSON.parse(t);
+   if(!Array.isArray(data)||!data.length)throw new Error('empty');
+   home();
+  }).catch(function(){
+   box.textContent='ডেটা আসেনি। login করা আছে কিনা দেখো; admin-কে admin-upload.html দিয়ে syllabus-explorer.json Firebase-এ তুলতে হবে।';
+  });
  }
  function close(){if(!root||root.hidden)return;root.hidden=true;document.body.style.overflow=prevOverflow}
  function open(){

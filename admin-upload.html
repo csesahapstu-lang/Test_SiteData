@@ -14,8 +14,9 @@
 </head>
 <body>
 <h1>Firebase-এ প্রশ্নের JSON তোলা</h1>
-<p>এই page দিয়ে questions-py.json, questions-cm.json, mcqs.json আর
-flashcards.json তোমার নিজের Firebase (Firestore)-এ উঠবে। শুধু admin
+<p id="ver">Page version: 2026.12.16br — নিচে “script চালু ✓” না এলে পুরনো cache, page বন্ধ করে আবার খোলো।</p>
+<p>এই page দিয়ে questions-py.json, questions-cm.json, mcqs.json,
+flashcards.json আর syllabus-explorer.json তোমার নিজের Firebase (Firestore)-এ উঠবে। শুধু admin
 email দিয়ে login করলেই লেখা যাবে (firestore.rules অনুযায়ী)।
 শুধু বদলানো অংশটুকুই (group) আবার উঠবে, পুরো file নয়।</p>
 <p class="warn">আগে Firebase Console-এ firestore.rules publish করে নাও,
@@ -33,8 +34,7 @@ Firebase-এ JSON তোলা যাবে না।</p>
 <span id="who"></span>
 
 <h2>২. JSON তোলো</h2>
-<button id="fromGithubBtn">GitHub থেকে এনে Firebase-এ তোলো</button>
-<p>অথবা নিজের computer/phone থেকে file বেছে নাও:</p>
+<p>নিজের computer/phone থেকে file বেছে নাও (public GitHub থেকে আনা বন্ধ — data private):</p>
 <input id="files" type="file" accept=".json" multiple>
 <button id="fromFilesBtn">বেছে নেওয়া file তোলো</button>
 
@@ -55,8 +55,7 @@ const firebaseConfig = {
   messagingSenderId: "618423845316",
   appId: "1:618423845316:web:b547fd0756500b35ef6491"
 };
-const FILES = ["questions-py.json", "questions-cm.json", "mcqs.json", "flashcards.json"];
-const RAW = "https://raw.githubusercontent.com/csesahapstu-lang/Test_SiteData/main/";
+const FILES = ["questions-py.json", "questions-cm.json", "mcqs.json", "flashcards.json", "syllabus-explorer.json"];
 const GROUP_MAX_ITEMS = 25;      /* প্রতি group-এ সর্বোচ্চ 25টি item */
 const GROUP_MAX_BYTES = 700000;  /* Firestore-এর 1 MiB সীমার নিরাপদে নিচে */
 const EXTRA_INLINE_MAX = 200000; /* এর বড় top-level array-ও group হবে */
@@ -69,6 +68,22 @@ function log(msg) {
   logEl.textContent += "\n" + msg;
   logEl.scrollTop = logEl.scrollHeight;
 }
+function authErr(e) {
+  const c = (e && e.code) || "";
+  const map = {
+    "auth/invalid-credential": "Email অথবা password মেলেনি। Admin email (cse.saha.pstu@gmail.com) আর সাইটে login করার passwordটাই দাও।",
+    "auth/wrong-password": "Password ভুল। সাইটে login করার passwordটাই দাও।",
+    "auth/user-not-found": "এই email-এ account নেই। Admin email ঠিক লিখেছো কিনা দেখো।",
+    "auth/invalid-email": "Email ঠিকমতো লেখা হয়নি।",
+    "auth/missing-password": "Password দেওয়া হয়নি।",
+    "auth/unauthorized-domain": "এই domain Firebase-এ অনুমোদিত নয় (csesahapstu-lang.github.io যোগ করতে হবে)।",
+    "auth/network-request-failed": "Internet সংযোগ পাওয়া যাচ্ছে না, আবার চেষ্টা করো।",
+    "auth/too-many-requests": "অনেকবার ভুল চেষ্টা হয়েছে, কিছুক্ষণ অপেক্ষা করে আবার চেষ্টা করো।",
+    "auth/operation-not-allowed": "Firebase-এ Email/Password login চালু নেই।"
+  };
+  return (map[c] || ("Login হয়নি: " + ((e && e.message) || e))) + (c ? " [" + c + "]" : "");
+}
+log("script চালু ✓ — এবার admin email + password দিয়ে Login করো চাপো।");
 onAuthStateChanged(auth, (u) => {
   document.getElementById("who").textContent = u
     ? ("Login হয়েছে: " + u.email + (u.emailVerified ? " (email যাচাই করা ✓)" : " (email যাচাই হয়নি ✗)"))
@@ -97,10 +112,12 @@ document.getElementById("registerBtn").onclick = async () => {
   }
 };
 document.getElementById("loginBtn").onclick = async () => {
+  const email = document.getElementById("email").value.trim();
+  const pass = document.getElementById("pass").value;
+  if (!email || !pass) { log("আগে admin email আর password দুটোই দাও, তারপর Login করো।"); return; }
+  log("Login চেষ্টা হচ্ছে… (" + email + ")");
   try {
-    const cred = await signInWithEmailAndPassword(auth,
-      document.getElementById("email").value.trim(),
-      document.getElementById("pass").value);
+    const cred = await signInWithEmailAndPassword(auth, email, pass);
     if (cred.user.emailVerified) {
       log("✓ Login সফল, email যাচাই করা আছে। এবার JSON তোলো।");
     } else {
@@ -108,7 +125,7 @@ document.getElementById("loginBtn").onclick = async () => {
       log("Login হয়েছে, কিন্তু email যাচাই হয়নি। Verification link আবার পাঠানো হয়েছে।");
       log("Email-এর link-এ click করে যাচাই করে, তারপর আবার Login করো। যাচাই ছাড়া JSON উঠবে না।");
     }
-  } catch (e) { log("✗ Login হয়নি: " + e.message); }
+  } catch (e) { log("✗ " + authErr(e)); }
 };
 
 /* একই JSON সবসময় একই hash দেবে, তাই key গুলো সাজিয়ে নেওয়া হয় */
@@ -151,13 +168,17 @@ async function makeGroups(prefix, items) {
 
 /* একটা file-কে meta + group আকারে সাজানো (data-source.js যেভাবে পড়ে) */
 async function planFile(name, parsed) {
-  if (name === "flashcards.json") {
-    return { extra: { value: parsed }, groups: [], extraGroups: {}, extraGroupMeta: [] };
-  }
   let items, extra = {};
+  if (name === "flashcards.json") {
+    items = parsed.flashcards || [];
+    extra = { ...parsed }; delete extra.flashcards;
+  } else
   if (name === "mcqs.json") {
     if (Array.isArray(parsed)) { items = parsed; extra.shape = "array"; }
     else { items = parsed.mcqs || []; extra = { ...parsed }; delete extra.mcqs; }
+  } else if (Array.isArray(parsed.items)) {
+    items = parsed.items;
+    extra = { ...parsed }; delete extra.items;
   } else {
     items = parsed.questions || [];
     extra = { ...parsed }; delete extra.questions;
@@ -174,6 +195,18 @@ async function planFile(name, parsed) {
     }
   }
   return { extra, groups, extraGroups, extraGroupMeta };
+}
+
+/* Firestore array-এর ভিতরে array রাখে না (syllabus-এর t.w/t.m-এ আছে)।
+   এমন group JSON string (itemsJson) আকারে উঠবে, data-source.js পড়ার সময়
+   আবার array বানিয়ে নেবে। Nested না থাকলে আগের items আকারই থাকবে। */
+function hasNestedArray(v, inArray) {
+  if (Array.isArray(v)) {
+    if (inArray) return true;
+    return v.some(x => hasNestedArray(x, true));
+  }
+  if (v && typeof v === "object") return Object.values(v).some(x => hasNestedArray(x, false));
+  return false;
 }
 
 async function uploadOne(name, text) {
@@ -193,7 +226,9 @@ async function uploadOne(name, text) {
     const batch = writeBatch(db);
     changed.slice(i, i + 400).forEach(g => {
       batch.set(doc(db, "content", docId(name), "parts", g.id),
-        { hash: g.hash, items: g.items });
+        hasNestedArray(g.items, false)
+          ? { hash: g.hash, itemsJson: JSON.stringify(g.items) }
+          : { hash: g.hash, items: g.items });
     });
     await batch.commit();
     log("  …" + Math.min(i + 400, changed.length) + "/" + changed.length + " group উঠেছে");
@@ -202,7 +237,8 @@ async function uploadOne(name, text) {
     name: name,
     version: (old && old.version ? old.version : 0) + 1,
     updatedAt: Date.now(),
-    extra: plan.extra,
+    extra: hasNestedArray(plan.extra, false) ? {} : plan.extra,
+    extraJson: hasNestedArray(plan.extra, false) ? JSON.stringify(plan.extra) : null,
     extraGroups: plan.extraGroups,
     extraGroupMeta: plan.extraGroupMeta,
     groups: plan.groups
@@ -226,11 +262,6 @@ async function run(getText) {
   }
   log("সব শেষ। এবার js/firebase-config.js-এ ITQA_DATA_SOURCE = 'firebase' করে দিলেই site Firebase থেকে চলবে।");
 }
-document.getElementById("fromGithubBtn").onclick = () => run(async (name) => {
-  const r = await fetch(RAW + name + "?t=" + Date.now(), { cache: "no-store" });
-  if (!r.ok) throw new Error("GitHub থেকে আসেনি (" + r.status + ")");
-  return r.text();
-});
 document.getElementById("fromFilesBtn").onclick = () => {
   const picked = {};
   [...document.getElementById("files").files].forEach(f => { picked[f.name] = f; });

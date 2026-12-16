@@ -209,12 +209,27 @@
   /* meta + group item দিয়ে আসল JSON আবার সাজানো */
   function assemble(name, meta, groupItems) {
     var extra = meta.extra || {};
-    if (name === 'flashcards.json') return extra.value;
+    if (meta.extraJson) { try { extra = JSON.parse(meta.extraJson); } catch (e) {} }
+    if (name === 'flashcards.json' && extra.value) return extra.value; /* পুরনো upload */
     var items = [];
     (meta.groups || []).forEach(function (g) {
       var arr = groupItems[g.id] || [];
       for (var i = 0; i < arr.length; i++) items.push(arr[i]);
     });
+    if (name === 'flashcards.json') {
+      var fout = {};
+      Object.keys(extra).forEach(function (k) { fout[k] = extra[k]; });
+      fout.flashcards = items;
+      return fout;
+    }
+    if (name === 'syllabus-explorer.json') {
+      var subs = [], byS = {};
+      items.forEach(function (it) {
+        if (!byS[it.s]) { byS[it.s] = { h: it.h, t: [] }; subs[it.s] = byS[it.s]; }
+        byS[it.s].t.push(it.t);
+      });
+      return subs.filter(Boolean);
+    }
     var out = {};
     Object.keys(extra).forEach(function (k) { out[k] = extra[k]; });
     Object.keys(meta.extraGroups || {}).forEach(function (field) {
@@ -328,10 +343,13 @@
               return pace(paceArg).then(function () {
                 return withTimeout(fsGet(cloud, 'content/' + docId(name) + '/parts/' + gid), 30000, 'part timeout');
               }).then(function (part) {
-                if (!part || !Array.isArray(part.items)) throw new Error('part missing: ' + gid);
-                return encryptJson(part.items).then(function (encRec) {
+                /* Nested array-ওয়ালা group itemsJson string আকারে থাকে */
+                var pitems = part && (Array.isArray(part.items) ? part.items
+                  : (typeof part.itemsJson === 'string' ? JSON.parse(part.itemsJson) : null));
+                if (!Array.isArray(pitems)) throw new Error('part missing: ' + gid);
+                return encryptJson(pitems).then(function (encRec) {
                   return idbPutSafe('groups', name + '|' + gid, { hash: part.hash, enc: encRec, t: Date.now() });
-                }).catch(function () {}).then(function () { return part.items; });
+                }).catch(function () {}).then(function () { return pitems; });
               }).catch(function (e) {
                 if (n >= 3) throw e;
                 return new Promise(function (r) { setTimeout(r, 800 * n); }).then(function () { return attempt(n + 1); });
