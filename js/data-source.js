@@ -68,6 +68,14 @@
   function idbGet(store, key) { return idb(store, 'readonly', function (s) { return s.get(key); }); }
   function idbPut(store, key, val) { return idb(store, 'readwrite', function (s) { return s.put(val, key); }); }
   function idbDel(store, key) { return idb(store, 'readwrite', function (s) { return s.delete(key); }); }
+  /* Cache (IndexedDB/crypto) ব্যর্থ হলেও আসল user আটকাবে না:
+     cache পড়া/লেখার error গিলে সরাসরি Firebase থেকে পড়া হবে। */
+  function idbGetSafe(store,key){return idbGet(store,key).catch(function(){return null})}
+  function idbPutSafe(store,key,val){return idbPut(store,key,val).catch(function(){return null})}
+  function withTimeout(promise,ms,label){
+    return Promise.race([promise,new Promise(function(_,rej){
+      setTimeout(function(){rej(new Error(label||'timeout'))},ms)})]);
+  }
 
   /* ---------- Encryption key (non-extractable, IndexedDB-তে থাকে) ---------- */
   var keyP = null;
@@ -213,9 +221,19 @@
 
   /* ---------- মূল loader: app.js / flashcards.js এটাই ডাকবে ---------- */
   window.ITQA_DATA_LOADER = function (name) {
-    return waitReady(120000).then(function (cloud) {
-      if (!cloud) return fromCache(name); /* login হয়নি/অফলাইন: শুধু cache */
-      return idbGet('meta', name + '|checked').then(function (chk) {
+    return waitReady(10000).then(function (cloud) {
+      if (!cloud) {
+        /* Auth ধীর/অফলাইন: cache থাকলে সঙ্গে সঙ্গে সেটাই, ২ মিনিট অপেক্ষা নয়।
+           Cache না থাকলে login-এর জন্য আরো অপেক্ষা, তারপর আবার cache। */
+        return fromCache(name).then(function (cached) {
+          if (cached) return cached;
+          return waitReady(110000).then(function (c2) {
+            if (!c2) return fromCache(name);
+            return loadRemote(c2, name);
+          });
+        });
+      }
+      return idbGetSafe('meta', name + '|checked').then(function (chk) {
         if (chk && Date.now() - (+chk.t || 0) < 3600000) {
           return fromCache(name).then(function (cached) {
             if (cached) return cached;
@@ -228,40 +246,52 @@
   };
   function loadRemote(cloud, name) {
       var uid=(cloud.user&&cloud.user.uid)||(cloud.auth&&cloud.auth.currentUser&&cloud.auth.currentUser.uid)||'';
-      var bound=uid?idbGet('kv','boundUid').then(function(old){
-        if(old&&old!==uid){return idbDel('meta',name).then(function(){return idbPut('kv','boundUid',uid)})}
-        return idbPut('kv','boundUid',uid);
+      var bound=uid?idbGetSafe('kv','boundUid').then(function(old){
+        if(old&&old!==uid){return idbDel('meta',name).catch(function(){}).then(function(){return idbPutSafe('kv','boundUid',uid)})}
+        return idbPutSafe('kv','boundUid',uid);
       }):Promise.resolve();
       return bound.then(function(){return loadRemoteInner(cloud,name)}); }
   function loadRemoteInner(cloud, name) {
-      return fsGet(cloud, 'content/' + docId(name)).then(function (meta) {
+      return withTimeout(fsGet(cloud, 'content/' + docId(name)), 30000, 'meta timeout')
+        .catch(function(){return withTimeout(fsGet(cloud, 'content/' + docId(name)), 30000, 'meta timeout')})
+        .then(function (meta) {
         if (!meta) return fromCache(name);
         var ids = allGroupIds(meta);
         return mapLimit(ids, 8, function (gid) {
           var wantHash = hashOf(meta, gid);
-          return idbGet('groups', name + '|' + gid).then(function (rec) {
+          return idbGetSafe('groups', name + '|' + gid).then(function (rec) {
             if (rec && rec.hash === wantHash && fresh(rec)) return decryptJson(rec.enc);
             /* শুধু বদলানো group-ই download হবে */
-            return pace().then(function(){return fsGet(cloud, 'content/' + docId(name) + '/parts/' + gid)})
-              .then(function (part) {
+            /* একটা part-এর সাময়িক ব্যর্থতায় পুরো file বাতিল নয়:
+               ৩ বার retry (ধীর net-এ ৩০s পর্যন্ত), cache লেখা ব্যর্থ হলেও
+               প্রশ্ন ফেরত যাবে। */
+            var paceArg = (typeof pace.length === 'number' && pace.length > 0) ? (name + '|' + gid) : undefined;
+            var attempt = function (n) {
+              return pace(paceArg).then(function () {
+                return withTimeout(fsGet(cloud, 'content/' + docId(name) + '/parts/' + gid), 30000, 'part timeout');
+              }).then(function (part) {
                 if (!part || !Array.isArray(part.items)) throw new Error('part missing: ' + gid);
                 return encryptJson(part.items).then(function (encRec) {
-                  return idbPut('groups', name + '|' + gid, { hash: part.hash, enc: encRec, t: Date.now() })
-                    .then(function () { return part.items; });
-                });
+                  return idbPutSafe('groups', name + '|' + gid, { hash: part.hash, enc: encRec, t: Date.now() });
+                }).catch(function () {}).then(function () { return part.items; });
+              }).catch(function (e) {
+                if (n >= 3) throw e;
+                return new Promise(function (r) { setTimeout(r, 800 * n); }).then(function () { return attempt(n + 1); });
               });
+            };
+            return attempt(1);
           });
         }).then(function (parts) {
           var groupItems = {};
           ids.forEach(function (gid, i) { groupItems[gid] = parts[i]; });
           return encryptJson(meta).then(function (encMeta) {
-            return idbPut('meta', name, { enc: encMeta, t: Date.now() });
-          }).then(function () {
+            return idbPutSafe('meta', name, { enc: encMeta, t: Date.now() });
+          }).catch(function () {}).then(function () {
             return JSON.stringify(assemble(name, meta, groupItems));
           });
         });
       }).then(function (txt) {
-        return idbPut('meta', name + '|checked', { t: Date.now() }).then(function () { return txt; });
+        return idbPutSafe('meta', name + '|checked', { t: Date.now() }).then(function () { return txt; });
       }).catch(function () { return fromCache(name); });
   }
 })();
