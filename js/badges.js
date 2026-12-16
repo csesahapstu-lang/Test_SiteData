@@ -5,8 +5,10 @@
    - হিসাব বিদ্যমান progress থেকেই: Written পড়া (S.read) +
      MCQ সঠিক (mcqDone=1)। পয়েন্ট = পড়া×২ + সঠিক×৩।
      বাড়তি Firestore read নেই।
-   - স্তর: Starter ২৫ · Pro ১০০ · Premium ২৫০ (কমপক্ষে ৩০ MCQ সঠিক)
-     · Master ৫০০ (কমপক্ষে ৮০ MCQ সঠিক ও নির্ভুলতা ৬০%+)।
+   - স্তর (৫০% বাড়ানো, 2026-12-16): Starter ৩৮ · Pro ১৫০ ·
+     Premium ৩৭৫ (কমপক্ষে ৪৫ MCQ সঠিক) · Master ৭৫০
+     (কমপক্ষে ১২০ MCQ সঠিক ও নির্ভুলতা ৬০%+; নির্ভুলতা
+     ৯০% করলে অর্জন প্রায় অসম্ভব, তাই ৬০%-ই রাখা)।
    - সেরা ৩ ব্যাজ publicProfiles/{uid}.badges-এ প্রকাশ হয় (ছোট
      data, শুধু বদলালে একবার write), যাতে অন্য user-রা নামের পাশে
      দেখতে পায় কে কতটা পড়েছে। Gmail কখনো প্রকাশ হয় না।
@@ -15,15 +17,18 @@
      মেয়াদ আবার ৩০ দিন বাড়ে, না হলে ৩০ দিন পর ব্যাজ আর দেখায় না।
    - নিজের ব্যাজ গ্যালারি Account / Sync প্যানেলে: পাওয়া ব্যাজ,
      পরের ব্যাজের progress bar ও শর্ত।
+   - নতুন tier অর্জন হলেই একবার 🎉 congratulations popup:
+     confetti/glow animationসহ ব্যাজ, তারপর profile-এ যোগ
+     (SUBRATA, 2026-12-16)। আগের পাওয়া ব্যাজে popup নয়।
    ====================================================================== */
 (function () {
   'use strict';
 
   var TIERS = [
-    { id: 'Starter', pts: 25, correct: 0, acc: 0, icon: '🌱' },
-    { id: 'Pro', pts: 100, correct: 0, acc: 0, icon: '⭐' },
-    { id: 'Premium', pts: 250, correct: 30, acc: 0, icon: '💎' },
-    { id: 'Master', pts: 500, correct: 80, acc: 60, icon: '👑' }
+    { id: 'Starter', pts: 38, correct: 0, acc: 0, icon: '🌱' },
+    { id: 'Pro', pts: 150, correct: 0, acc: 0, icon: '⭐' },
+    { id: 'Premium', pts: 375, correct: 45, acc: 0, icon: '💎' },
+    { id: 'Master', pts: 750, correct: 120, acc: 60, icon: '👑' }
   ];
   /* chapter নাম → ছোট টপিক নাম (আসল chapter তালিকা থেকে) */
   var TOPIC_RULES = [
@@ -109,7 +114,18 @@
     '.bdg-row .top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13.5px}' +
     '.bdg-row .mt{color:var(--mut);font-size:12px;margin-top:3px;line-height:1.6}' +
     '.bdg-bar{height:7px;border-radius:999px;background:var(--border);overflow:hidden;margin-top:6px}' +
-    '.bdg-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#d4af37,#b8860b)}';
+    '.bdg-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#d4af37,#b8860b)}' +
+    '.bdg-cele{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(8,10,18,.62);backdrop-filter:blur(3px);animation:bdgFade .35s ease}' +
+    '.bdg-cele-card{position:relative;overflow:hidden;max-width:340px;width:100%;text-align:center;border-radius:22px;padding:30px 22px 22px;color:#f5ecd2;background:linear-gradient(160deg,#141a2e,#1d2440 60%,#2a2140);border:1px solid rgba(212,175,55,.55);box-shadow:0 24px 60px rgba(0,0,0,.5),0 0 0 6px rgba(212,175,55,.08);animation:bdgPop .55s cubic-bezier(.2,1.4,.4,1)}' +
+    '.bdg-cele-icon{width:96px;height:96px;margin:4px auto 10px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:52px;background:radial-gradient(circle at 35% 30%,rgba(255,235,170,.95),rgba(212,175,55,.85) 55%,rgba(150,110,20,.9));box-shadow:0 0 34px rgba(212,175,55,.75),inset 0 0 0 3px rgba(255,255,255,.35);animation:bdgGlow 1.6s ease-in-out infinite alternate}' +
+    '.bdg-cele h3{margin:6px 0 2px;font-size:22px;color:#ffe9a8}.bdg-cele .bdg-name{font-size:19px;font-weight:800;margin:4px 0}' +
+    '.bdg-cele p{margin:6px 0 14px;font-size:13.5px;line-height:1.65;color:#cfd6ee}' +
+    '.bdg-cele button{background:linear-gradient(135deg,#e8c85a,#b8860b);color:#241a02;border:0;border-radius:999px;padding:10px 26px;font-size:15px;font-weight:800;cursor:pointer}' +
+    '.bdg-confetti{position:absolute;top:-12px;width:8px;height:13px;border-radius:2px;opacity:.9;animation:bdgFall 2.6s ease-in forwards}' +
+    '@keyframes bdgFade{from{opacity:0}}@keyframes bdgPop{from{opacity:0;transform:scale(.8) translateY(16px)}}' +
+    '@keyframes bdgGlow{from{transform:scale(1);box-shadow:0 0 22px rgba(212,175,55,.55)}to{transform:scale(1.06);box-shadow:0 0 44px rgba(212,175,55,.95)}}' +
+    '@keyframes bdgFall{to{transform:translateY(380px) rotate(560deg);opacity:0}}' +
+    '@media (prefers-reduced-motion:reduce){.bdg-cele,.bdg-cele-card,.bdg-cele-icon,.bdg-confetti{animation:none!important}}';
   document.head.appendChild(css);
 
   /* নামের পাশে ছোট pill: সেরা ব্যাজটা (আরো থাকলে +n) */
@@ -198,8 +214,8 @@
     var upcoming = all.filter(function (b) { return b.next && b.pts > 0; }).slice(0, 5);
     var h = '<h4>🏅 আমার টপিক ব্যাজ</h4>' +
       '<p class="sub">যে টপিক বেশি পড়বেন আর MCQ সঠিক করবেন, সেই টপিকের ব্যাজ পাবেন — ' +
-      'পয়েন্ট = পড়া×২ + সঠিক×৩। স্তর: 🌱 Starter ২৫ · ⭐ Pro ১০০ · 💎 Premium ২৫০ (কমপক্ষে ৩০ MCQ সঠিক) · ' +
-      '👑 Master ৫০০ (কমপক্ষে ৮০ MCQ সঠিক ও নির্ভুলতা ৬০%+)। সেরা ৩ ব্যাজ আপনার নামের পাশে অন্য user-রাও দেখতে পাবে।</p>';
+      'পয়েন্ট = পড়া×২ + সঠিক×৩। স্তর: 🌱 Starter ৩৮ · ⭐ Pro ১৫০ · 💎 Premium ৩৭৫ (কমপক্ষে ৪৫ MCQ সঠিক) · ' +
+      '👑 Master ৭৫০ (কমপক্ষে ১২০ MCQ সঠিক ও নির্ভুলতা ৬০%+)। সেরা ৩ ব্যাজ আপনার নামের পাশে অন্য user-রাও দেখতে পাবে।</p>';
     if (!earned.length && !upcoming.length) {
       h += '<p class="sub">এখনো কোনো ব্যাজের দিকে অগ্রগতি নেই। যেকোনো টপিকের প্রশ্ন পড়া বা MCQ প্র্যাকটিস শুরু করুন — এখানেই progress দেখা যাবে।</p>';
     }
@@ -223,14 +239,79 @@
     box.innerHTML = h;
   }
 
-  window.ITQA_BADGES = { pillHTML: pillHTML, myTopics: myTopics, topBadges: function () { return topBadges(myTopics(), 3); }, refresh: function () { renderGallery(); publish(); } };
 
-  function boot() { renderGallery(); publish(); }
+  /* ---------- 🎉 নতুন ব্যাজ celebration popup (একবারই) ---------- */
+  var SEEN_KEY = 'turingBadgeSeen_v1';
+  var celeQueue = [], celeShowing = false;
+  var QUOTES = [
+    '“সাফল্য একদিনে আসে না, প্রতিদিনের ছোট অগ্রগতিতেই আসে।”',
+    '“আজকের পরিশ্রমই আগামীকালের আত্মবিশ্বাস।”',
+    '“থামবেন না — ধীরে হলেও এগিয়ে যান, গন্তব্য কাছে আসছে।”',
+    '“প্রতিটা ভুলই পরের সঠিক উত্তরের সিঁড়ি।”',
+    '“নিজের গতকালের চেয়ে আজ একটু ভালো — এটাই জয়।”'
+  ];
+  function tierIdx(id) { for (var i = 0; i < TIERS.length; i++) if (TIERS[i].id === id) return i; return -1; }
+  function seenMap() { try { return JSON.parse(localStorage.getItem(SEEN_KEY) || 'null'); } catch (e) { return null; } }
+  function saveSeen(m) { try { localStorage.setItem(SEEN_KEY, JSON.stringify(m)); } catch (e) {} }
+  function checkCelebration() {
+    var earned = badgesFrom(myTopics()).filter(function (b) { return b.tier; });
+    var seen = seenMap();
+    if (!seen) { /* প্রথমবার: আগের পাওয়া ব্যাজ baseline, popup নয় */
+      seen = {}; earned.forEach(function (b) { seen[b.topic] = tierIdx(b.tier); });
+      saveSeen(seen); return;
+    }
+    var changed = false;
+    earned.forEach(function (b) {
+      var idx = tierIdx(b.tier);
+      if (idx > (seen[b.topic] == null ? -1 : seen[b.topic])) {
+        seen[b.topic] = idx; changed = true;   /* আগে mark, যাতে একবারই দেখায় */
+        celeQueue.push(b);
+      }
+    });
+    if (changed) { saveSeen(seen); publish(); renderGallery(); showNextCelebration(); }
+  }
+  function showNextCelebration() {
+    if (celeShowing || !celeQueue.length) return;
+    celeShowing = true;
+    var b = celeQueue.shift();
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var ov = document.createElement('div');
+    ov.className = 'bdg-cele'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
+    var colors = ['#e8c85a', '#7dd3fc', '#f9a8d4', '#86efac', '#c4b5fd'];
+    var confetti = '';
+    if (!reduced) for (var i = 0; i < 36; i++) {
+      confetti += '<span class="bdg-confetti" style="left:' + (Math.random() * 96) + '%;background:' +
+        colors[i % colors.length] + ';animation-delay:' + (Math.random() * .7).toFixed(2) + 's"></span>';
+    }
+    ov.innerHTML = '<div class="bdg-cele-card">' + confetti +
+      '<div class="bdg-cele-icon">' + (TIER_ICON[b.tier] || '🏅') + '</div>' +
+      '<h3>🎉 অভিনন্দন!</h3>' +
+      '<div class="bdg-name">' + esc(b.topic) + ' ' + esc(b.tier) + '</div>' +
+      '<p style="color:#ffe9a8;font-style:italic">' + QUOTES[Math.floor(Math.random() * QUOTES.length)] + '</p>' +
+      '<p>আপনি নতুন ব্যাজ অর্জন করেছেন। এটি আপনার profile-এ যোগ হয়েছে — নামের পাশে অন্য user-রাও দেখতে পাবে।<br>Congratulations! New badge added to your profile.</p>' +
+      '<button type="button">ধন্যবাদ ✓</button></div>';
+    document.body.appendChild(ov);
+    var btn = ov.querySelector('button'); if (btn) btn.focus();
+    function close() {
+      document.removeEventListener('keydown', onKey);
+      if (ov.parentNode) ov.parentNode.removeChild(ov);
+      celeShowing = false; showNextCelebration();
+    }
+    function onKey(e) { if (e.key === 'Escape') close(); }
+    document.addEventListener('keydown', onKey);
+    ov.addEventListener('click', function (e) { if (e.target === ov) close(); });
+    if (btn) btn.addEventListener('click', close);
+  }
+
+  window.ITQA_BADGES = { pillHTML: pillHTML, myTopics: myTopics, topBadges: function () { return topBadges(myTopics(), 3); }, refresh: function () { renderGallery(); publish(); checkCelebration(); }, celebrate: function (topic, tier) { celeQueue.push({ topic: topic || 'Database', tier: tier || 'Pro' }); showNextCelebration(); } };
+
+  function boot() { renderGallery(); publish(); checkCelebration(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
   window.addEventListener('itqa-auth', function () { setTimeout(boot, 800); });
   window.addEventListener('itqa-profile', renderGallery);
   setInterval(function () { if (document.visibilityState === 'visible') publish(); }, 300000);
+  setInterval(function () { if (document.visibilityState === 'visible') checkCelebration(); }, 20000);
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState === 'visible') { renderGallery(); publish(); }
   });

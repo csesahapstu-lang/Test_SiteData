@@ -7,6 +7,9 @@
      সময় ডেটা decrypt করতেই হয়, তাই login করা user প্রশ্ন দেখতে
      পাবেই — encryption বাইরের লোকের হাত থেকে ফাইল বাঁচায়।
    - শুধু বদলানো group-ই আবার download হয় (hash মিলিয়ে দেখা হয়),
+     cache-এর মেয়াদ ৭ দিন (মেয়াদ শেষে আবার login করে নিতে হয়),
+     group একে একে decrypt করে ছেড়ে দেওয়া হয় — পুরো bank
+     একসাথে plaintext-এ জমা থাকে না (data-theft hardening, test),
      তাই বারবার answer update করলেও Firebase free quota
      (দিনে 50,000 read) সহজে শেষ হয় না।
    Firestore গঠন (admin-upload.html এই গঠনেই লেখে):
@@ -31,6 +34,8 @@
   var dec = new TextDecoder();
 
   function docId(name) { return name.replace(/\./g, '_'); }
+  var CACHE_TTL_MS = 7 * 24 * 3600000; /* cache মেয়াদ ৭ দিন */
+  function fresh(rec) { return !!(rec && rec.t && Date.now() - rec.t < CACHE_TTL_MS); }
 
   /* ---------- IndexedDB (ছোট wrapper) ---------- */
   var dbP = null;
@@ -62,6 +67,7 @@
   }
   function idbGet(store, key) { return idb(store, 'readonly', function (s) { return s.get(key); }); }
   function idbPut(store, key, val) { return idb(store, 'readwrite', function (s) { return s.put(val, key); }); }
+  function idbDel(store, key) { return idb(store, 'readwrite', function (s) { return s.delete(key); }); }
 
   /* ---------- Encryption key (non-extractable, IndexedDB-তে থাকে) ---------- */
   var keyP = null;
@@ -164,23 +170,31 @@
     return null;
   }
 
-  /* Cache থেকে পুরো file সাজানো (offline / login না হলে) */
+  /* Cache থেকে পুরো file সাজানো (offline / login না হলে)।
+     মেয়াদ (৭ দিন) শেষ হলে cache মুছে null — আবার login লাগবে।
+     Group একে একে decrypt হয়, ব্যবহারের পর ছেড়ে দেওয়া হয়। */
   function fromCache(name) {
-    return idbGet('meta', name).then(decryptJson).then(function (meta) {
-      if (!meta) return null;
-      var ids = allGroupIds(meta);
-      return mapLimit(ids, 6, function (gid) {
-        return idbGet('groups', name + '|' + gid).then(function (rec) {
-          if (!rec || rec.hash !== hashOf(meta, gid)) return null;
-          return decryptJson(rec.enc);
-        });
-      }).then(function (parts) {
-        var groupItems = {};
-        for (var i = 0; i < ids.length; i++) {
-          if (!parts[i]) return null; /* একটা group-ও না থাকলে অসম্পূর্ণ */
-          groupItems[ids[i]] = parts[i];
+    return idbGet('meta', name).then(function (rec) {
+      var enc = rec && rec.enc ? rec.enc : rec;
+      if (rec && rec.enc && !fresh(rec)) {
+        return idbDel('meta', name).then(function () { return null; });
+      }
+      return decryptJson(enc).then(function (meta) {
+        if (!meta) return null;
+        var ids = allGroupIds(meta), groupItems = {}, i = 0;
+        function next() {
+          if (i >= ids.length) return JSON.stringify(assemble(name, meta, groupItems));
+          var gid = ids[i++];
+          return idbGet('groups', name + '|' + gid).then(function (grec) {
+            if (!grec || grec.hash !== hashOf(meta, gid) || (grec.t && !fresh(grec))) return null;
+            return decryptJson(grec.enc);
+          }).then(function (items) {
+            if (!items) return null;
+            groupItems[gid] = items;
+            return next();
+          });
         }
-        return JSON.stringify(assemble(name, meta, groupItems));
+        return next();
       });
     }).catch(function () { return null; });
   }
@@ -204,16 +218,16 @@
       return fsGet(cloud, 'content/' + docId(name)).then(function (meta) {
         if (!meta) return fromCache(name);
         var ids = allGroupIds(meta);
-        return mapLimit(ids, 6, function (gid) {
+        return mapLimit(ids, 3, function (gid) {
           var wantHash = hashOf(meta, gid);
           return idbGet('groups', name + '|' + gid).then(function (rec) {
-            if (rec && rec.hash === wantHash) return decryptJson(rec.enc);
+            if (rec && rec.hash === wantHash && fresh(rec)) return decryptJson(rec.enc);
             /* শুধু বদলানো group-ই download হবে */
             return fsGet(cloud, 'content/' + docId(name) + '/parts/' + gid)
               .then(function (part) {
                 if (!part || !Array.isArray(part.items)) throw new Error('part missing: ' + gid);
                 return encryptJson(part.items).then(function (encRec) {
-                  return idbPut('groups', name + '|' + gid, { hash: part.hash, enc: encRec })
+                  return idbPut('groups', name + '|' + gid, { hash: part.hash, enc: encRec, t: Date.now() })
                     .then(function () { return part.items; });
                 });
               });
@@ -222,7 +236,7 @@
           var groupItems = {};
           ids.forEach(function (gid, i) { groupItems[gid] = parts[i]; });
           return encryptJson(meta).then(function (encMeta) {
-            return idbPut('meta', name, encMeta);
+            return idbPut('meta', name, { enc: encMeta, t: Date.now() });
           }).then(function () {
             return JSON.stringify(assemble(name, meta, groupItems));
           });
