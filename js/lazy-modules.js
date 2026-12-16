@@ -38,7 +38,7 @@ function fetchKey(){
 function fetchBundle(){
  var ctl=(typeof AbortController!=='undefined')?new AbortController():null;
  var timer=ctl?setTimeout(function(){try{ctl.abort()}catch(e){}},12000):null;
- return withTimeout(fetch('js/bundle.dat?v=2026.12.16ci',{signal:ctl?ctl.signal:undefined})
+ return withTimeout(fetch('js/bundle.dat?v=2026.12.16cl',{signal:ctl?ctl.signal:undefined})
   .then(function(r){if(!r.ok)throw new Error('bundle '+r.status);return r.text()}),14000,'bundle timeout')
   .then(function(t){if(timer)clearTimeout(timer);return t},function(e){if(timer)clearTimeout(timer);throw e});
 }
