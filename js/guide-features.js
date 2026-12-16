@@ -416,11 +416,11 @@ en:'<h3>🔥 Streak — the flame of consecutive study days (new)</h3><ol>' +
 /* ---------- মিশন ও যাত্রা: মিশন / যাত্রা / ফোকাস / সঙ্গী / রেকর্ড / বাক্স ---------- */
 window.addGuideFeature({id:'daily-missions-guide',
 bn:'<h3>🎯 আজকের মিশন — প্রতিদিন তিনটা লক্ষ্য (নতুন)</h3><ol>' +
-'<li><b>স্টাডি প্ল্যান</b>-এর উপরে <b>🎯 আজকের মিশন</b> কার্ড থাকবে। প্রতিদিন তিনটা mission: <b>২০টা MCQ</b>, <b>দুর্বল topic থেকে ৫টা</b>, <b>৫টা flashcard রিভিশন</b>।</li>' +
+'<li><b>স্টাডি প্ল্যান</b>-এর উপরে <b>🎯 আজকের মিশন</b> কার্ড থাকবে। প্রতিদিন তিনটা mission: <b>২০টা দুর্বল MCQ</b> (ভুলের খাতা ও Next Read আগে, তারপর ভুল উত্তর ও দুর্বল topic — যেকোনো প্রশ্ন নয়), তার <b>প্রথম ৫টা</b>, আর <b>৫টা দুর্বল flashcard</b> (আবার দেখব কার্ড আগে)। <b>▶ দুর্বল MCQ শুরু করুন</b> চাপলেই ওই প্রশ্নগুলো খুলবে। Weak data একদম না থাকলেই কেবল সেদিনের বাছাই আসবে, কার্ডে তা লেখা থাকবে।</li>' +
 '<li>হিসাব আপনার আসল উত্তর থেকেই হয়, নিজে tick দিতে হয় না। প্রতিটা mission শেষে <b>+১৫ point</b>।</li>' +
 '<li>সপ্তাহে <b>৫ দিন</b> তিনটাই শেষ করলে <b>🎁 রহস্য বাক্স</b> খুলবে।</li></ol>',
 en:'<h3>🎯 Today\'s Missions — three goals every day (new)</h3><ol>' +
-'<li>The <b>🎯 Today\'s Missions</b> card sits at the top of <b>Study Plan</b>. Three missions daily: <b>20 MCQs</b>, <b>5 from your weak topic</b>, <b>5 flashcard reviews</b>.</li>' +
+'<li>The <b>🎯 Today\'s Missions</b> card sits at the top of <b>Study Plan</b>. Three missions daily: <b>20 weak MCQs</b> (Mistake Book and Next Read first, then wrong answers and weak topics — never random), the <b>first 5</b> of them, and <b>5 weak flashcards</b> (again cards first). Tap <b>▶ Start weak MCQs</b> to open them. Only with no weak data at all does a daily pick appear, labelled as such.</li>' +
 '<li>Progress comes from your real answers — nothing to tick yourself. Each finished mission earns <b>+15 points</b>.</li>' +
 '<li>Finish all three on <b>5 days this week</b> to unlock the <b>🎁 Mystery Box</b>.</li></ol>'});
 
@@ -468,7 +468,7 @@ window.addGuideFeature({id:'mystery-box-guide',
 bn:'<h3>🎁 রহস্য বাক্স — সপ্তাহের reward (নতুন)</h3><ol>' +
 '<li>সোম থেকে রবি, সপ্তাহে <b>৫ দিন</b> তিনটা দৈনিক mission-ই শেষ করলে <b>🎁 রহস্য বাক্স</b> unlock হবে।</li>' +
 '<li><b>স্টাডি প্ল্যান</b> বা <b>Account panel</b>-এর কার্ডে <b>🎁 রহস্য বাক্স</b> চাপলে অগ্রগতি দেখা যাবে; unlock হলে <b>বাক্স খুলুন</b> চাপুন।</li>' +
-'<li>ভিতরে থাকতে পারে <b>+৫০ bonus point</b>, একটা <b>বিশেষ কঠিন প্রশ্ন</b> উত্তরসহ, অথবা <b>🏅 সপ্তাহের যোদ্ধা</b> উপাধি। সপ্তাহে একবারই খোলা যাবে।</li></ol>',
+'<li>ভিতরে থাকতে পারে <b>+৫০ bonus point</b>, আপনার <b>সবচেয়ে আটকে থাকা দুর্বল প্রশ্ন</b> উত্তরসহ (weak data না থাকলে বিশেষ কঠিন প্রশ্ন), অথবা <b>🏅 সপ্তাহের যোদ্ধা</b> উপাধি। সপ্তাহে একবারই খোলা যাবে।</li></ol>',
 en:'<h3>🎁 Mystery Box — the weekly reward (new)</h3><ol>' +
 '<li>Finish all three daily missions on <b>5 days this week</b> (Monday–Sunday) to unlock the <b>🎁 Mystery Box</b>.</li>' +
 '<li>Track progress via <b>🎁 Mystery Box</b> on the <b>Study Plan</b> or <b>Account panel</b> card; when unlocked, tap <b>Open the box</b>.</li>' +
@@ -484,10 +484,10 @@ en:'<h3>🧩 Daily Puzzle — same puzzle for everyone, new every day (new)</h3>
 
 window.addGuideFeature({id:'one-minute-read-guide',
 bn:'<h3>📚 এক মিনিটের পড়া — ব্যস্ত দিনে streak বাঁচান (নতুন)</h3><ol>' +
-'<li><b>স্টাডি প্ল্যান</b>-এ <b>📚 এক মিনিটের পড়া</b> কার্ডে <b>পড়ুন</b> চাপলেই সেদিনের একটা Written প্রশ্ন-উত্তর আসবে।</li>' +
+'<li><b>স্টাডি প্ল্যান</b>-এ <b>📚 এক মিনিটের পড়া</b> কার্ডে <b>পড়ুন</b> চাপলেই আপনার <b>revision-mark করা</b>, star দেওয়া বা দুর্বল topic-এর Written প্রশ্ন-উত্তর আসবে — কোথা থেকে এসেছে উপরে লেখা থাকবে। কোনো mark না থাকলেই কেবল সেদিনের বাছাই।</li>' +
 '<li>পুরো <b>১ মিনিট</b> পড়লেই +৫ point আর আজকের <b>🔥 streak বেঁচে যাবে</b> — যেদিন পড়ার সময় নেই, সেদিনের জন্য।</li></ol>',
 en:'<h3>📚 One-minute Read — save your streak on a busy day (new)</h3><ol>' +
-'<li>Tap <b>Read</b> on the <b>📚 One-minute Read</b> card inside <b>Study Plan</b> for that day\'s Written question and answer.</li>' +
+'<li>Tap <b>Read</b> on the <b>📚 One-minute Read</b> card inside <b>Study Plan</b> for a Written question from your <b>revision-marked</b>, starred or weak-topic set — its source is labelled on top. Only with no marks at all does a daily pick appear.</li>' +
 '<li>Read for the full <b>1 minute</b> to earn +5 points and save today\'s <b>🔥 streak</b> — made for days with no study time.</li></ol>'});
 
 window.addGuideFeature({id:'revenge-test-guide',

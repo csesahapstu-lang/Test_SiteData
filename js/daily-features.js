@@ -30,6 +30,24 @@ function dailyPuzzle(day){
 }
 function dailyPick(list,day,key){var pool=(list||[]).filter(function(x){return x&&x.id});if(!pool.length)return null;
  return pool.slice().sort(function(a,b){return hash(key+'|'+day+'|'+a.id)-hash(key+'|'+day+'|'+b.id)})[0]}
+/* এক মিনিটের পড়া: দুর্বল/revision-marked written আগে (SUBRATA 2026-12-16)।
+   score: revision mark ১০০, star প্রতি ২০, দুর্বল chapter ৪০, বেশি সময় ১৫, অপঠিত ৫।
+   কোনো weak signal না থাকলে date-seed fallback, source label-এ জানানো হয়। */
+function weakWrittenPick(pool,marks,weakCh,day){
+ var m=marks||{},rev=m.rev||{},star=m.star||{},time=m.time||{},read=m.read||{};
+ var scored=(pool||[]).filter(function(x){return x&&x.id}).map(function(x){
+  var sc=0,src='';
+  if(rev[x.id]){sc+=100;src='revision'}
+  if(+star[x.id]>0){sc+=(+star[x.id])*20;if(!src)src='star'}
+  if(weakCh&&weakCh[x.chapter]){sc+=40;if(!src)src='weak-topic'}
+  if(+time[x.id]>=180){sc+=15;if(!src)src='slow'}
+  if(!read[x.id])sc+=5;
+  return{x:x,score:sc,src:src}});
+ var weak=scored.filter(function(o){return o.score>=20});
+ if(weak.length){weak.sort(function(a,b){return b.score-a.score||hash('onemin|'+day+'|'+a.x.id)-hash('onemin|'+day+'|'+b.x.id)});
+  return{x:weak[0].x,src:weak[0].src,score:weak[0].score}}
+ var f=dailyPick(pool,day,'onemin');return f?{x:f,src:'fallback',score:0}:null;
+}
 /* প্রতিশোধ: সবচেয়ে বেশি আটকে থাকা প্রশ্ন আগে (stage কম, due পেরিয়ে গেছে বেশি) */
 function revengePick(book,nr,today,limit){
  var ids={},out=[];
@@ -37,7 +55,7 @@ function revengePick(book,nr,today,limit){
  Object.keys(nr||{}).forEach(function(id){if(!ids[id])out.push({id:id,score:5})});
  return out.sort(function(a,b){return b.score-a.score}).slice(0,limit||10).map(function(x){return x.id});
 }
-if(typeof document==='undefined'){if(typeof module!=='undefined'&&module.exports)module.exports={dayNum:dayNum,hash:hash,dailyPuzzle:dailyPuzzle,dailyPick:dailyPick,revengePick:revengePick};return}
+if(typeof document==='undefined'){if(typeof module!=='undefined'&&module.exports)module.exports={dayNum:dayNum,hash:hash,dailyPuzzle:dailyPuzzle,dailyPick:dailyPick,revengePick:revengePick,weakWrittenPick:weakWrittenPick};return}
 function bn(n){return String(n).replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'[+d]})}
 function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function strip(x){var d=document.createElement('div');d.innerHTML=String(x||'');return d.textContent||''}
@@ -82,11 +100,18 @@ function openPuzzle(){
 /* 📚 এক মিনিটের পড়া */
 function openRead(){
  var today=dayNum(),s=jget('itqa_onemin',{points:0}),pool=(typeof DB!=='undefined'&&Array.isArray(DB)?DB:[]).filter(function(x){return x&&x.q&&x.a});
- var x=dailyPick(pool,today,'onemin'),done=s.day===today;
+ var marks=jget('itqa',{}),weakCh={},nr=jget('itqa_nr',{}),book=jget('itqa_mistakebook',{});
+ (typeof MCQ_DB!=='undefined'&&Array.isArray(MCQ_DB)?MCQ_DB:[]).forEach(function(q){if(nr[q.id]||book[q.id])weakCh[q.chapter]=1});
+ var pick=weakWrittenPick(pool,marks,weakCh,today),x=pick&&pick.x,done=s.day===today;
+ var srcLabel=!pick?'':pick.src==='revision'?(en()?'🔁 from your revision-marked questions':'🔁 আপনার revision-mark করা প্রশ্ন থেকে')
+  :pick.src==='star'?(en()?'⭐ from your starred questions':'⭐ আপনার star দেওয়া প্রশ্ন থেকে')
+  :pick.src==='weak-topic'?(en()?'🎯 from your weak topic':'🎯 আপনার দুর্বল topic থেকে')
+  :pick.src==='slow'?(en()?'⏱ a question that took you long':'⏱ যে প্রশ্নে আপনার বেশি সময় লেগেছিল')
+  :(en()?'no weak/revision marks yet — today\'s pick':'এখনো weak/revision mark নেই — আজকের বাছাই');
  if(!x){open('📚 এক মিনিটের পড়া','<p>'+(en()?'Questions are still loading — try again in a moment.':'প্রশ্ন লোড হচ্ছে — একটু পরে আবার চেষ্টা করুন।')+'</p>');return}
  var ans=strip(x.a).trim();if(ans.length>900)ans=ans.slice(0,900)+'…';
  var body=open(en()?'📚 One-minute Read':'📚 এক মিনিটের পড়া',
-  '<div style="color:var(--mut,#666);font-size:13px">'+esc(x.chapter||'')+' · '+(en()?'read for 1 minute, streak saved':'১ মিনিট পড়লেই আজকের streak বাঁচবে')+'</div>'+
+  '<div style="color:var(--mut,#666);font-size:13px">'+esc(x.chapter||'')+' · '+esc(srcLabel)+' · '+(en()?'read for 1 minute, streak saved':'১ মিনিট পড়লেই আজকের streak বাঁচবে')+'</div>'+
   '<p><b>'+esc(strip(x.q))+'</b></p><p>'+esc(ans)+'</p>'+
   '<div style="height:8px;background:var(--border,#ddd);border-radius:99px;overflow:hidden"><div id="dfBar" style="height:100%;width:0;background:#16a34a;transition:width 1s linear"></div></div>'+
   '<p id="dfMsg">'+(done?(en()?'✅ Done today — streak saved.':'✅ আজকের পড়া শেষ — streak বেঁচে গেছে।'):(en()?'Reading…':'পড়ুন…'))+'</p>');

@@ -91,6 +91,39 @@
                badges: p.badges, streak: p.streak || 0, topic: hit ? hit.t : '', tier: hit ? hit.tier : '' };
     }).sort(function (a, b) { return (b.lastActive || 0) - (a.lastActive || 0); });
   }
+  /* দুর্বল MCQ বাছাই (SUBRATA 2026-12-16): ভুলের খাতা (আটকে থাকা আগে) →
+     Next Read → ভুল উত্তর → দুর্বল chapter-এর অপঠিত → fallback অপঠিত date-seed।
+     যেকোনো প্রশ্ন নয়; weak data না থাকলেই কেবল fallback। */
+  function weakMcqIds(list, done, nr, book, weakCh, today, limit) {
+    var byId = {}; (list || []).forEach(function (x) { if (x && x.opts && x.opts.length > 1) byId[x.id] = x; });
+    var out = [], seen = {};
+    function take(ids) { (ids || []).forEach(function (id) {
+      if (out.length < limit && byId[id] && !seen[id]) { seen[id] = 1; out.push(id); } }); }
+    var stuck = Object.keys(book || {}).sort(function (a, b) {
+      var ea = book[a] || {}, eb = book[b] || {};
+      return ((3 - (ea.stage | 0)) * 10 + Math.max(0, today - (ea.due || today))) <
+             ((3 - (eb.stage | 0)) * 10 + Math.max(0, today - (eb.due || today))) ? 1 : -1; });
+    take(stuck);
+    take(Object.keys(nr || {}).filter(function (id) { return nr[id]; }));
+    take((list || []).filter(function (x) { return done[x.id] === 2; }).map(function (x) { return x.id; }));
+    if (weakCh) take((list || []).filter(function (x) { return x.ch === weakCh && !done[x.id]; })
+      .map(function (x) { return x.id; }));
+    var src = out.length ? 'weak' : 'fallback';
+    if (out.length < limit) {
+      var rest = (list || []).filter(function (x) { return byId[x.id] && !seen[x.id] && !done[x.id]; })
+        .sort(function (a, b) { return hash('mission|' + today + '|' + a.id) - hash('mission|' + today + '|' + b.id); });
+      take(rest.map(function (x) { return x.id; }));
+    }
+    return { ids: out, src: src };
+  }
+  /* রহস্য বাক্সের কঠিন প্রশ্ন: সবচেয়ে আটকে থাকা দুর্বল প্রশ্ন, না থাকলে hard fallback */
+  function mysteryPick(list, nr, book, today, week) {
+    var r = weakMcqIds(list, {}, nr, book, 0, today, 1);
+    var byId = {}; (list || []).forEach(function (x) { byId[x.id] = x; });
+    if (r.src === 'weak' && r.ids.length) return { q: byId[r.ids[0]], src: 'weak' };
+    var hard = (list || []).filter(function (x) { return x.d === 2 && x.opts && x.opts.length > 1; });
+    return hard.length ? { q: hard[hash('boxq|' + week) % hard.length], src: 'fallback' } : { q: null, src: 'none' };
+  }
   /* রহস্য বাক্স: সপ্তাহে ৫ দিন সব mission = unlock; reward seed থেকে */
   function boxState(missionDays, today, openedWeek) {
     var ws = weekStart(today);
@@ -110,7 +143,7 @@
     if (typeof module !== 'undefined' && module.exports) {
       module.exports = { dayNum: dayNum, weekStart: weekStart, missionState: missionState,
         journey: journey, recordCompare: recordCompare, buddyMatch: buddyMatch,
-        boxState: boxState, boxReward: boxReward };
+        boxState: boxState, boxReward: boxReward, weakMcqIds: weakMcqIds, mysteryPick: mysteryPick };
     }
     return;
   }
@@ -153,8 +186,11 @@
     var p = jget('itqa_missionprog', null);
     if (!p || p.day !== today) {
       var w = weakChapter();
+      var sel = weakMcqIds(mcqs(), mcqDoneMap(), jget('itqa_nr', {}),
+        jget('itqa_mistakebook', {}), w ? w.ch : 0, today, 20);
       p = { day: today, weakCh: w ? w.ch : 0, weakName: w ? w.name : '',
-            weakCount: 0, flashBase: flashCount(), claimed: [] };
+            weakCount: 0, flashBase: flashCount(), claimed: [],
+            weakIds: sel.ids, weakSrc: sel.src, weakDone: [] };
       jset('itqa_missionprog', p);
     }
     return p;
@@ -164,7 +200,8 @@
     var act = jget('itqa_activity', null);
     var mcqToday = act && act.day === dayNum() ? (+act.count || 0) : 0;
     var flashToday = Math.max(0, flashCount() - (p.flashBase || 0));
-    var st = missionState({ mcqToday: mcqToday, weakToday: p.weakCount || 0, flashToday: flashToday });
+    var weakDoneN = Array.isArray(p.weakDone) ? p.weakDone.length : 0;
+    var st = missionState({ mcqToday: (p.weakIds && p.weakIds.length) ? weakDoneN : mcqToday, weakToday: p.weakCount || 0, flashToday: flashToday });
     /* শেষ হওয়া mission-এর point দিনে একবারই */
     var changed = false;
     st.list.forEach(function (m) {
@@ -187,10 +224,17 @@
       if (!fresh) return;
       var p = missionProg();
       var x = mcqs().filter(function (i) { return i.id === id; })[0];
-      if (x && p.weakCh && x.ch === p.weakCh) {
-        p.weakCount = (p.weakCount || 0) + 1;
-        jset('itqa_missionprog', p);
+      var dirty = false;
+      if (Array.isArray(p.weakIds) && p.weakIds.indexOf(id) >= 0) {
+        if (!Array.isArray(p.weakDone)) p.weakDone = [];
+        if (p.weakDone.indexOf(id) < 0) { p.weakDone.push(id); dirty = true; }
+        var first5 = p.weakIds.slice(0, 5);
+        p.weakCount = first5.filter(function (i) { return p.weakDone.indexOf(i) >= 0; }).length;
+        dirty = true;
+      } else if (x && p.weakCh && x.ch === p.weakCh && !(p.weakIds && p.weakIds.length)) {
+        p.weakCount = (p.weakCount || 0) + 1; dirty = true;
       }
+      if (dirty) jset('itqa_missionprog', p);
       if (ov && tab === 'mission') renderTab();
     };
   }
@@ -242,8 +286,10 @@
   function missionHTML() {
     var m = missionNow(), p = m.prog;
     var labels = en()
-      ? { mcq20: 'Answer 20 MCQs', weak: '5 from weak topic: ' + (p.weakName || '—'), flash: 'Review 5 flashcards' }
-      : { mcq20: '২০টা MCQ উত্তর দিন', weak: 'দুর্বল topic থেকে ৫টা: ' + (p.weakName || '—'), flash: '৫টা flashcard রিভিশন' };
+      ? { mcq20: p.weakSrc === 'weak' ? '20 weak MCQs (Mistake Book / Next Read first)' : '20 MCQs (no weak data yet — daily pick)',
+          weak: 'First 5 weak: ' + (p.weakName || 'your most-missed'), flash: '5 weak flashcards (\'again\' cards first)' }
+      : { mcq20: p.weakSrc === 'weak' ? '২০টা দুর্বল MCQ (ভুলের খাতা / Next Read আগে)' : '২০টা MCQ (এখনো weak data নেই — আজকের বাছাই)',
+          weak: 'প্রথম ৫টা দুর্বল: ' + (p.weakName || 'সবচেয়ে বেশি ভুল করা'), flash: '৫টা দুর্বল flashcard (\'আবার দেখব\' কার্ড আগে)' };
     var h = '<div class="sub">' + (en()
       ? 'Three missions every day, <b>+15 points</b> each. Progress comes from your real answers. Finish all three on 5 days this week to unlock the 🎁 Mystery Box.'
       : 'প্রতিদিন তিনটা mission, প্রতিটায় <b>+১৫ point</b>। হিসাব আপনার আসল উত্তর থেকেই। সপ্তাহে ৫ দিন তিনটাই শেষ করলে 🎁 রহস্য বাক্স খুলবে।') + '</div>';
@@ -254,6 +300,9 @@
         '<div class="main"><div class="nm">' + esc(labels[x.id]) + '</div>' + bar(x.cur, x.target) + '</div>' +
         '<b>' + bn(x.cur) + '/' + bn(x.target) + '</b></div>';
     }).join('') + '</div>';
+    h += '<div class="card" style="display:flex;gap:8px;flex-wrap:wrap">' +
+      '<button type="button" class="go" id="misWeakGo">' + (en() ? '▶ Start weak MCQs' : '▶ দুর্বল MCQ শুরু করুন') + '</button>' +
+      '<button type="button" id="misFlashGo">' + (en() ? '🃏 Weak flashcards' : '🃏 দুর্বল flashcard') + '</button></div>';
     if (m.state.allDone) {
       h += '<div class="card" style="text-align:center"><div class="big">🎉</div>' +
         (en() ? 'All missions done today! See you tomorrow.' : 'আজকের সব mission শেষ! কাল আবার দেখা হবে।') + '</div>';
@@ -506,10 +555,12 @@
       } else if (kind === 'title') {
         text = en() ? '🏅 Title earned: Warrior of the Week!' : '🏅 উপাধি পেয়েছেন: সপ্তাহের যোদ্ধা!';
       } else {
-        var hard = mcqs().filter(function (x) { return x.d === 2 && x.opts && x.opts.length > 1; });
-        var q = hard.length ? hard[hash('boxq|' + ws) % hard.length] : null;
+        var mp = mysteryPick(mcqs(), jget('itqa_nr', {}), jget('itqa_mistakebook', {}), dayNum(), ws);
+        var q = mp.q;
         text = q
-          ? (en() ? '❓ Special question: ' : '❓ বিশেষ প্রশ্ন: ') + q.q +
+          ? (mp.src === 'weak'
+              ? (en() ? '❓ Your most-stuck weak question: ' : '❓ আপনার সবচেয়ে আটকে থাকা দুর্বল প্রশ্ন: ')
+              : (en() ? '❓ Special hard question (no weak data yet): ' : '❓ বিশেষ কঠিন প্রশ্ন (এখনো weak data নেই): ')) + q.q +
             ' — ' + (en() ? 'answer: ' : 'উত্তর: ') + q.opts[q.ans]
           : (en() ? '⭐ +50 bonus points!' : '⭐ +৫০ bonus point!');
         if (!q) addPoints(50);
@@ -519,6 +570,48 @@
     };
   }
 
+  function openWeakQueue() {
+    var p = missionProg(), ids = (p.weakIds || []).filter(function (id) {
+      return !(p.weakDone || []).length || p.weakDone.indexOf(id) < 0; });
+    if (!ids.length) ids = p.weakIds || [];
+    if (!ids.length) return;
+    close();
+    if (typeof setMode === 'function' && typeof mcqMode !== 'undefined' && !mcqMode) setMode('mcq');
+    var queue = {}; ids.forEach(function (id) { queue[id] = 1; });
+    if (typeof mcqFiltered === 'function' && !window.__misQueueWrapped) {
+      window.__misQueueWrapped = 1;
+      var _mf = mcqFiltered;
+      mcqFiltered = function () {
+        if (!window.__misQueue) return _mf.apply(this, arguments);
+        var order = Object.keys(window.__misQueue);
+        return mcqs().filter(function (x) { return window.__misQueue[x.id]; })
+          .sort(function (a, b) { return order.indexOf(String(a.id)) - order.indexOf(String(b.id)); });
+      };
+    }
+    window.__misQueue = queue;
+    var st = document.getElementById('mcqSt'); if (st) st.value = 'all';
+    var ch = document.getElementById('mcqCh'); if (ch) ch.value = '0';
+    if (typeof mcqLimit !== 'undefined') mcqLimit = Math.max(20, ids.length);
+    if (typeof renderMcq === 'function') renderMcq();
+    var list = document.getElementById('mcqList');
+    if (list) list.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function openWeakFlash() {
+    /* 'again' (আবার দেখব) কার্ড আগে সাজিয়ে flashcard খোলা */
+    var st = jget('turingFlashcards_v1', null);
+    if (st && Array.isArray(st.order) && st.status) {
+      var again = st.order.filter(function (id) { return st.status[id] === 'again'; });
+      var rest = st.order.filter(function (id) { return st.status[id] !== 'again'; });
+      st.order = again.concat(rest); jset('turingFlashcards_v1', st);
+    }
+    close();
+    if (window.Flashcards && window.Flashcards.open) window.Flashcards.open();
+    else { var b = document.getElementById('fcBtn'); if (b) b.click(); }
+  }
+  function bindMission(body) {
+    var g = body.querySelector('#misWeakGo'); if (g) g.onclick = openWeakQueue;
+    var f = body.querySelector('#misFlashGo'); if (f) f.onclick = openWeakFlash;
+  }
   function renderTab() {
     if (!ov) return;
     ov.querySelector('.tabs').innerHTML = tabsHTML();
@@ -526,7 +619,7 @@
       b.onclick = function () { tab = b.getAttribute('data-tab'); renderTab(); };
     });
     var body = ov.querySelector('.body');
-    if (tab === 'mission') body.innerHTML = missionHTML();
+    if (tab === 'mission') { body.innerHTML = missionHTML(); bindMission(body); }
     else if (tab === 'journey') body.innerHTML = journeyHTML();
     else if (tab === 'focus') { body.innerHTML = focusHTML(); bindFocus(body); }
     else if (tab === 'buddy') { body.innerHTML = buddyHTML(); loadBuddy(); }
