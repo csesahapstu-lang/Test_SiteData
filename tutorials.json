@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-16",
+ "updatedAt": "2026-12-17",
  "note": "Short subtopic videos 4-25min, ranked by public comment/view/like, language no priority. Whole syllabus added gradually.",
  "totalSubtopics": 165,
  "sections": {
@@ -537,6 +537,340 @@
     "views": 1856466,
     "likes": 37708,
     "comments": 799
+   }
+  ],
+  "C Programming": [
+   {
+    "sub": "Unary Operator pre/post increment",
+    "id": "XKPPLdKZIYs",
+    "title": "Pre and Post-increment operator in c | increment and decrement operators in c | Hindi Tutorial Video",
+    "channel": "Logical Programmer",
+    "lang": "hi",
+    "duration": 1048,
+    "views": 342429,
+    "likes": 9206,
+    "comments": 577
+   },
+   {
+    "sub": "Switch Case",
+    "id": "E8weUIY2-iw",
+    "title": "Switch Case Control Statements In C: C Tutorial In Hindi #11",
+    "channel": "CodeWithHarry",
+    "lang": "hi",
+    "duration": 1148,
+    "views": 1154151,
+    "likes": 28775,
+    "comments": 1900
+   },
+   {
+    "sub": "Ternary Operator",
+    "id": "05xv2nMj6Ls",
+    "title": "#10: Ternary Operator in C | C Programming for Beginners",
+    "channel": "Programiz",
+    "lang": "en",
+    "duration": 397,
+    "views": 182385,
+    "likes": 3811,
+    "comments": 349
+   },
+   {
+    "sub": "Loops infinite loop overflow int char",
+    "id": "nwfoxcXgs8o",
+    "title": "Exceeding The Valid Range of Data Types",
+    "channel": "Neso Academy",
+    "lang": "en",
+    "duration": 466,
+    "views": 424206,
+    "likes": 5867,
+    "comments": 116
+   },
+   {
+    "sub": "Call by value vs reference",
+    "id": "HEiPxjVR8CU",
+    "title": "Call By Value & Call By Reference in C",
+    "channel": "Neso Academy",
+    "lang": "en",
+    "duration": 513,
+    "views": 1699180,
+    "likes": 39733,
+    "comments": 845
+   },
+   {
+    "sub": "Recursion Fibonacci factorial",
+    "id": "zg-ddPbzcKM",
+    "title": "Stepping Through Recursive Fibonacci Function",
+    "channel": "Khan Academy",
+    "lang": "en",
+    "duration": 484,
+    "views": 234297,
+    "likes": 4622,
+    "comments": 257
+   },
+   {
+    "sub": "Array & String",
+    "id": "fltaqGek-oA",
+    "title": "Strings In C: C Tutorial In Hindi #34",
+    "channel": "CodeWithHarry",
+    "lang": "hi",
+    "duration": 1297,
+    "views": 550746,
+    "likes": 13540,
+    "comments": 786
+   },
+   {
+    "sub": "Structs & Union",
+    "id": "7lsqAXmBTGE",
+    "title": "C_114 Unions in C | C Language Tutorials",
+    "channel": "Jenny's Lectures CS IT",
+    "lang": "en",
+    "duration": 1039,
+    "views": 244963,
+    "likes": 4687,
+    "comments": 195
+   },
+   {
+    "sub": "Pointer",
+    "id": "2ybLD6_2gKM",
+    "title": "you will never ask about pointers again after watching this video",
+    "channel": "Low Level",
+    "lang": "en",
+    "duration": 483,
+    "views": 3686971,
+    "likes": 145976,
+    "comments": 2200
+   },
+   {
+    "sub": "Memory Allocation static vs dynamic",
+    "id": "LQXueqsbxRU",
+    "title": "C_132 Introduction to Dynamic Memory Allocation in C  | SMA vs DMA",
+    "channel": "Jenny's Lectures CS IT",
+    "lang": "en",
+    "duration": 1058,
+    "views": 430857,
+    "likes": 7346,
+    "comments": 277
+   },
+   {
+    "sub": "File Management functions",
+    "id": "MQIF-WMUOL8",
+    "title": "#29: C File Handling | [2025] C Programming for Beginners",
+    "channel": "Programiz",
+    "lang": "en",
+    "duration": 705,
+    "views": 313861,
+    "likes": 4808,
+    "comments": 142
+   },
+   {
+    "sub": "Type Conversion",
+    "id": "xi2wf0Zy2Y4",
+    "title": "#7: Type Conversion in C | Implicit and Explicit Type Conversion",
+    "channel": "Programiz",
+    "lang": "en",
+    "duration": 577,
+    "views": 285131,
+    "likes": 6099,
+    "comments": 489
+   },
+   {
+    "sub": "Int & Float ambiguity",
+    "id": "5JXcX0IqRUo",
+    "title": "Arithmetic Operators in C",
+    "channel": "Neso Academy",
+    "lang": "en",
+    "duration": 482,
+    "views": 430104,
+    "likes": 6229,
+    "comments": 111
+   },
+   {
+    "sub": "Association and precedence operators",
+    "id": "hOLAoo2p7gM",
+    "title": "C_21 Operators Precedence and Associativity in C | C programming Tutorials",
+    "channel": "Jenny's Lectures CS IT",
+    "lang": "hi",
+    "duration": 688,
+    "views": 439440,
+    "likes": 7293,
+    "comments": 573
+   },
+   {
+    "sub": "C is mid-level language",
+    "id": "plo3NpaYq4o",
+    "title": "Why C is middle level language(In Hindi) | Mcs-011 | part 2",
+    "channel": "Exam Aasaan Hai !!!",
+    "lang": "hi",
+    "duration": 434,
+    "views": 20740,
+    "likes": 338,
+    "comments": 30
+   }
+  ],
+  "Java (OOP)": [
+   {
+    "sub": "Characteristics of OOP",
+    "id": "1ONhXmQuWP8",
+    "title": "Object Oriented Programming - The Four Pillars of OOP",
+    "channel": "Keep On Coding",
+    "lang": "en",
+    "duration": 682,
+    "views": 435789,
+    "likes": 17608,
+    "comments": 530
+   },
+   {
+    "sub": "Constructor & Destructor",
+    "id": "hAA8FBq2bA4",
+    "title": "Constructors & Destructors in C++ Programming | Object Oriented Programming Concepts",
+    "channel": "Simple Snippets",
+    "lang": "en",
+    "duration": 1392,
+    "views": 351741,
+    "likes": 7217,
+    "comments": 459
+   },
+   {
+    "sub": "Access Modifier",
+    "id": "vgg9T4_0CNA",
+    "title": "Access Modifiers in Java",
+    "channel": "CodeWithHarry",
+    "lang": "hi",
+    "duration": 994,
+    "views": 441517,
+    "likes": 11211,
+    "comments": 399
+   },
+   {
+    "sub": "OOP Concepts",
+    "id": "pTB0EiLXUC8",
+    "title": "Object-Oriented Programming, Simplified",
+    "channel": "Programming with Mosh",
+    "lang": "en",
+    "duration": 454,
+    "views": 5021679,
+    "likes": 115218,
+    "comments": 1500
+   },
+   {
+    "sub": "Method Overloading & Overriding",
+    "id": "ryDeTfmSY_o",
+    "title": "Java OVERLOADING vs OVERRIDING. Object Oriented Java tutorial. #16",
+    "channel": "Smartherd",
+    "lang": "en",
+    "duration": 452,
+    "views": 298808,
+    "likes": 5434,
+    "comments": 151
+   },
+   {
+    "sub": "Interface vs abstract class",
+    "id": "2aQ9Y7bumts",
+    "title": "Abstract Classes vs Interfaces (Java)",
+    "channel": "The Code Hard Truth",
+    "lang": "en",
+    "duration": 583,
+    "views": 220511,
+    "likes": 5250,
+    "comments": 340
+   },
+   {
+    "sub": "Multiple Inheritance",
+    "id": "sSdrgWkGUzU",
+    "title": "multiple inheritance using interface in java | Learn Coding",
+    "channel": "Learn Coding",
+    "lang": "hi",
+    "duration": 656,
+    "views": 251569,
+    "likes": 4398,
+    "comments": 92
+   },
+   {
+    "sub": "Every Concepts Code",
+    "id": "LqPl23MTK5o",
+    "title": "Master OOP in Java: Encapsulation, Abstraction, Polymorphism & Inheritance Explained in 20 Minutes",
+    "channel": "Engineering Digest",
+    "lang": "hi",
+    "duration": 1367,
+    "views": 309193,
+    "likes": 7375,
+    "comments": 209
+   },
+   {
+    "sub": "Static Variable Method Block",
+    "id": "yn9cDLVr_wk",
+    "title": "Static in Java Tutorial #75",
+    "channel": "Alex Lee",
+    "lang": "en",
+    "duration": 376,
+    "views": 271145,
+    "likes": 16266,
+    "comments": 502
+   },
+   {
+    "sub": "Association aggregation composition",
+    "id": "sN2_CoB_kbw",
+    "title": "UML Class and Object Diagrams | Association vs. Aggregation vs. Composition | Geekific",
+    "channel": "Geekific",
+    "lang": "en",
+    "duration": 580,
+    "views": 253508,
+    "likes": 4752,
+    "comments": 147
+   },
+   {
+    "sub": "Exceptions throw throws",
+    "id": "sOcZgWyoQuk",
+    "title": "Throw vs Throws in Java",
+    "channel": "CodeWithHarry",
+    "lang": "hi",
+    "duration": 1048,
+    "views": 352662,
+    "likes": 10317,
+    "comments": 348
+   },
+   {
+    "sub": "JVM JDK JRE",
+    "id": "eaAqwTdUAAo",
+    "title": "What is the difference between JDK,JRE and JVM",
+    "channel": "Durga Software Solutions",
+    "lang": "en",
+    "duration": 387,
+    "views": 526156,
+    "likes": 5677,
+    "comments": 234
+   },
+   {
+    "sub": "Member Function & Friend Function",
+    "id": "HK6gnkQIgqI",
+    "title": "Friend Functions in C++ | C++ Tutorials for Beginners #26",
+    "channel": "CodeWithHarry",
+    "lang": "hi",
+    "duration": 1202,
+    "views": 844685,
+    "likes": 24939,
+    "comments": 1800
+   },
+   {
+    "sub": "Static Binding & Dynamic Binding",
+    "id": "W6s7RZo06nA",
+    "title": "Java Interview 04 - Static Binding Vs Dynamic Binding",
+    "channel": "Mahika Tutorials",
+    "lang": "en",
+    "duration": 401,
+    "views": 130677,
+    "likes": 2109,
+    "comments": 127
+   },
+   {
+    "sub": "Virtual Function",
+    "id": "T8f4ajtFU9g",
+    "title": "Relationship between Virtual Functions, Pure Virtual Functions and Abstract Classes in OOP explained",
+    "channel": "CodeBeauty",
+    "lang": "en",
+    "duration": 1242,
+    "views": 229522,
+    "likes": 8522,
+    "comments": 496
    }
   ]
  }
