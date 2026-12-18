@@ -1,88 +1,8 @@
 {
- "updatedAt": "2026-12-16T01:57:07.510Z",
+ "updatedAt": "2026-12-18T01:49:02.624Z",
  "feedGeneratedAt": "2026-12-15T09:04:40.692Z",
  "credit": "তথ্যসূত্র: Teletalk Alljobs ও Bangladesh Bank e-Recruitment (board.akibh.dev-এর public feed থেকে সংগৃহীত)। আবেদনের আগে official notice-এ যাচাই করুন।",
  "items": [
-  {
-   "id": "teletalk-alljobs:0a2cc5a329c8",
-   "type": "circular",
-   "title": "Divisional Commissioner's Office, Khulna(DCK)",
-   "org": "Divisional Commissioner's Office, Khulna",
-   "date": "2026-12-17",
-   "publishedAt": "2026-11-19",
-   "link": "https://divcomkhul.teletalk.com.bd/",
-   "vacancies": 8,
-   "jobs": [
-    "Gardener",
-    "Office Assistant-cum-Computer Typist"
-   ],
-   "it": true,
-   "source": "Teletalk Alljobs"
-  },
-  {
-   "id": "teletalk-alljobs:05d2a40a90b0",
-   "type": "circular",
-   "title": "Bangladesh Armed Services Board(BASB)",
-   "org": "Bangladesh Armed Services Board",
-   "date": "2026-12-17",
-   "publishedAt": "2026-11-18",
-   "link": "https://basb.teletalk.com.bd/",
-   "vacancies": 4,
-   "jobs": [
-    "Secretary"
-   ],
-   "it": false,
-   "source": "Teletalk Alljobs"
-  },
-  {
-   "id": "teletalk-alljobs:b7184cda95e8",
-   "type": "circular",
-   "title": "Office of the Superintendent of Police, Lalmonirhat(SPOLALMONIRHAT)",
-   "org": "Office of the Superintendent of Police, Lalmonirhat",
-   "date": "2026-12-17",
-   "publishedAt": "2026-11-18",
-   "link": "https://splalmonirhat.teletalk.com.bd/",
-   "vacancies": 5,
-   "jobs": [
-    "Office Assistant-cum-Computer Typist",
-    "Steno Typist-cum-Computer Operator",
-    "Stenographer-cum-Computer Operator"
-   ],
-   "it": true,
-   "source": "Teletalk Alljobs"
-  },
-  {
-   "id": "teletalk-alljobs:88ecb51d88a7",
-   "type": "circular",
-   "title": "DC Office Jashore(DCJASHORE)",
-   "org": "DC Office Jashore",
-   "date": "2026-12-17",
-   "publishedAt": "2026-11-17",
-   "link": "https://dcjashore.teletalk.com.bd/",
-   "vacancies": 23,
-   "jobs": [
-    "Mutation-cum-Certificate Assistant",
-    "Credit Checking-cum-Sairat Assistant",
-    "Certificate Assistant",
-    "Office Assistant-cum-Computer Typist",
-    "Nazir-cum-Cashier"
-   ],
-   "it": true,
-   "source": "Teletalk Alljobs"
-  },
-  {
-   "id": "bb-erecruitment:a4287b1a9a70",
-   "type": "result",
-   "title": "List of primarily selected candidates for 03 different ICT Related Posts (Job ID-25122, 25124 & 25125) of BASIC Bank PLC",
-   "org": "Bangladesh Bank",
-   "date": "2026-12-17",
-   "publishedAt": "2026-11-15",
-   "link": "https://erecruitment.bb.org.bd/career/20261115_bscs_362_1794727108.pdf",
-   "vacancies": null,
-   "jobs": [],
-   "it": true,
-   "source": "Bangladesh Bank e-Recruitment"
-  },
   {
    "id": "bb-erecruitment:35daebc7bdf1",
    "type": "exam",
@@ -1121,6 +1041,86 @@
    "vacancies": null,
    "jobs": [],
    "it": false,
+   "source": "Bangladesh Bank e-Recruitment"
+  },
+  {
+   "id": "teletalk-alljobs:0a2cc5a329c8",
+   "type": "circular",
+   "title": "Divisional Commissioner's Office, Khulna(DCK)",
+   "org": "Divisional Commissioner's Office, Khulna",
+   "date": "2026-12-17",
+   "publishedAt": "2026-11-19",
+   "link": "https://divcomkhul.teletalk.com.bd/",
+   "vacancies": 8,
+   "jobs": [
+    "Gardener",
+    "Office Assistant-cum-Computer Typist"
+   ],
+   "it": true,
+   "source": "Teletalk Alljobs"
+  },
+  {
+   "id": "teletalk-alljobs:05d2a40a90b0",
+   "type": "circular",
+   "title": "Bangladesh Armed Services Board(BASB)",
+   "org": "Bangladesh Armed Services Board",
+   "date": "2026-12-17",
+   "publishedAt": "2026-11-18",
+   "link": "https://basb.teletalk.com.bd/",
+   "vacancies": 4,
+   "jobs": [
+    "Secretary"
+   ],
+   "it": false,
+   "source": "Teletalk Alljobs"
+  },
+  {
+   "id": "teletalk-alljobs:b7184cda95e8",
+   "type": "circular",
+   "title": "Office of the Superintendent of Police, Lalmonirhat(SPOLALMONIRHAT)",
+   "org": "Office of the Superintendent of Police, Lalmonirhat",
+   "date": "2026-12-17",
+   "publishedAt": "2026-11-18",
+   "link": "https://splalmonirhat.teletalk.com.bd/",
+   "vacancies": 5,
+   "jobs": [
+    "Office Assistant-cum-Computer Typist",
+    "Steno Typist-cum-Computer Operator",
+    "Stenographer-cum-Computer Operator"
+   ],
+   "it": true,
+   "source": "Teletalk Alljobs"
+  },
+  {
+   "id": "teletalk-alljobs:88ecb51d88a7",
+   "type": "circular",
+   "title": "DC Office Jashore(DCJASHORE)",
+   "org": "DC Office Jashore",
+   "date": "2026-12-17",
+   "publishedAt": "2026-11-17",
+   "link": "https://dcjashore.teletalk.com.bd/",
+   "vacancies": 23,
+   "jobs": [
+    "Mutation-cum-Certificate Assistant",
+    "Credit Checking-cum-Sairat Assistant",
+    "Certificate Assistant",
+    "Office Assistant-cum-Computer Typist",
+    "Nazir-cum-Cashier"
+   ],
+   "it": true,
+   "source": "Teletalk Alljobs"
+  },
+  {
+   "id": "bb-erecruitment:a4287b1a9a70",
+   "type": "result",
+   "title": "List of primarily selected candidates for 03 different ICT Related Posts (Job ID-25122, 25124 & 25125) of BASIC Bank PLC",
+   "org": "Bangladesh Bank",
+   "date": "2026-12-17",
+   "publishedAt": "2026-11-15",
+   "link": "https://erecruitment.bb.org.bd/career/20261115_bscs_362_1794727108.pdf",
+   "vacancies": null,
+   "jobs": [],
+   "it": true,
    "source": "Bangladesh Bank e-Recruitment"
   },
   {
