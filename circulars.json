@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-19T01:47:55.952Z",
- "feedGeneratedAt": "2026-12-15T09:04:40.692Z",
+ "updatedAt": "2026-12-19T13:30:17.652Z",
+ "feedGeneratedAt": "2026-12-19T04:52:38.022Z",
  "credit": "তথ্যসূত্র: Teletalk Alljobs ও BPSC (bpsc.gov.bd) থেকে সরাসরি সংগৃহীত; Bangladesh Bank e-Recruitment-এর notice board.akibh.dev-এর public feed থেকে। আবেদনের আগে official notice-এ যাচাই করুন।",
  "verification": {
   "checked": 75,
@@ -388,19 +388,19 @@
    "source": "Teletalk Alljobs"
   },
   {
-   "id": "verified:bb-25118-viva",
+   "id": "bb-erecruitment:56bcb833b113",
    "type": "viva",
-   "title": "List of primarily selected candidates For Viva Voce & Schedule of Viva Voce for the post of Senior Officer (Inspection) (Grade-09, Job ID: 25118)",
+   "title": "List of primarily selected candidates For Viva Voce & Schedule of Viva Voce for the post of Senior Officer (Audit) (Grade- 09) (Job ID: 25118) of Agrani Bank PLC.",
    "org": "Bangladesh Bank",
    "date": "2026-12-27",
    "dateKind": "event",
+   "keepUntil": "2027-01-11",
    "publishedAt": "2026-12-17",
-   "link": "https://erecruitment.bb.org.bd/",
-   "vacancies": 15,
+   "link": "https://erecruitment.bb.org.bd/career/20261217_bscs_388_1797501383.pdf",
+   "vacancies": null,
    "jobs": [],
    "it": false,
-   "source": "Bangladesh Bank e-Recruitment",
-   "keepUntil": "2027-01-11"
+   "source": "Bangladesh Bank e-Recruitment"
   },
   {
    "id": "bb-erecruitment:904fd427f6db",
@@ -1174,6 +1174,21 @@
    "source": "Teletalk Alljobs"
   },
   {
+   "id": "bb-erecruitment:1e8158583425",
+   "type": "result",
+   "title": "List of primarily selected candidates (2nd phase) for the post of Officer (Cash) (Grade-10) (Job ID: 10222) of 6 Banks.",
+   "org": "Bangladesh Bank",
+   "date": "2026-12-17",
+   "dateKind": "published",
+   "keepUntil": "2027-01-17",
+   "publishedAt": "2026-12-17",
+   "link": "https://erecruitment.bb.org.bd/career/20261217_bscs_390_1797501947.pdf",
+   "vacancies": null,
+   "jobs": [],
+   "it": false,
+   "source": "Bangladesh Bank e-Recruitment"
+  },
+  {
    "id": "bpsc:90caef41908d",
    "type": "result",
    "title": "বাংলাদেশ সরকারী কর্ম কমিশন সচিবালয়ের ০৩ (তিন) ক্যাটাগরির পদে অপেক্ষমান তালিকা হতে সুপারিশপ্রাপ্ত প্রার্থীদের ফলাফল প্রকাশ।",
@@ -1187,6 +1202,36 @@
    "jobs": [],
    "it": false,
    "source": "BPSC"
+  },
+  {
+   "id": "bb-erecruitment:14cfd5ee2495",
+   "type": "result",
+   "title": "Primarily selected candidates for the post of Assistant Director of Bangladesh Bank. (Job ID- 302)",
+   "org": "Bangladesh Bank",
+   "date": "2026-12-15",
+   "dateKind": "published",
+   "keepUntil": "2027-01-14",
+   "publishedAt": "2026-12-15",
+   "link": "https://erecruitment.bb.org.bd/career/20261215_bb_98_1797342312.pdf",
+   "vacancies": null,
+   "jobs": [],
+   "it": false,
+   "source": "Bangladesh Bank e-Recruitment"
+  },
+  {
+   "id": "bb-erecruitment:a6e17a02d0a0",
+   "type": "circular",
+   "title": "Circular for the post of Assistant Director (Research) of Bangladesh Bank",
+   "org": "Bangladesh Bank",
+   "date": "2026-12-15",
+   "dateKind": "published",
+   "keepUntil": "2027-01-20",
+   "publishedAt": "2026-12-15",
+   "link": "https://erecruitment.bb.org.bd/career/20261215_bb_97_1797329884.pdf",
+   "vacancies": null,
+   "jobs": [],
+   "it": false,
+   "source": "Bangladesh Bank e-Recruitment"
   },
   {
    "id": "bpsc:71ebddcce2b6",
@@ -1339,36 +1384,6 @@
    "source": "Bangladesh Bank e-Recruitment"
   },
   {
-   "id": "bb-erecruitment:a4287b1a9a70",
-   "type": "result",
-   "title": "List of primarily selected candidates for 03 different ICT Related Posts (Job ID-25122, 25124 & 25125) of BASIC Bank PLC",
-   "org": "Bangladesh Bank",
-   "date": "2026-11-15",
-   "dateKind": "published",
-   "keepUntil": "2026-12-17",
-   "publishedAt": "2026-11-15",
-   "link": "https://erecruitment.bb.org.bd/career/20261115_bscs_362_1794727108.pdf",
-   "vacancies": null,
-   "jobs": [],
-   "it": true,
-   "source": "Bangladesh Bank e-Recruitment"
-  },
-  {
-   "id": "bb-erecruitment:c45e2fc47614",
-   "type": "result",
-   "title": "List of primarily selected candidate for the post of Principal Officer (Doctor) (Grade-6) (Job ID: 25121) of Janata Bank PLC.",
-   "org": "Bangladesh Bank",
-   "date": "2026-11-15",
-   "dateKind": "published",
-   "keepUntil": "2026-12-15",
-   "publishedAt": "2026-11-15",
-   "link": "https://erecruitment.bb.org.bd/career/20261115_bscs_1_1794725947.pdf",
-   "vacancies": null,
-   "jobs": [],
-   "it": false,
-   "source": "Bangladesh Bank e-Recruitment"
-  },
-  {
    "id": "bb-erecruitment:35daebc7bdf1",
    "type": "exam",
    "title": "Schedule of the MCQ test and Exam Center list for the Post of Officer (General) (Job ID: 26102) (Grade-10) of 07 Banks & 2 FIs.",
@@ -1395,21 +1410,6 @@
    "keepUntil": "2027-01-02",
    "publishedAt": "2026-12-10",
    "link": "https://erecruitment.bb.org.bd/career/20261210_bscs_384_1796880349.pdf",
-   "vacancies": null,
-   "jobs": [],
-   "it": false,
-   "source": "Bangladesh Bank e-Recruitment"
-  },
-  {
-   "id": "bb-erecruitment:f0381f0cf102",
-   "type": "viva",
-   "title": "Schedule of Viva Voce for the Post of Senior Officer (ANE/ANSE) of 02 Banks.",
-   "org": "Bangladesh Bank",
-   "date": "2026-12-15",
-   "dateKind": "event",
-   "keepUntil": "2026-12-30",
-   "publishedAt": "2026-12-06",
-   "link": "https://erecruitment.bb.org.bd/career/20261206_bscs_381_1796544469.pdf",
    "vacancies": null,
    "jobs": [],
    "it": false,
