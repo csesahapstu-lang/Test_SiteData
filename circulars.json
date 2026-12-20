@@ -1,10 +1,10 @@
 {
- "updatedAt": "2026-12-19T13:30:17.652Z",
+ "updatedAt": "2026-12-20T01:42:44.397Z",
  "feedGeneratedAt": "2026-12-19T04:52:38.022Z",
- "credit": "তথ্যসূত্র: Teletalk Alljobs ও BPSC (bpsc.gov.bd) থেকে সরাসরি সংগৃহীত; Bangladesh Bank e-Recruitment-এর notice board.akibh.dev-এর public feed থেকে। আবেদনের আগে official notice-এ যাচাই করুন।",
+ "credit": "তথ্যসূত্র: Teletalk Alljobs ও Bangladesh Bank e-Recruitment (board.akibh.dev-এর public feed থেকে সংগৃহীত), BPSC (bpsc.gov.bd থেকে সরাসরি)। আবেদনের আগে official notice-এ যাচাই করুন।",
  "verification": {
-  "checked": 75,
-  "kept": 75,
+  "checked": 77,
+  "kept": 77,
   "corrected": 0,
   "downgraded": 0,
   "dropped": 0,
@@ -13,29 +13,7 @@
  },
  "items": [
   {
-   "id": "teletalk-alljobs:ab2e5b3019f7",
-   "type": "circular",
-   "title": "Bangladesh Petroleum Corporation(BPC)",
-   "org": "Bangladesh Petroleum Corporation",
-   "date": "2026-12-19",
-   "dateKind": "deadline",
-   "keepUntil": "2026-12-19",
-   "publishedAt": "2026-11-19",
-   "link": "https://bpc.teletalk.com.bd/",
-   "vacancies": 19,
-   "jobs": [
-    "Office Assistant-cum-Computer Typist",
-    "Sub-Assistant Engineer (General Workshop)",
-    "Sub-Assistant Engineer (Planning and Development)",
-    "Junior Officer (Administration)",
-    "Assistant Programmer (IT)",
-    "Assistant Manager (Distribution and Marketing)"
-   ],
-   "it": true,
-   "source": "Teletalk Alljobs"
-  },
-  {
-   "id": "teletalk-alljobs:f179bfa299f8",
+   "id": "teletalk-alljobs:2bab81219e29",
    "type": "circular",
    "title": "Rural Development Academy, Bogura(RDA)",
    "org": "Rural Development Academy, Bogura",
@@ -53,11 +31,29 @@
     "Skilled Maintenance Worker",
     "Security Guard"
    ],
-   "it": true,
+   "it": false,
    "source": "Teletalk Alljobs"
   },
   {
-   "id": "teletalk-alljobs:e499dc0adaaf",
+   "id": "teletalk-alljobs:0d013a2fb623",
+   "type": "circular",
+   "title": "Taxes Zone-9, Dhaka (TAX9)",
+   "org": "Taxes Zone-9, Dhaka",
+   "date": "2026-12-20",
+   "dateKind": "deadline",
+   "keepUntil": "2026-12-20",
+   "publishedAt": "2026-11-30",
+   "link": "https://tax9.teletalk.com.bd/",
+   "vacancies": 11,
+   "jobs": [
+    "Office Support Staff",
+    "Head Assistant"
+   ],
+   "it": false,
+   "source": "Teletalk Alljobs"
+  },
+  {
+   "id": "teletalk-alljobs:2a6612f11a8a",
    "type": "circular",
    "title": "Office of the Commissioner of Taxes Taxes appeal Zone, Khulna(KATAX)",
    "org": "Office of the Commissioner of Taxes Taxes appeal Zone, Khulna",
@@ -78,7 +74,7 @@
    "source": "Teletalk Alljobs"
   },
   {
-   "id": "teletalk-alljobs:22e4df6a0f18",
+   "id": "teletalk-alljobs:7f239680541b",
    "type": "circular",
    "title": "Ministry of Social Welfare (MSW)",
    "org": "Ministry of Social Welfare",
@@ -100,47 +96,7 @@
    "source": "Teletalk Alljobs"
   },
   {
-   "id": "teletalk-alljobs:6bd65affb1cd",
-   "type": "circular",
-   "title": "Taxes Zone-9, Dhaka (TAX9)",
-   "org": "Taxes Zone-9, Dhaka",
-   "date": "2026-12-20",
-   "dateKind": "deadline",
-   "keepUntil": "2026-12-20",
-   "publishedAt": "2026-11-30",
-   "link": "https://tax9.teletalk.com.bd/",
-   "vacancies": 11,
-   "jobs": [
-    "Office Support Staff",
-    "Head Assistant"
-   ],
-   "it": false,
-   "source": "Teletalk Alljobs"
-  },
-  {
-   "id": "teletalk-alljobs:7ba9a368df19",
-   "type": "circular",
-   "title": "[Directorate of Inspection (Taxes), Dhaka)(DGI)",
-   "org": "[Directorate of Inspection (Taxes), Dhaka)",
-   "date": "2026-12-21",
-   "dateKind": "deadline",
-   "keepUntil": "2026-12-21",
-   "publishedAt": "2026-12-01",
-   "link": "https://dgi.teletalk.com.bd/",
-   "vacancies": 21,
-   "jobs": [
-    "Office Support Staff",
-    "Driver",
-    "Office Assistant Cum-Computer Typist",
-    "Steno Typist Cum-Computer Operator",
-    "Upper Division Assistant",
-    "Personal Assistant"
-   ],
-   "it": true,
-   "source": "Teletalk Alljobs"
-  },
-  {
-   "id": "teletalk-alljobs:29ed44c47584",
+   "id": "teletalk-alljobs:7ebfc7a08c39",
    "type": "circular",
    "title": "Taxes Zone-24, Dhaka(TAX24)",
    "org": "Taxes Zone-24, Dhaka",
@@ -162,7 +118,29 @@
    "source": "Teletalk Alljobs"
   },
   {
-   "id": "teletalk-alljobs:4279920023ec",
+   "id": "teletalk-alljobs:e97e9042c74d",
+   "type": "circular",
+   "title": "[Directorate of Inspection (Taxes), Dhaka)(DGI)",
+   "org": "[Directorate of Inspection (Taxes), Dhaka)",
+   "date": "2026-12-21",
+   "dateKind": "deadline",
+   "keepUntil": "2026-12-21",
+   "publishedAt": "2026-12-01",
+   "link": "https://dgi.teletalk.com.bd/",
+   "vacancies": 21,
+   "jobs": [
+    "Office Support Staff",
+    "Driver",
+    "Office Assistant Cum-Computer Typist",
+    "Steno Typist Cum-Computer Operator",
+    "Upper Division Assistant",
+    "Personal Assistant"
+   ],
+   "it": true,
+   "source": "Teletalk Alljobs"
+  },
+  {
+   "id": "teletalk-alljobs:a5d0a4e818e7",
    "type": "circular",
    "title": "Taxes Zone-10,Dhaka (TAX10)",
    "org": "Taxes Zone-10,Dhaka",
@@ -184,7 +162,7 @@
    "source": "Teletalk Alljobs"
   },
   {
-   "id": "teletalk-alljobs:76dc9f6ff3ff",
+   "id": "teletalk-alljobs:0f5c03aac5d1",
    "type": "circular",
    "title": "DC Office Rangamati (DCRANGAMATI)",
    "org": "DC Office Rangamati",
@@ -201,7 +179,7 @@
    "source": "Teletalk Alljobs"
   },
   {
-   "id": "teletalk-alljobs:642e5a540ea7",
+   "id": "teletalk-alljobs:0623c92b4a0a",
    "type": "circular",
    "title": "Bangladesh Competition Commission(CCB)",
    "org": "Bangladesh Competition Commission",
@@ -219,7 +197,7 @@
    "source": "Teletalk Alljobs"
   },
   {
-   "id": "teletalk-alljobs:3ffab34c43ac",
+   "id": "teletalk-alljobs:1c2fb03479db",
    "type": "circular",
    "title": "Taxes Zone Sylhet(SYLTAX)",
    "org": "Taxes Zone Sylhet",
@@ -241,7 +219,7 @@
    "source": "Teletalk Alljobs"
   },
   {
-   "id": "teletalk-alljobs:bb67e61a3eba",
+   "id": "teletalk-alljobs:8fc873772d56",
    "type": "circular",
    "title": "Prime Minister's Office(NDR)",
    "org": "Prime Minister's Office",
@@ -263,7 +241,7 @@
    "source": "Teletalk Alljobs"
   },
   {
-   "id": "teletalk-alljobs:a0ffe42a2f23",
+   "id": "teletalk-alljobs:2b6c9c9eeb67",
    "type": "circular",
    "title": "Taxes Zone-23, Dhaka(TAX23)",
    "org": "Taxes Zone-23, Dhaka",
@@ -285,7 +263,7 @@
    "source": "Teletalk Alljobs"
   },
   {
-   "id": "teletalk-alljobs:b1dcd540d371",
+   "id": "teletalk-alljobs:740147420fb2",
    "type": "circular",
    "title": "Bangladesh Institute of Administration and Management Foundation(BIAM)",
    "org": "Bangladesh Institute of Administration and Management Foundation",
@@ -297,7 +275,7 @@
    "vacancies": 66,
    "jobs": [
     "Primary School: Assistant Teacher (English)",
-    "Secondary School: Assistant Teacher Science (Physics)",
+    "Secondary School: Assistant Teacher  Science (Physics)",
     "Primary School: Assistant Teacher (Arts and Crafts)",
     "Office Assistant-cum-Computer Operator",
     "Primary School: Assistant Teacher (Science)",
@@ -307,7 +285,7 @@
    "source": "Teletalk Alljobs"
   },
   {
-   "id": "teletalk-alljobs:08e66f0c13fe",
+   "id": "teletalk-alljobs:0ce05fc21bca",
    "type": "circular",
    "title": "Bangladesh Inland Water Transport Corporation BIWTC",
    "org": "Bangladesh Inland Water Transport Corporation BIWTC",
@@ -327,7 +305,7 @@
    "source": "Teletalk Alljobs"
   },
   {
-   "id": "teletalk-alljobs:8b1dbc0a95c5",
+   "id": "teletalk-alljobs:7ef977b70124",
    "type": "circular",
    "title": "Office of the Divisional Commissioner, Barishal (DIVCOMBSL)",
    "org": "Office of the Divisional Commissioner, Barishal",
@@ -347,7 +325,7 @@
    "source": "Teletalk Alljobs"
   },
   {
-   "id": "teletalk-alljobs:96bfc6350a89",
+   "id": "teletalk-alljobs:cf34cd8b9f0c",
    "type": "circular",
    "title": "Bangladesh Export Processing Zones Authority(BEPZA)",
    "org": "Bangladesh Export Processing Zones Authority",
@@ -366,7 +344,7 @@
    "source": "Teletalk Alljobs"
   },
   {
-   "id": "teletalk-alljobs:b6a38f1ff4ce",
+   "id": "teletalk-alljobs:b206a3c65750",
    "type": "circular",
    "title": "Civil Surgeon Office, Sylhet (CSSYLHET)",
    "org": "Civil Surgeon Office, Sylhet",
@@ -384,7 +362,7 @@
     "Entomological Technician",
     "Cold Chain Technician"
    ],
-   "it": true,
+   "it": false,
    "source": "Teletalk Alljobs"
   },
   {
@@ -418,7 +396,7 @@
    "source": "Bangladesh Bank e-Recruitment"
   },
   {
-   "id": "teletalk-alljobs:58d97c8ca5bf",
+   "id": "teletalk-alljobs:d149e7f7c54f",
    "type": "circular",
    "title": "Customs, Excise & VAT Commissionerate, Sylhet(SYLVAT)",
    "org": "Customs, Excise & VAT Commissionerate, Sylhet",
@@ -436,7 +414,7 @@
    "source": "Teletalk Alljobs"
   },
   {
-   "id": "teletalk-alljobs:f23dbb419e82",
+   "id": "teletalk-alljobs:8c5caa3dde9f",
    "type": "circular",
    "title": "Tax Zone-8 (TAX8)",
    "org": "Tax Zone-8",
@@ -458,7 +436,7 @@
    "source": "Teletalk Alljobs"
   },
   {
-   "id": "teletalk-alljobs:e47bc824194c",
+   "id": "teletalk-alljobs:3f206b010762",
    "type": "circular",
    "title": "Office of the Postmaster General, Central Circle(PMGCC)",
    "org": "Office of the Postmaster General, Central Circle",
@@ -476,55 +454,32 @@
     "Security Guard (Kishoreganj Dvn)",
     "Security Guard (Tangail Dvn)"
    ],
-   "it": true,
+   "it": false,
    "source": "Teletalk Alljobs"
   },
   {
-   "id": "teletalk-alljobs:ffbb52ed7f9f",
+   "id": "teletalk-alljobs:86280eb7ad70",
    "type": "circular",
-   "title": "Civil Surgeon Office, Jashore(CSJASHORE)",
-   "org": "Civil Surgeon Office, Jashore",
+   "title": "Directorate of Madrasha Education(DME)",
+   "org": "Directorate of Madrasha Education",
    "date": "2026-12-31",
    "dateKind": "deadline",
    "keepUntil": "2026-12-31",
-   "publishedAt": "2026-12-17",
-   "link": "https://csjashore.teletalk.com.bd/",
-   "vacancies": 199,
+   "publishedAt": "2026-12-10",
+   "link": "https://dme.teletalk.com.bd/dme_2026/",
+   "vacancies": 6,
    "jobs": [
+    "Office Support Staff",
     "Driver",
-    "Health Assistant",
-    "Store Keeper",
-    "Office Assistant-cum-Computer Typist",
-    "Cold Chain Technician",
-    "Entomology Technician"
+    "Computer Operator Cum Lab Assistant",
+    "Upper Division Assistant",
+    "Administrative Officer"
    ],
    "it": true,
    "source": "Teletalk Alljobs"
   },
   {
-   "id": "teletalk-alljobs:87302d28706d",
-   "type": "circular",
-   "title": "Bangladesh Bureau of Statistics(BBS)",
-   "org": "Bangladesh Bureau of Statistics",
-   "date": "2026-12-31",
-   "dateKind": "deadline",
-   "keepUntil": "2026-12-31",
-   "publishedAt": "2026-12-17",
-   "link": "https://bbs.teletalk.com.bd/",
-   "vacancies": 196,
-   "jobs": [
-    "Office Sohayok",
-    "Chainman",
-    "Machineman-cum-Cleaner",
-    "Driver",
-    "Office Assistant-cum-Computer Typist",
-    "Computer Typist"
-   ],
-   "it": true,
-   "source": "Teletalk Alljobs"
-  },
-  {
-   "id": "teletalk-alljobs:b29bfad83f84",
+   "id": "teletalk-alljobs:aee6e774a0d7",
    "type": "circular",
    "title": "Health Engineering Department (HED)",
    "org": "Health Engineering Department",
@@ -546,28 +501,7 @@
    "source": "Teletalk Alljobs"
   },
   {
-   "id": "teletalk-alljobs:23a30ad1fedc",
-   "type": "circular",
-   "title": "Directorate of Madrasha Education(DME)",
-   "org": "Directorate of Madrasha Education",
-   "date": "2026-12-31",
-   "dateKind": "deadline",
-   "keepUntil": "2026-12-31",
-   "publishedAt": "2026-12-10",
-   "link": "https://dme.teletalk.com.bd/dme_2026/",
-   "vacancies": 6,
-   "jobs": [
-    "Office Support Staff",
-    "Driver",
-    "Computer Operator Cum Lab Assistant",
-    "Upper Division Assistant",
-    "Administrative Officer"
-   ],
-   "it": true,
-   "source": "Teletalk Alljobs"
-  },
-  {
-   "id": "teletalk-alljobs:1195a9296791",
+   "id": "teletalk-alljobs:451e84bd3aca",
    "type": "circular",
    "title": "Anti-Corruption Commission(ACC)",
    "org": "Anti-Corruption Commission",
@@ -589,7 +523,7 @@
    "source": "Teletalk Alljobs"
   },
   {
-   "id": "teletalk-alljobs:0b82357a0752",
+   "id": "teletalk-alljobs:229076115ea6",
    "type": "circular",
    "title": "DC Office Rajshahi (DCRAJSHAHI)",
    "org": "DC Office Rajshahi",
@@ -608,7 +542,7 @@
    "source": "Teletalk Alljobs"
   },
   {
-   "id": "teletalk-alljobs:34b44444c3b1",
+   "id": "teletalk-alljobs:e800884a09a5",
    "type": "circular",
    "title": "DC Office Jashore(DCJASHORE)",
    "org": "DC Office Jashore",
@@ -626,7 +560,7 @@
    "source": "Teletalk Alljobs"
   },
   {
-   "id": "teletalk-alljobs:63f78bbd2a1f",
+   "id": "teletalk-alljobs:094f79fe5e67",
    "type": "circular",
    "title": "DC Office khagrachhari ( DCKC )",
    "org": "DC Office khagrachhari ( DCKC )",
@@ -643,7 +577,7 @@
    "source": "Teletalk Alljobs"
   },
   {
-   "id": "teletalk-alljobs:75736ca251b8",
+   "id": "teletalk-alljobs:8e723fecc0a2",
    "type": "circular",
    "title": "DC Office Shariatpur(DCSHARIATPUR)",
    "org": "DC Office Shariatpur",
@@ -665,7 +599,7 @@
    "source": "Teletalk Alljobs"
   },
   {
-   "id": "teletalk-alljobs:0476e24fb8c9",
+   "id": "teletalk-alljobs:fed654f2dc4f",
    "type": "circular",
    "title": "Sadharan Bima Corporation(SBC)",
    "org": "Sadharan Bima Corporation",
@@ -684,7 +618,7 @@
    "source": "Teletalk Alljobs"
   },
   {
-   "id": "teletalk-alljobs:d49640c991a9",
+   "id": "teletalk-alljobs:5acdedd5d5ea",
    "type": "circular",
    "title": "Bangladesh Competition Commission(CCB)",
    "org": "Bangladesh Competition Commission",
@@ -702,29 +636,7 @@
    "source": "Teletalk Alljobs"
   },
   {
-   "id": "teletalk-alljobs:f179dc24274b",
-   "type": "circular",
-   "title": "Geological Survey of Bangladesh (GSB)",
-   "org": "Geological Survey of Bangladesh",
-   "date": "2027-01-06",
-   "dateKind": "deadline",
-   "keepUntil": "2027-01-06",
-   "publishedAt": "2026-12-17",
-   "link": "https://gsb.teletalk.com.bd/",
-   "vacancies": 35,
-   "jobs": [
-    "Cleaner",
-    "Mali",
-    "Khalasi",
-    "Security Guard",
-    "Office Support Staff",
-    "Greaser"
-   ],
-   "it": true,
-   "source": "Teletalk Alljobs"
-  },
-  {
-   "id": "teletalk-alljobs:26f028cd5a52",
+   "id": "teletalk-alljobs:2fe4cab2acea",
    "type": "circular",
    "title": "Office of the Commandant (Additional DIG) RRF,RANGPUR(RRFRANG)",
    "org": "Office of the Commandant (Additional DIG) RRF,RANGPUR",
@@ -742,7 +654,7 @@
    "source": "Teletalk Alljobs"
   },
   {
-   "id": "teletalk-alljobs:a2189b36337c",
+   "id": "teletalk-alljobs:444a8b70b6e6",
    "type": "circular",
    "title": "Bangladesh Army ,Controller of Civilian Personnel(BACCP)",
    "org": "Bangladesh Army ,Controller of Civilian Personnel",
@@ -759,24 +671,7 @@
    "source": "Teletalk Alljobs"
   },
   {
-   "id": "teletalk-alljobs:367b0ba2a01e",
-   "type": "circular",
-   "title": "Office of the Range Deputy Inspector General (DIG) , Chattogram(DIGCTG)",
-   "org": "Office of the Range Deputy Inspector General (DIG) , Chattogram",
-   "date": "2027-01-08",
-   "dateKind": "deadline",
-   "keepUntil": "2027-01-08",
-   "publishedAt": "2026-12-09",
-   "link": "https://digctg.teletalk.com.bd/",
-   "vacancies": 4,
-   "jobs": [
-    "Office Assistant Cum Computer Typist"
-   ],
-   "it": true,
-   "source": "Teletalk Alljobs"
-  },
-  {
-   "id": "teletalk-alljobs:edc50e2ab40f",
+   "id": "teletalk-alljobs:6ee64ce6e085",
    "type": "circular",
    "title": "Narail Distric (DCNARAIL)",
    "org": "Narail Distric",
@@ -797,25 +692,24 @@
    "source": "Teletalk Alljobs"
   },
   {
-   "id": "teletalk-alljobs:0a2838e6133a",
+   "id": "teletalk-alljobs:6f3f73697a80",
    "type": "circular",
-   "title": "Ministry of Religious Affairs (MORA)",
-   "org": "Ministry of Religious Affairs",
-   "date": "2027-01-10",
+   "title": "Office of the Range Deputy Inspector General (DIG) , Chattogram(DIGCTG)",
+   "org": "Office of the Range Deputy Inspector General (DIG) , Chattogram",
+   "date": "2027-01-08",
    "dateKind": "deadline",
-   "keepUntil": "2027-01-10",
-   "publishedAt": "2026-12-20",
-   "link": "https://mora.teletalk.com.bd/",
-   "vacancies": 10,
+   "keepUntil": "2027-01-08",
+   "publishedAt": "2026-12-09",
+   "link": "https://digctg.teletalk.com.bd/",
+   "vacancies": 4,
    "jobs": [
-    "Office Assistant",
-    "Office Assistant-cum-Computer Typist"
+    "Office Assistant Cum Computer Typist"
    ],
    "it": true,
    "source": "Teletalk Alljobs"
   },
   {
-   "id": "teletalk-alljobs:40371b2643ce",
+   "id": "teletalk-alljobs:e726b1bb4ad8",
    "type": "circular",
    "title": "District Council, Kushtia(DCKUSHTIA)",
    "org": "District Council, Kushtia",
@@ -836,7 +730,7 @@
    "source": "Teletalk Alljobs"
   },
   {
-   "id": "teletalk-alljobs:7b9ed8315641",
+   "id": "teletalk-alljobs:6a606e4d8245",
    "type": "circular",
    "title": "Bangladesh Rice Research Institute (BRRI)",
    "org": "Bangladesh Rice Research Institute",
@@ -854,7 +748,7 @@
     "Workshop Attendant",
     "Laboratory Attendant"
    ],
-   "it": true,
+   "it": false,
    "source": "Teletalk Alljobs"
   },
   {
@@ -890,24 +784,7 @@
    "source": "BPSC"
   },
   {
-   "id": "teletalk-alljobs:da1b43c38df2",
-   "type": "circular",
-   "title": "Ministry Of Land( MINLANDIR)",
-   "org": "Ministry Of Land( MINLANDIR)",
-   "date": "2027-01-12",
-   "dateKind": "deadline",
-   "keepUntil": "2027-01-12",
-   "publishedAt": "2026-12-13",
-   "link": "https://minlandir.teletalk.com.bd/",
-   "vacancies": 302,
-   "jobs": [
-    "Surveyor"
-   ],
-   "it": false,
-   "source": "Teletalk Alljobs"
-  },
-  {
-   "id": "teletalk-alljobs:435122f65e66",
+   "id": "teletalk-alljobs:6ff4bb4f1a26",
    "type": "circular",
    "title": "Department of Public Health Engineering (DPHE)",
    "org": "Department of Public Health Engineering",
@@ -924,7 +801,24 @@
    "source": "Teletalk Alljobs"
   },
   {
-   "id": "teletalk-alljobs:88263a6659b3",
+   "id": "teletalk-alljobs:9fa6d06390bd",
+   "type": "circular",
+   "title": "Ministry Of Land( MINLANDIR)",
+   "org": "Ministry Of Land( MINLANDIR)",
+   "date": "2027-01-12",
+   "dateKind": "deadline",
+   "keepUntil": "2027-01-12",
+   "publishedAt": "2026-12-13",
+   "link": "https://minlandir.teletalk.com.bd/",
+   "vacancies": 302,
+   "jobs": [
+    "Surveyor"
+   ],
+   "it": false,
+   "source": "Teletalk Alljobs"
+  },
+  {
+   "id": "teletalk-alljobs:4c16df2821c9",
    "type": "circular",
    "title": "RPCL-NORINCO INTL POWER LIMITED (RNPL)",
    "org": "RPCL-NORINCO INTL POWER LIMITED",
@@ -946,25 +840,7 @@
    "source": "Teletalk Alljobs"
   },
   {
-   "id": "teletalk-alljobs:ef19712f64a8",
-   "type": "circular",
-   "title": "Anti-Corruption Commission(ACC)",
-   "org": "Anti-Corruption Commission",
-   "date": "2027-01-14",
-   "dateKind": "deadline",
-   "keepUntil": "2027-01-14",
-   "publishedAt": "2026-12-21",
-   "link": "https://acc.teletalk.com.bd/acc_2026/",
-   "vacancies": 40,
-   "jobs": [
-    "Office Support Staff",
-    "Constable"
-   ],
-   "it": false,
-   "source": "Teletalk Alljobs"
-  },
-  {
-   "id": "teletalk-alljobs:cccf714f9d16",
+   "id": "teletalk-alljobs:2725e1b98096",
    "type": "circular",
    "title": "Local Government Engineering Department (LGED)",
    "org": "Local Government Engineering Department",
@@ -983,7 +859,25 @@
    "source": "Teletalk Alljobs"
   },
   {
-   "id": "teletalk-alljobs:c13d1a365c8b",
+   "id": "teletalk-alljobs:47ea41684e8c",
+   "type": "circular",
+   "title": "Deputy Commissioner Office, Noakhali (DCNOAKHALI)",
+   "org": "Deputy Commissioner Office, Noakhali",
+   "date": "2027-01-14",
+   "dateKind": "deadline",
+   "keepUntil": "2027-01-14",
+   "publishedAt": "2026-12-15",
+   "link": "https://dcnoakhali.teletalk.com.bd/",
+   "vacancies": 5,
+   "jobs": [
+    "Office Assistant- Cum- Computer Typist",
+    "Computer Operator"
+   ],
+   "it": true,
+   "source": "Teletalk Alljobs"
+  },
+  {
+   "id": "teletalk-alljobs:629fd697511d",
    "type": "circular",
    "title": "Eastern Refinery Limited(ERLB)",
    "org": "Eastern Refinery Limited",
@@ -1005,7 +899,7 @@
    "source": "Teletalk Alljobs"
   },
   {
-   "id": "teletalk-alljobs:4837e2c66e44",
+   "id": "teletalk-alljobs:e31c11f30293",
    "type": "circular",
    "title": "Bangladesh Industrial Technical Assistance Center (BITAC)",
    "org": "Bangladesh Industrial Technical Assistance Center",
@@ -1023,29 +917,28 @@
     "Junior Technician (Automobile)",
     "Junior Technician (Wood Working)"
    ],
-   "it": true,
+   "it": false,
    "source": "Teletalk Alljobs"
   },
   {
-   "id": "teletalk-alljobs:e40fe9a143f3",
+   "id": "teletalk-alljobs:f12e8963a13b",
    "type": "circular",
-   "title": "Deputy Commissioner Office, Noakhali (DCNOAKHALI)",
-   "org": "Deputy Commissioner Office, Noakhali",
-   "date": "2027-01-14",
+   "title": "DC Office Chandpur ( DCCHANDPUR )",
+   "org": "DC Office Chandpur ( DCCHANDPUR )",
+   "date": "2027-01-15",
    "dateKind": "deadline",
-   "keepUntil": "2027-01-14",
-   "publishedAt": "2026-12-15",
-   "link": "https://dcnoakhali.teletalk.com.bd/",
-   "vacancies": 5,
+   "keepUntil": "2027-01-15",
+   "publishedAt": "2026-12-17",
+   "link": "https://dcchandpur.teletalk.com.bd/",
+   "vacancies": 4,
    "jobs": [
-    "Office Assistant- Cum- Computer Typist",
-    "Computer Operator"
+    "Office Assistant Cum Computer Typist"
    ],
    "it": true,
    "source": "Teletalk Alljobs"
   },
   {
-   "id": "teletalk-alljobs:c302be5a2f73",
+   "id": "teletalk-alljobs:f505746b06cd",
    "type": "circular",
    "title": "Titas Gas Transmission & Distribution PLC( TGTDPLC)",
    "org": "Titas Gas Transmission & Distribution PLC( TGTDPLC)",
@@ -1065,24 +958,24 @@
    "source": "Teletalk Alljobs"
   },
   {
-   "id": "teletalk-alljobs:8d5fdb4ad9ff",
+   "id": "teletalk-alljobs:3a35e544cc41",
    "type": "circular",
-   "title": "DC Office Chandpur ( DCCHANDPUR )",
-   "org": "DC Office Chandpur ( DCCHANDPUR )",
-   "date": "2027-01-15",
+   "title": "DC Office Lakshmipur (DCLAKSHMIPUR)",
+   "org": "DC Office Lakshmipur",
+   "date": "2027-01-16",
    "dateKind": "deadline",
-   "keepUntil": "2027-01-15",
+   "keepUntil": "2027-01-16",
    "publishedAt": "2026-12-17",
-   "link": "https://dcchandpur.teletalk.com.bd/",
-   "vacancies": 4,
+   "link": "https://dclakshmipur.teletalk.com.bd/",
+   "vacancies": 6,
    "jobs": [
-    "Office Assistant Cum Computer Typist"
+    "Union Parishad Administrative Officer"
    ],
-   "it": true,
+   "it": false,
    "source": "Teletalk Alljobs"
   },
   {
-   "id": "teletalk-alljobs:3e3b3b9414f4",
+   "id": "teletalk-alljobs:d8e6e7dbe0ca",
    "type": "circular",
    "title": "Office of the Superintendent of Police, Manikganj(SPMANIKGONJ)",
    "org": "Office of the Superintendent of Police, Manikganj",
@@ -1100,24 +993,7 @@
    "source": "Teletalk Alljobs"
   },
   {
-   "id": "teletalk-alljobs:7ac52874dc07",
-   "type": "circular",
-   "title": "DC Office Lakshmipur (DCLAKSHMIPUR)",
-   "org": "DC Office Lakshmipur",
-   "date": "2027-01-16",
-   "dateKind": "deadline",
-   "keepUntil": "2027-01-16",
-   "publishedAt": "2026-12-17",
-   "link": "https://dclakshmipur.teletalk.com.bd/",
-   "vacancies": 6,
-   "jobs": [
-    "Union Parishad Administrative Officer"
-   ],
-   "it": false,
-   "source": "Teletalk Alljobs"
-  },
-  {
-   "id": "teletalk-alljobs:1eb029497398",
+   "id": "teletalk-alljobs:e49146c29c25",
    "type": "circular",
    "title": "Feni Distric (DCFENI)",
    "org": "Feni Distric",
@@ -1135,11 +1011,11 @@
     "Credit Checking-cum Sairat Assistant",
     "Nazir Cum-Cashier"
    ],
-   "it": true,
+   "it": false,
    "source": "Teletalk Alljobs"
   },
   {
-   "id": "teletalk-alljobs:7a9c4389cab8",
+   "id": "teletalk-alljobs:e693cd058f18",
    "type": "circular",
    "title": "Office of the Superintendent of Police Bandarban Hill District(SPBANDARBAN)",
    "org": "Office of the Superintendent of Police Bandarban Hill District",
@@ -1157,7 +1033,7 @@
    "source": "Teletalk Alljobs"
   },
   {
-   "id": "teletalk-alljobs:2fc7202b8162",
+   "id": "teletalk-alljobs:222c037847f6",
    "type": "circular",
    "title": "Office of the Range Deputy Inspector General (DIG) KESHABPUR, RAJSHAHI(DIGRAJ)",
    "org": "Office of the Range Deputy Inspector General (DIG) KESHABPUR, RAJSHAHI",
@@ -1384,6 +1260,28 @@
    "source": "Bangladesh Bank e-Recruitment"
   },
   {
+   "id": "teletalk-alljobs:3b307189c4d9",
+   "type": "circular",
+   "title": "Bangladesh Petroleum Corporation(BPC)",
+   "org": "Bangladesh Petroleum Corporation",
+   "date": "2026-12-19",
+   "dateKind": "deadline",
+   "keepUntil": "2026-12-19",
+   "publishedAt": "2026-11-19",
+   "link": "https://bpc.teletalk.com.bd/",
+   "vacancies": 19,
+   "jobs": [
+    "Office Assistant-cum-Computer Typist",
+    "Sub-Assistant Engineer (General Workshop)",
+    "Sub-Assistant Engineer (Planning and Development)",
+    "Junior Officer (Administration)",
+    "Assistant Programmer (IT)",
+    "Assistant Manager (Distribution and Marketing)"
+   ],
+   "it": true,
+   "source": "Teletalk Alljobs"
+  },
+  {
    "id": "bb-erecruitment:35daebc7bdf1",
    "type": "exam",
    "title": "Schedule of the MCQ test and Exam Center list for the Post of Officer (General) (Job ID: 26102) (Grade-10) of 07 Banks & 2 FIs.",
@@ -1414,6 +1312,142 @@
    "jobs": [],
    "it": false,
    "source": "Bangladesh Bank e-Recruitment"
+  },
+  {
+   "id": "teletalk-alljobs:0a2cc5a329c8",
+   "type": "circular",
+   "title": "Divisional Commissioner's Office, Khulna(DCK)",
+   "org": "Divisional Commissioner's Office, Khulna",
+   "date": "2026-12-17",
+   "dateKind": "deadline",
+   "keepUntil": "2026-12-17",
+   "publishedAt": "2026-11-19",
+   "link": "https://divcomkhul.teletalk.com.bd/",
+   "vacancies": 8,
+   "jobs": [
+    "Gardener",
+    "Office Assistant-cum-Computer Typist"
+   ],
+   "it": true,
+   "source": "Teletalk Alljobs"
+  },
+  {
+   "id": "teletalk-alljobs:05d2a40a90b0",
+   "type": "circular",
+   "title": "Bangladesh Armed Services Board(BASB)",
+   "org": "Bangladesh Armed Services Board",
+   "date": "2026-12-17",
+   "dateKind": "deadline",
+   "keepUntil": "2026-12-17",
+   "publishedAt": "2026-11-18",
+   "link": "https://basb.teletalk.com.bd/",
+   "vacancies": 4,
+   "jobs": [
+    "Secretary"
+   ],
+   "it": false,
+   "source": "Teletalk Alljobs"
+  },
+  {
+   "id": "teletalk-alljobs:b7184cda95e8",
+   "type": "circular",
+   "title": "Office of the Superintendent of Police, Lalmonirhat(SPOLALMONIRHAT)",
+   "org": "Office of the Superintendent of Police, Lalmonirhat",
+   "date": "2026-12-17",
+   "dateKind": "deadline",
+   "keepUntil": "2026-12-17",
+   "publishedAt": "2026-11-18",
+   "link": "https://splalmonirhat.teletalk.com.bd/",
+   "vacancies": 5,
+   "jobs": [
+    "Office Assistant-cum-Computer Typist",
+    "Steno Typist-cum-Computer Operator",
+    "Stenographer-cum-Computer Operator"
+   ],
+   "it": true,
+   "source": "Teletalk Alljobs"
+  },
+  {
+   "id": "teletalk-alljobs:88ecb51d88a7",
+   "type": "circular",
+   "title": "DC Office Jashore(DCJASHORE)",
+   "org": "DC Office Jashore",
+   "date": "2026-12-17",
+   "dateKind": "deadline",
+   "keepUntil": "2026-12-17",
+   "publishedAt": "2026-11-17",
+   "link": "https://dcjashore.teletalk.com.bd/",
+   "vacancies": 23,
+   "jobs": [
+    "Mutation-cum-Certificate Assistant",
+    "Credit Checking-cum-Sairat Assistant",
+    "Certificate Assistant",
+    "Office Assistant-cum-Computer Typist",
+    "Nazir-cum-Cashier"
+   ],
+   "it": true,
+   "source": "Teletalk Alljobs"
+  },
+  {
+   "id": "teletalk-alljobs:6df8dcebbf08",
+   "type": "circular",
+   "title": "DC Office Chattogram(DCCTG)",
+   "org": "DC Office Chattogram",
+   "date": "2026-12-15",
+   "dateKind": "deadline",
+   "keepUntil": "2026-12-15",
+   "publishedAt": "2026-12-01",
+   "link": "https://dcctg.teletalk.com.bd/",
+   "vacancies": 74,
+   "jobs": [
+    "Tracer",
+    "Credit Checking Cum Sairat Assistant",
+    "Certificate Assistant",
+    "Certificate Peshkar",
+    "Mutation Cum Certificate Assistant",
+    "Nazir Cum Cashier"
+   ],
+   "it": false,
+   "source": "Teletalk Alljobs"
+  },
+  {
+   "id": "teletalk-alljobs:80f2bf943243",
+   "type": "circular",
+   "title": "DC Office Sirajganj (DCSIRAJGANJ)",
+   "org": "DC Office Sirajganj",
+   "date": "2026-12-15",
+   "dateKind": "deadline",
+   "keepUntil": "2026-12-15",
+   "publishedAt": "2026-11-25",
+   "link": "https://dcsirajganj.teletalk.com.bd/",
+   "vacancies": 43,
+   "jobs": [
+    "Cleaner",
+    "Bearer",
+    "Security Guard",
+    "Office Support Staff",
+    "Accounts Assistant",
+    "Office Assistant-Cum-Computer Typist"
+   ],
+   "it": true,
+   "source": "Teletalk Alljobs"
+  },
+  {
+   "id": "teletalk-alljobs:c3627e01d0b9",
+   "type": "circular",
+   "title": "Dhaka South City Corporation (DSCC)",
+   "org": "Dhaka South City Corporation",
+   "date": "2026-12-15",
+   "dateKind": "deadline",
+   "keepUntil": "2026-12-15",
+   "publishedAt": "2026-11-24",
+   "link": "https://dscc.teletalk.com.bd/dscc_2024_2026/",
+   "vacancies": 6,
+   "jobs": [
+    "Registration Assistant (Birth-Death Registration)"
+   ],
+   "it": false,
+   "source": "Teletalk Alljobs"
   }
  ]
 }
