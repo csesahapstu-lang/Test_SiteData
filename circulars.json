@@ -1,10 +1,10 @@
 {
- "updatedAt": "2026-12-20T13:42:18.936Z",
+ "updatedAt": "2026-12-21T02:12:25.228Z",
  "feedGeneratedAt": "2026-12-19T04:52:38.022Z",
  "credit": "তথ্যসূত্র: Teletalk Alljobs ও BPSC (bpsc.gov.bd) থেকে সরাসরি সংগৃহীত; Bangladesh Bank e-Recruitment-এর notice board.akibh.dev-এর public feed থেকে। আবেদনের আগে official notice-এ যাচাই করুন।",
  "verification": {
-  "checked": 81,
-  "kept": 81,
+  "checked": 78,
+  "kept": 78,
   "corrected": 0,
   "downgraded": 0,
   "dropped": 0,
@@ -12,89 +12,6 @@
   "warnings": []
  },
  "items": [
-  {
-   "id": "teletalk-alljobs:f179bfa299f8",
-   "type": "circular",
-   "title": "Rural Development Academy, Bogura(RDA)",
-   "org": "Rural Development Academy, Bogura",
-   "date": "2026-12-20",
-   "dateKind": "deadline",
-   "keepUntil": "2026-12-20",
-   "publishedAt": "2026-12-01",
-   "link": "https://rda.teletalk.com.bd/",
-   "vacancies": 16,
-   "jobs": [
-    "Gate Man",
-    "Classroom Attendant",
-    "Office Assistant",
-    "Watchman-cum-Cook",
-    "Skilled Maintenance Worker",
-    "Security Guard"
-   ],
-   "it": true,
-   "source": "Teletalk Alljobs"
-  },
-  {
-   "id": "teletalk-alljobs:e499dc0adaaf",
-   "type": "circular",
-   "title": "Office of the Commissioner of Taxes Taxes appeal Zone, Khulna(KATAX)",
-   "org": "Office of the Commissioner of Taxes Taxes appeal Zone, Khulna",
-   "date": "2026-12-20",
-   "dateKind": "deadline",
-   "keepUntil": "2026-12-20",
-   "publishedAt": "2026-11-30",
-   "link": "https://katax.teletalk.com.bd/",
-   "vacancies": 10,
-   "jobs": [
-    "Office Support Staff",
-    "Office Assistant-cum-Computer Typist",
-    "Driver",
-    "Steno-Typist-cum-Computer Operator",
-    "Upper Division Assistant"
-   ],
-   "it": true,
-   "source": "Teletalk Alljobs"
-  },
-  {
-   "id": "teletalk-alljobs:22e4df6a0f18",
-   "type": "circular",
-   "title": "Ministry of Social Welfare (MSW)",
-   "org": "Ministry of Social Welfare",
-   "date": "2026-12-20",
-   "dateKind": "deadline",
-   "keepUntil": "2026-12-20",
-   "publishedAt": "2026-11-30",
-   "link": "https://msw.teletalk.com.bd/",
-   "vacancies": 33,
-   "jobs": [
-    "Office Support Staff",
-    "Data Entry/Control Operator",
-    "Office Assistant-cum-Computer Typist (Reserved for Accounts Section)",
-    "Office Assistant-cum-Computer Typist",
-    "Cashier",
-    "Computer Operator"
-   ],
-   "it": true,
-   "source": "Teletalk Alljobs"
-  },
-  {
-   "id": "teletalk-alljobs:6bd65affb1cd",
-   "type": "circular",
-   "title": "Taxes Zone-9, Dhaka (TAX9)",
-   "org": "Taxes Zone-9, Dhaka",
-   "date": "2026-12-20",
-   "dateKind": "deadline",
-   "keepUntil": "2026-12-20",
-   "publishedAt": "2026-11-30",
-   "link": "https://tax9.teletalk.com.bd/",
-   "vacancies": 11,
-   "jobs": [
-    "Office Support Staff",
-    "Head Assistant"
-   ],
-   "it": false,
-   "source": "Teletalk Alljobs"
-  },
   {
    "id": "teletalk-alljobs:7ba9a368df19",
    "type": "circular",
@@ -1213,6 +1130,21 @@
    "source": "Teletalk Alljobs"
   },
   {
+   "id": "bpsc:415fc87d5b05",
+   "type": "exam",
+   "title": "নন-ক্যাডার নিয়োগ বিজ্ঞপ্তি নম্বর ১২৪-১৫৬-সমন্বিত",
+   "org": "Bangladesh Public Service Commission",
+   "date": "2026-12-20",
+   "dateKind": "published",
+   "keepUntil": "2027-01-03",
+   "publishedAt": "2026-12-20",
+   "link": "https://bpsc.gov.bd/pages/notices/নন-ক্যাডার-নিয়োগ-বিজ্ঞপ্তি-নম্বর-১২৪-১৫৬-সমন্বিত-y4ki9h-6b27dce6d48bc817599afff2",
+   "vacancies": null,
+   "jobs": [],
+   "it": false,
+   "source": "BPSC"
+  },
+  {
    "id": "bpsc:fb874f3e6562",
    "type": "exam",
    "title": "নন-ক্যাডার নিয়োগ বিজ্ঞপ্তি নম্বর ৯৭-১২৩ উচ্চতর স্কেল",
@@ -1493,6 +1425,22 @@
    "keepUntil": "2027-01-02",
    "publishedAt": "2026-12-15",
    "link": "https://erecruitment.bb.org.bd/career/20261215_bscs_387_1797321972.pdf",
+   "vacancies": null,
+   "jobs": [],
+   "it": false,
+   "source": "Bangladesh Bank e-Recruitment"
+  },
+  {
+   "id": "bb-erecruitment:6f447bc29a85",
+   "type": "exam",
+   "title": "Schedule of MCQ Test and Exam Content with Mark Distribution for the Post of Officer (General) (Grade-10) (Job ID: 26102) of 07 Banks & 2 FIs",
+   "org": "Bangladesh Bank",
+   "date": "2026-12-18",
+   "dateKind": "event",
+   "eventEndTime": "11:00",
+   "keepUntil": "2027-01-02",
+   "publishedAt": "2026-12-10",
+   "link": "https://erecruitment.bb.org.bd/career/20261210_bscs_384_1796880349.pdf",
    "vacancies": null,
    "jobs": [],
    "it": false,
