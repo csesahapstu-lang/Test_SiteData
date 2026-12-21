@@ -1,10 +1,10 @@
 {
- "updatedAt": "2026-12-21T02:12:25.228Z",
+ "updatedAt": "2026-12-21T13:51:21.716Z",
  "feedGeneratedAt": "2026-12-19T04:52:38.022Z",
  "credit": "তথ্যসূত্র: Teletalk Alljobs ও BPSC (bpsc.gov.bd) থেকে সরাসরি সংগৃহীত; Bangladesh Bank e-Recruitment-এর notice board.akibh.dev-এর public feed থেকে। আবেদনের আগে official notice-এ যাচাই করুন।",
  "verification": {
-  "checked": 78,
-  "kept": 78,
+  "checked": 77,
+  "kept": 77,
   "corrected": 0,
   "downgraded": 0,
   "dropped": 0,
@@ -1108,6 +1108,28 @@
    "source": "Teletalk Alljobs"
   },
   {
+   "id": "teletalk-alljobs:1bf68c29410d",
+   "type": "circular",
+   "title": "Bangladesh Inland Water Transport Authority BIWTA",
+   "org": "Bangladesh Inland Water Transport Authority BIWTA",
+   "date": "2027-01-20",
+   "dateKind": "deadline",
+   "keepUntil": "2027-01-20",
+   "publishedAt": "2026-12-22",
+   "link": "https://biwta.teletalk.com.bd/",
+   "vacancies": 138,
+   "jobs": [
+    "Demonstrator (Workshop)",
+    "Instructor (Dredger)",
+    "Instructor (Engine)",
+    "Senior Instructor (Engine)",
+    "Gardener",
+    "Topas"
+   ],
+   "it": false,
+   "source": "Teletalk Alljobs"
+  },
+  {
    "id": "teletalk-alljobs:302222b8b5e8",
    "type": "circular",
    "title": "Directorate of July Mass Uprising(DJMU)",
@@ -1128,36 +1150,6 @@
    ],
    "it": true,
    "source": "Teletalk Alljobs"
-  },
-  {
-   "id": "bpsc:415fc87d5b05",
-   "type": "exam",
-   "title": "নন-ক্যাডার নিয়োগ বিজ্ঞপ্তি নম্বর ১২৪-১৫৬-সমন্বিত",
-   "org": "Bangladesh Public Service Commission",
-   "date": "2026-12-20",
-   "dateKind": "published",
-   "keepUntil": "2027-01-03",
-   "publishedAt": "2026-12-20",
-   "link": "https://bpsc.gov.bd/pages/notices/নন-ক্যাডার-নিয়োগ-বিজ্ঞপ্তি-নম্বর-১২৪-১৫৬-সমন্বিত-y4ki9h-6b27dce6d48bc817599afff2",
-   "vacancies": null,
-   "jobs": [],
-   "it": false,
-   "source": "BPSC"
-  },
-  {
-   "id": "bpsc:fb874f3e6562",
-   "type": "exam",
-   "title": "নন-ক্যাডার নিয়োগ বিজ্ঞপ্তি নম্বর ৯৭-১২৩ উচ্চতর স্কেল",
-   "org": "Bangladesh Public Service Commission",
-   "date": "2026-12-20",
-   "dateKind": "published",
-   "keepUntil": "2027-01-03",
-   "publishedAt": "2026-12-20",
-   "link": "https://bpsc.gov.bd/pages/notices/নন-ক্যাডার-নিয়োগ-বিজ্ঞপ্তি-নম্বর-৯৭-১২৪-উচ্চতর-স্কেল-0fc9jc-6b27c2190d37284868a62d21",
-   "vacancies": null,
-   "jobs": [],
-   "it": false,
-   "source": "BPSC"
   },
   {
    "id": "bpsc:10d2a57bbf3f",
