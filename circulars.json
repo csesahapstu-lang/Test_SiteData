@@ -1,10 +1,10 @@
 {
- "updatedAt": "2026-12-21T13:51:21.716Z",
- "feedGeneratedAt": "2026-12-19T04:52:38.022Z",
+ "updatedAt": "2026-12-22T01:56:06.014Z",
+ "feedGeneratedAt": "2026-12-21T15:33:13.678Z",
  "credit": "তথ্যসূত্র: Teletalk Alljobs ও BPSC (bpsc.gov.bd) থেকে সরাসরি সংগৃহীত; Bangladesh Bank e-Recruitment-এর notice board.akibh.dev-এর public feed থেকে। আবেদনের আগে official notice-এ যাচাই করুন।",
  "verification": {
-  "checked": 77,
-  "kept": 77,
+  "checked": 72,
+  "kept": 72,
   "corrected": 0,
   "downgraded": 0,
   "dropped": 0,
@@ -12,107 +12,6 @@
   "warnings": []
  },
  "items": [
-  {
-   "id": "teletalk-alljobs:7ba9a368df19",
-   "type": "circular",
-   "title": "[Directorate of Inspection (Taxes), Dhaka)(DGI)",
-   "org": "[Directorate of Inspection (Taxes), Dhaka)",
-   "date": "2026-12-21",
-   "dateKind": "deadline",
-   "keepUntil": "2026-12-21",
-   "publishedAt": "2026-12-01",
-   "link": "https://dgi.teletalk.com.bd/",
-   "vacancies": 21,
-   "jobs": [
-    "Office Support Staff",
-    "Driver",
-    "Office Assistant Cum-Computer Typist",
-    "Steno Typist Cum-Computer Operator",
-    "Upper Division Assistant",
-    "Personal Assistant"
-   ],
-   "it": true,
-   "source": "Teletalk Alljobs"
-  },
-  {
-   "id": "teletalk-alljobs:29ed44c47584",
-   "type": "circular",
-   "title": "Taxes Zone-24, Dhaka(TAX24)",
-   "org": "Taxes Zone-24, Dhaka",
-   "date": "2026-12-21",
-   "dateKind": "deadline",
-   "keepUntil": "2026-12-21",
-   "publishedAt": "2026-12-01",
-   "link": "https://tax24.teletalk.com.bd/tax24_2026/",
-   "vacancies": 59,
-   "jobs": [
-    "Office Support Staff",
-    "Office Assistant Cum-Computer Typist",
-    "Steno-Typist Cum-Computer Operator",
-    "Upper Division Assistant",
-    "Head Assistant",
-    "Personal Assistant"
-   ],
-   "it": true,
-   "source": "Teletalk Alljobs"
-  },
-  {
-   "id": "teletalk-alljobs:4279920023ec",
-   "type": "circular",
-   "title": "Taxes Zone-10,Dhaka (TAX10)",
-   "org": "Taxes Zone-10,Dhaka",
-   "date": "2026-12-21",
-   "dateKind": "deadline",
-   "keepUntil": "2026-12-21",
-   "publishedAt": "2026-11-26",
-   "link": "https://tax10.teletalk.com.bd/",
-   "vacancies": 54,
-   "jobs": [
-    "Office Support Staff",
-    "Driver",
-    "Office Assistant-Cum-Computer Typist",
-    "Steno Typist-Cum-Computer Operator",
-    "Upper Division Assistant",
-    "Head Assistant"
-   ],
-   "it": true,
-   "source": "Teletalk Alljobs"
-  },
-  {
-   "id": "teletalk-alljobs:76dc9f6ff3ff",
-   "type": "circular",
-   "title": "DC Office Rangamati (DCRANGAMATI)",
-   "org": "DC Office Rangamati",
-   "date": "2026-12-21",
-   "dateKind": "deadline",
-   "keepUntil": "2026-12-21",
-   "publishedAt": "2026-11-23",
-   "link": "https://dcrangamati.teletalk.com.bd/",
-   "vacancies": 6,
-   "jobs": [
-    "Office Shohayok"
-   ],
-   "it": false,
-   "source": "Teletalk Alljobs"
-  },
-  {
-   "id": "teletalk-alljobs:642e5a540ea7",
-   "type": "circular",
-   "title": "Bangladesh Competition Commission(CCB)",
-   "org": "Bangladesh Competition Commission",
-   "date": "2026-12-21",
-   "dateKind": "deadline",
-   "keepUntil": "2026-12-21",
-   "publishedAt": "2026-11-22",
-   "link": "https://ccb.teletalk.com.bd/",
-   "vacancies": 10,
-   "jobs": [
-    "Office Assistant Cum-Computer Typist",
-    "Personal Assistant"
-   ],
-   "it": true,
-   "source": "Teletalk Alljobs"
-  },
   {
    "id": "teletalk-alljobs:3ffab34c43ac",
    "type": "circular",
@@ -1152,6 +1051,21 @@
    "source": "Teletalk Alljobs"
   },
   {
+   "id": "bb-erecruitment:7644fd022f4d",
+   "type": "result",
+   "title": "Circular regarding the result of Standard Aptitude Test for the post of Data Entry/Control Operator (IT) of Bangladesh Bank (Job ID: 327)",
+   "org": "Bangladesh Bank",
+   "date": "2026-12-21",
+   "dateKind": "published",
+   "keepUntil": "2027-01-23",
+   "publishedAt": "2026-12-21",
+   "link": "https://erecruitment.bb.org.bd/career/20261221_bb_99_1797852319.pdf",
+   "vacancies": null,
+   "jobs": [],
+   "it": true,
+   "source": "Bangladesh Bank e-Recruitment"
+  },
+  {
    "id": "bpsc:10d2a57bbf3f",
    "type": "exam",
    "title": "নিয়োগপত্র (সাঁট-মুদ্রাক্ষরিক কাম কম্পিউটার অপারেটর)",
@@ -1404,22 +1318,6 @@
    "vacancies": null,
    "jobs": [],
    "it": true,
-   "source": "Bangladesh Bank e-Recruitment"
-  },
-  {
-   "id": "bb-erecruitment:35daebc7bdf1",
-   "type": "exam",
-   "title": "Schedule of the MCQ test and Exam Center list for the Post of Officer (General) (Job ID: 26102) (Grade-10) of 07 Banks & 2 FIs.",
-   "org": "Bangladesh Bank",
-   "date": "2026-12-18",
-   "dateKind": "event",
-   "eventEndTime": "11:00",
-   "keepUntil": "2027-01-02",
-   "publishedAt": "2026-12-15",
-   "link": "https://erecruitment.bb.org.bd/career/20261215_bscs_387_1797321972.pdf",
-   "vacancies": null,
-   "jobs": [],
-   "it": false,
    "source": "Bangladesh Bank e-Recruitment"
   },
   {
