@@ -1,15 +1,17 @@
 {
- "updatedAt": "2026-12-23T01:55:00.619Z",
+ "updatedAt": "2026-12-23T13:49:58.026Z",
  "feedGeneratedAt": "2026-12-21T15:33:13.678Z",
  "credit": "তথ্যসূত্র: Teletalk Alljobs ও BPSC (bpsc.gov.bd) থেকে সরাসরি সংগৃহীত; Bangladesh Bank e-Recruitment-এর notice board.akibh.dev-এর public feed থেকে। আবেদনের আগে official notice-এ যাচাই করুন।",
  "verification": {
-  "checked": 72,
-  "kept": 72,
+  "checked": 75,
+  "kept": 75,
   "corrected": 0,
   "downgraded": 0,
   "dropped": 0,
   "restored": [],
-  "warnings": []
+  "warnings": [
+   "future publishedAt cleared: Zila Parishad, Naogaon(ZPNGN)"
+  ]
  },
  "items": [
   {
@@ -696,6 +698,24 @@
    "source": "Teletalk Alljobs"
   },
   {
+   "id": "teletalk-alljobs:755bd5a63666",
+   "type": "circular",
+   "title": "DC Office SYLHET (DCSYLHET)",
+   "org": "DC Office SYLHET",
+   "date": "2027-01-13",
+   "dateKind": "deadline",
+   "keepUntil": "2027-01-13",
+   "publishedAt": "2026-12-24",
+   "link": "https://dcsylhet.teletalk.com.bd/",
+   "vacancies": 21,
+   "jobs": [
+    "Office Assistant Cum-Computer Operator",
+    "Union Parishad Administrative Officer"
+   ],
+   "it": true,
+   "source": "Teletalk Alljobs"
+  },
+  {
    "id": "teletalk-alljobs:88263a6659b3",
    "type": "circular",
    "title": "RPCL-NORINCO INTL POWER LIMITED (RNPL)",
@@ -713,6 +733,27 @@
     "Assistant Manager (EHS)",
     "Assistant Engineer (ICT)",
     "Assistant Engineer (Civil)"
+   ],
+   "it": true,
+   "source": "Teletalk Alljobs"
+  },
+  {
+   "id": "teletalk-alljobs:7022f8e5bf91",
+   "type": "circular",
+   "title": "Office of the Chief Conservator of Forests(CCFFD)",
+   "org": "Office of the Chief Conservator of Forests",
+   "date": "2027-01-14",
+   "dateKind": "deadline",
+   "keepUntil": "2027-01-14",
+   "publishedAt": "2026-12-24",
+   "link": "https://ccffd.teletalk.com.bd/",
+   "vacancies": 345,
+   "jobs": [
+    "Office Support Staff",
+    "Office Assistant cum Computer Typist",
+    "Surveyor",
+    "Draftsman (Non-Diploma Holder)",
+    "Stenotypist cum-Computer Operator"
    ],
    "it": true,
    "source": "Teletalk Alljobs"
@@ -1029,15 +1070,33 @@
    "source": "Teletalk Alljobs"
   },
   {
-   "id": "bpsc:52e4fff9598f",
-   "type": "result",
-   "title": "স্বরাষ্ট্র মন্ত্রণালয়ের অধীন ন্যাশনাল টেলিকমিউনিকেশন মনিটরিং সেন্টার এর জুনিয়র ইঞ্জিনিয়ার ট্রান্সমিশন (গ্রেড-৯) পদের লিখিত পরীক্ষায় উত্তীর্ণ প্রার্থীদের ফলাফল প্রকাশ",
+   "id": "teletalk-alljobs:501a3f4648d8",
+   "type": "circular",
+   "title": "Zila Parishad, Naogaon(ZPNGN)",
+   "org": "Zila Parishad, Naogaon",
+   "date": "2027-02-11",
+   "dateKind": "deadline",
+   "keepUntil": "2027-02-11",
+   "publishedAt": "",
+   "link": "https://zpngn.teletalk.com.bd/",
+   "vacancies": 2,
+   "jobs": [
+    "Office Support Staff",
+    "Duplicating Machine Operator cum-Clerk"
+   ],
+   "it": false,
+   "source": "Teletalk Alljobs"
+  },
+  {
+   "id": "bpsc:bcd0fd986c89",
+   "type": "exam",
+   "title": "বাংলাদেশ মেরিন একাডেমি বরিশাল, রংপুর, পাবনা এবং সিলেট- এর ঊর্ধ্বতন প্রকৌশলী প্রশিক্ষক এবং বাংলাদেশ মেরিন একাডেমি, চট্টগ্রাম এর শিক্ষা কর্মকর্তা (পদার্থবিদ্যা) পদে নিয়োগ পরীক্ষার ফল",
    "org": "Bangladesh Public Service Commission",
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "dateKind": "published",
-   "keepUntil": "2027-01-05",
-   "publishedAt": "2026-12-22",
-   "link": "https://bpsc.gov.bd/pages/notices/স্বরাষ্ট্র-মন্ত্রণালয়ের-অধীন-ন্যাশনাল-টেলিকমিউনিকেশন-মনিটরিং-সেন্টার-এর-জুনিয়র-ইঞ্জিনিয়ার-ট্রান্সমিশন-গ্রেড-৯-পদের-লিখিত-পরীক্ষায়-উত্তীর্ণ-প্রার্থীদের-ফলাফল-প্রকাশ-8908zx-6b2a59560d37284868a751a0",
+   "keepUntil": "2027-01-06",
+   "publishedAt": "2026-12-23",
+   "link": "https://bpsc.gov.bd/pages/notices/বাংলাদেশ-মেরিন-একাডেমি-বরিশাল-রংপুর-পাবনা-এবং-সিলেট-এর-ঊর্ধ্বতন-প্রকৌশলী-প্রশিক্ষক-এবং-বাংলাদেশ-মেরিন-একাডেমি-চট্টগ্রাম-এর-শিক্ষা-কর্মকর্তা-পদার্থবিদ্যা-পদে-নিয়োগ-পরীক্ষার-ফলাফল-19jmhw-6b2ba8b32f9736b978a62b97",
    "vacancies": null,
    "jobs": [],
    "it": false,
