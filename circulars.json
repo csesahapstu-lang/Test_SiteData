@@ -1,10 +1,10 @@
 {
- "updatedAt": "2026-12-22T13:50:17.414Z",
+ "updatedAt": "2026-12-23T01:55:00.619Z",
  "feedGeneratedAt": "2026-12-21T15:33:13.678Z",
  "credit": "তথ্যসূত্র: Teletalk Alljobs ও BPSC (bpsc.gov.bd) থেকে সরাসরি সংগৃহীত; Bangladesh Bank e-Recruitment-এর notice board.akibh.dev-এর public feed থেকে। আবেদনের আগে official notice-এ যাচাই করুন।",
  "verification": {
-  "checked": 73,
-  "kept": 73,
+  "checked": 72,
+  "kept": 72,
   "corrected": 0,
   "downgraded": 0,
   "dropped": 0,
@@ -12,28 +12,6 @@
   "warnings": []
  },
  "items": [
-  {
-   "id": "teletalk-alljobs:3ffab34c43ac",
-   "type": "circular",
-   "title": "Taxes Zone Sylhet(SYLTAX)",
-   "org": "Taxes Zone Sylhet",
-   "date": "2026-12-22",
-   "dateKind": "deadline",
-   "keepUntil": "2026-12-22",
-   "publishedAt": "2026-12-02",
-   "link": "https://syltax.teletalk.com.bd/",
-   "vacancies": 36,
-   "jobs": [
-    "Office Support Staff",
-    "Office Assistant Cum-Computer Typist",
-    "Steno Typist Cum-Computer Operator",
-    "Upper Division Assistant",
-    "Head Assistant",
-    "Computer Operator"
-   ],
-   "it": true,
-   "source": "Teletalk Alljobs"
-  },
   {
    "id": "teletalk-alljobs:bb67e61a3eba",
    "type": "circular",
