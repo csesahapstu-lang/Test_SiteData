@@ -503,7 +503,16 @@ function open(prefill){
   inp.addEventListener('input',function(){clearTimeout(deb);deb=setTimeout(function(){search(inp.value)},180)});
  }
  injectNav();
- document.body.classList.add('menu');
+ /* z206: vsRoot glossyNav-এর ভেতরে, glossyNav থাকে nav panel-এ।
+    Search/settings panel খোলা থাকা অবস্থায় rail থেকে voice icon
+    চাপলে panel nav-এ না ফিরলে voice panel hidden থেকে normal
+    search-ই দেখা যেত — তাই খোলার সময় nav panel-এ switch। */
+ document.querySelectorAll('header .sp').forEach(function(p){
+  var on=p.getAttribute('data-sp')==='nav';
+  p.classList.toggle('on',on);
+  if(on)p.removeAttribute('hidden');else p.setAttribute('hidden','');
+ });
+ document.body.classList.add('menu');document.body.classList.remove('side-off');
  var nav2=document.getElementById('glossyNav');
  var anchor2=nav2&&nav2.querySelector('[data-go="voicesearch"]');
  if(nav2&&root.parentNode!==nav2){if(anchor2)nav2.insertBefore(root,anchor2.nextSibling);else nav2.appendChild(root)}
@@ -758,7 +767,7 @@ if(window.MutationObserver){
 document.addEventListener('click',function(e){
  var b=e.target.closest&&e.target.closest('[data-go="voicesearch"]');
  if(!b)return;
- e.preventDefault();e.stopPropagation();
+ e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
  if(vsVisiblyOpen())close();else open('');
 },true);
 var st0=document.createElement('style');st0.textContent=CSS;document.head.appendChild(st0);
