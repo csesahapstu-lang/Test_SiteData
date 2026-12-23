@@ -8,7 +8,7 @@
   messagingSenderId: "618423845316",
   appId: "1:618423845316:web:b547fd0756500b35ef6491"
 };
-  var VER = '2026.12.21z142'; window.__ITQA_VER = VER;
+  var VER = '2026.12.23z201'; window.__ITQA_VER = VER;
   var gate = document.getElementById('authGate');
   var M = null, auth = null, fdb = null, booted = false, loading = false, loaded = false, wasIn = false;
   var flow = { email: '', sent: undefined };
@@ -169,6 +169,11 @@
       window.__ck = res[0];
       var p = await openPayload(res[0], res[1]);
       await applyPayload(p);
+      try{var mr=document.createElement('script');mr.src='js/module-registry.js?v='+VER;document.body.appendChild(mr);}catch(e){}
+      try{var rs=document.createElement('script');rs.src='js/roadmap.js?v='+VER;document.body.appendChild(rs);}catch(e){}
+      try{var vs=document.createElement('script');vs.src='js/voice-search.js?v='+VER;document.body.appendChild(vs);}catch(e){}
+      try{var gs=document.createElement('script');gs.src='js/game-section.js?v='+VER;document.body.appendChild(gs);}catch(e){}
+      try{var ag=document.createElement('script');ag.src='js/admin-game-control.js?v='+VER;document.body.appendChild(ag);}catch(e){}
       loaded = true; loading = false;
     } catch (e) {
       loading = false; window.__ck = null;
