@@ -1,5 +1,5 @@
 (function(){if(window.__logoGuard208)return;window.__logoGuard208=1;
-var V='?v=2026.12.25z208',LOGO='logo.svg'+V;
+var V='?v=2026.12.25z209',LOGO='logo.svg'+V;
 var st=document.createElement('style');st.id='logoGuard208Style';
 st.textContent=[
  'img.applogo{content:url('+LOGO+')!important}',
