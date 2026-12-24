@@ -1,10 +1,10 @@
 {
- "updatedAt": "2026-12-23T13:49:58.026Z",
+ "updatedAt": "2026-12-24T01:55:23.964Z",
  "feedGeneratedAt": "2026-12-21T15:33:13.678Z",
  "credit": "তথ্যসূত্র: Teletalk Alljobs ও BPSC (bpsc.gov.bd) থেকে সরাসরি সংগৃহীত; Bangladesh Bank e-Recruitment-এর notice board.akibh.dev-এর public feed থেকে। আবেদনের আগে official notice-এ যাচাই করুন।",
  "verification": {
-  "checked": 75,
-  "kept": 75,
+  "checked": 73,
+  "kept": 73,
   "corrected": 0,
   "downgraded": 0,
   "dropped": 0,
@@ -14,50 +14,6 @@
   ]
  },
  "items": [
-  {
-   "id": "teletalk-alljobs:bb67e61a3eba",
-   "type": "circular",
-   "title": "Prime Minister's Office(NDR)",
-   "org": "Prime Minister's Office",
-   "date": "2026-12-23",
-   "dateKind": "deadline",
-   "keepUntil": "2026-12-23",
-   "publishedAt": "2026-12-03",
-   "link": "https://ndr.teletalk.com.bd/",
-   "vacancies": 746,
-   "jobs": [
-    "Office Support Staff",
-    "Darkroom Assistant",
-    "Dispatch Rider",
-    "Field Staff",
-    "Driver",
-    "Office Assistant-cum-Computer Typist"
-   ],
-   "it": true,
-   "source": "Teletalk Alljobs"
-  },
-  {
-   "id": "teletalk-alljobs:a0ffe42a2f23",
-   "type": "circular",
-   "title": "Taxes Zone-23, Dhaka(TAX23)",
-   "org": "Taxes Zone-23, Dhaka",
-   "date": "2026-12-23",
-   "dateKind": "deadline",
-   "keepUntil": "2026-12-23",
-   "publishedAt": "2026-12-02",
-   "link": "https://tax23.teletalk.com.bd/tax23_2026/",
-   "vacancies": 63,
-   "jobs": [
-    "Office Support Staff",
-    "Office Assistant Cum Computer Typist",
-    "Stenotypist Cum Computer Operator",
-    "Upper Division Assistant",
-    "Head Assistant",
-    "Personal Assistant"
-   ],
-   "it": true,
-   "source": "Teletalk Alljobs"
-  },
   {
    "id": "teletalk-alljobs:b1dcd540d371",
    "type": "circular",
