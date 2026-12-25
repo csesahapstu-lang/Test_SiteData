@@ -66,35 +66,7 @@ if(window.ITQA_MODULES){
 }
 window.ITQA_ADMIN_GAME_CONTROL={open:open};
 
-/* Admin Panel-এর ভেতরে 🎮 Game Control card (z181 full-width layout) */
-function inject(){
- if(!isAdmin())return;
- var heads=document.querySelectorAll('h1,h2,h3,[class*="admin"],[id*="admin"],[id*="Admin"]');
- for(var i=0;i<heads.length;i++){
-  var el=heads[i],t=(el.textContent||'');
-  if(t.indexOf('Admin Panel')<0&&t.indexOf('অ্যাডমিন প্যানেল')<0&&t.indexOf('Admin')!==0)continue;
-  if(document.querySelector('#agcCard'))return;
-  var row=el,vw=document.documentElement.clientWidth||window.innerWidth||360,guard=0;
-  while(row.parentElement&&row!==document.body&&(row.offsetWidth||0)<vw*0.9&&guard<10){
-   row=row.parentElement;guard++;
-  }
-  var host=row.parentElement;
-  if(!host||row===document.body)continue;
-  var card=document.createElement('div');card.id='agcCard';
-  card.style.cssText='display:block;clear:both;flex:none;grid-column:1/-1;width:100%;'
-  +'max-width:100%;box-sizing:border-box;border:1px solid rgba(232,196,118,.55);'
-  +'border-radius:14px;padding:13px;margin:12px 0;text-align:left';
-  card.innerHTML='<h3 style="margin:0 0 6px;font-size:18px;line-height:1.35">🎮 Game Control</h3>'
-  +'<p style="opacity:.85;font-size:13.5px;line-height:1.6;margin:0 0 10px">'
-  +'প্রত্যেক user ধরে সব game-এর control: energy/life/progress দেখা, energy শুধু '
-  +'বাড়ানো (কমানো 🔒), life 🔒, game চালু/বন্ধ, progress reset।</p>'
-  +'<button id="agcOpen" style="display:inline-block;width:auto;max-width:100%;'
-  +'box-sizing:border-box;white-space:normal;padding:10px 16px;border-radius:10px;'
-  +'font:inherit;font-size:15px;font-weight:700;cursor:pointer">🎮 Game Control খুলুন</button>';
-  host.insertBefore(card,row.nextSibling);
-  card.querySelector('#agcOpen').onclick=open;
-  return;
- }
-}
-setInterval(inject,2500);
+/* z223: ভাসমান Game Control card সরানো — registry-র 🎮 Game category/search-ই একমাত্র জায়গা।
+   আগের inject() যেকোনো Admin লেখা পেলেই card বসাত, তাই Device list-এর মতো
+   অন্য module-এর ভেতরেও ঢুকে যেত। */
 })();
