@@ -8,7 +8,7 @@
   messagingSenderId: "618423845316",
   appId: "1:618423845316:web:b547fd0756500b35ef6491"
 };
-  var VER = '2026.12.23z207'; window.__ITQA_VER = VER;
+  var VER = '2026.12.25z211'; window.__ITQA_VER = VER;
   var gate = document.getElementById('authGate');
   var M = null, auth = null, fdb = null, booted = false, loading = false, loaded = false, wasIn = false;
   var flow = { email: '', sent: undefined };
@@ -124,12 +124,30 @@
     catch (e) { setBusy(false, 'লিংক পাঠান'); msg(authErr(e)); }
   }
   function b64buf(s) { var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+  function cachedKey() { try { return localStorage.getItem('turingPayloadKeyCache') || ''; } catch (e) { return ''; } }
+  function storeKey(k) {
+    try {
+      if (localStorage.getItem('turingAdminDataLoadOffAdmin') === '1') localStorage.setItem('turingPayloadKeyCache', k);
+    } catch (e) {}
+  }
   async function fetchKey() {
-    var snap = await withTimeout(M.fs.getDoc(M.fs.doc(fdb, 'content', 'code-key_json')), 10000);
-    var d = snap.exists() ? snap.data() : null;
-    var k = d && d.extra && d.extra.key;
-    if (!k) throw new Error('missing');
-    return k;
+    var guard = window.QuotaOptionsGuard;
+    if (guard && guard.blocking() && cachedKey()) return cachedKey();
+    try {
+      var snap = await withTimeout(M.fs.getDoc(M.fs.doc(fdb, 'content', 'code-key_json')), 10000);
+      var d = snap.exists() ? snap.data() : null;
+      var k = d && d.extra && d.extra.key;
+      if (!k) throw new Error('missing');
+      storeKey(k);
+      return k;
+    } catch (e) {
+      var msg = String((e && (e.code || e.message)) || e || '');
+      if (cachedKey() && /resource-exhausted|quota|429|permission|unavailable|timeout/i.test(msg)) {
+        if (guard) guard.markQuotaDead(Date.now() + 1800000);
+        return cachedKey();
+      }
+      throw e;
+    }
   }
   async function fetchBlob() {
     var ctl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
