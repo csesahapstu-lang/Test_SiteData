@@ -250,4 +250,4 @@ function visible(el){var r=el.getBoundingClientRect();return r.width>0&&getCompu
 var wasVis=false;
 setInterval(function(){var any=false;syncImgs().forEach(function(el){if(visible(el)){any=true;if(!wasVis)restart(el)}});wasVis=any},400);
 setInterval(function(){syncImgs().forEach(function(el){if(visible(el))restart(el)})},4500);
-scan();new MutationObserver(scan).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src','class']})})();</script><script defer src="js/delete-pin-fix.js?v=2026.12.23z207"></script><script src="js/quota-meter.js?v=2026.12.25z214"></script></body></html>
+scan();new MutationObserver(scan).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src','class']})})();</script><script defer src="js/delete-pin-fix.js?v=2026.12.23z207"></script><script src="js/quota-meter.js?v=2026.12.25z215"></script></body></html>

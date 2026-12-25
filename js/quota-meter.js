@@ -11,7 +11,7 @@
   u=String(u||'');if(u.indexOf('firestore.googleapis.com')<0)return null;
   var p;try{p=new URL(u,location.href).pathname}catch(e){p=u}
   m=(m||'GET').toUpperCase();
-  var b='';try{b=typeof body==='string'?body:(body&&body.toString?body.toString():'')}catch(e){}
+  var b='';try{b=typeof body==='string'?body:(body&&body.toString?body.toString():'');try{b=decodeURIComponent(b.replace(/\+/g,' '))}catch(e2){}}catch(e){}
   if(/\/Listen\/channel$/.test(p))return /addTarget/.test(b)?'r':null;
   if(/\/Write\/channel$/.test(p))return (m!=='GET'&&/mutations|\"update\"|\"delete\"|\"create\"/.test(b))?'w':null;
   if(/:(runQuery|runAggregationQuery|batchGet|partitionQuery|listen)$/.test(p))return 'r';
