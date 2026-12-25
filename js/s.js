@@ -8,7 +8,7 @@
   messagingSenderId: "618423845316",
   appId: "1:618423845316:web:b547fd0756500b35ef6491"
 };
-  var VER = '2026.12.25z216'; window.__ITQA_VER = VER;
+  var VER = '2026.12.25z220'; window.__ITQA_VER = VER;
   var gate = document.getElementById('authGate');
   var M = null, auth = null, fdb = null, booted = false, loading = false, loaded = false, wasIn = false;
   var flow = { email: '', sent: undefined };
@@ -138,6 +138,25 @@
        যাতে options খোলে; বাকি সব fetch বন্ধই থাকে। */
     if (guard && guard.blocking() && guard.allowKeyFetch) guard.allowKeyFetch(15000);
     try {
+      /* z271 gate-mandatory: payload key আগে server gate দিয়ে আনা হয়,
+         যাতে Firestore rules-এ content direct read বন্ধ হলেও site খোলে।
+         Gate ব্যর্থ হলে (rules publish-এর আগে) পুরনো direct পথ fallback।
+         Quota: gate-এ ১ read (cache warm হলে ০), direct-এও ১ read — বাড়ে না। */
+      try {
+        var cu = auth && auth.currentUser;
+        if (cu && cu.getIdToken) {
+          var idt = await withTimeout(cu.getIdToken(), 8000);
+          var gr = await withTimeout(fetch('https://csesahapstu-lang-testsitedata-test-omega.vercel.app/api/chunk', {
+            method: 'POST', headers: { 'Content-Type': 'text/plain' },
+            body: JSON.stringify({ path: 'content/code-key_json', idToken: idt })
+          }), 15000);
+          if (gr && gr.ok) {
+            var gj = await gr.json();
+            var gk = gj && gj.data && gj.data.extra && gj.data.extra.key;
+            if (gk) { storeKey(gk); return gk; }
+          }
+        }
+      } catch (ge) { /* gate ব্যর্থ: নিচের direct fallback */ }
       var snap = await withTimeout(M.fs.getDoc(M.fs.doc(fdb, 'content', 'code-key_json')), 10000);
       var d = snap.exists() ? snap.data() : null;
       var k = d && d.extra && d.extra.key;

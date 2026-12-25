@@ -14,14 +14,14 @@ body{background:#020b17;font-family:Montserrat,system-ui,sans-serif;overflow:hid
 #stage{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;--lit:0;overflow:hidden}
 #glow{position:absolute;width:150vmax;height:150vmax;left:0;top:0;margin:-75vmax 0 0 -75vmax;pointer-events:none;opacity:var(--lit);
  background:radial-gradient(circle,rgba(234,182,90,.32) 0,rgba(234,182,90,.13) 9%,rgba(234,182,90,.04) 24%,transparent 45%)}
-h1{position:relative;margin:0;font-size:min(23vw,28vh,10rem);font-weight:600;line-height:1;white-space:nowrap;
+#stage h1{position:relative;margin:0;font-size:min(23vw,28vh,10rem);font-weight:600;line-height:1;white-space:nowrap;
  color:color-mix(in srgb,#fff calc(var(--lit)*100%),#06101e);text-shadow:0 0 .3em rgba(234,182,90,calc(var(--lit)*.35))}
-.t{color:color-mix(in srgb,#eab65a calc(var(--lit)*100%),#08111d)}
+#stage .t{color:color-mix(in srgb,#eab65a calc(var(--lit)*100%),#08111d)}
 #i{display:inline-block;position:relative;width:.13em;height:.55em;margin:0 .065em;background:currentColor;box-shadow:0 0 .25em rgba(255,183,77,calc(var(--lit)*.55))}
 #socket{position:absolute;width:.17em;height:.17em;left:-.02em;bottom:.63em;border-radius:50%}
-p{position:relative;margin:1.6em 0 0;font-size:min(3.9vw,5vh,1.5rem);font-weight:500;letter-spacing:.48em;padding-left:.48em;white-space:nowrap;
+#stage p{position:relative;margin:1.6em 0 0;font-size:min(3.9vw,5vh,1.5rem);font-weight:500;letter-spacing:.48em;padding-left:.48em;white-space:nowrap;
  color:color-mix(in srgb,#eab65a calc(var(--lit)*100%),#07111e)}
-.o{display:inline-block;box-sizing:border-box;width:.74em;height:.74em;border:.11em solid #eab65a;border-radius:50%;margin:0 .48em 0 0;vertical-align:-.01em}
+#stage .o{display:inline-block;box-sizing:border-box;width:.74em;height:.74em;border:.11em solid #eab65a;border-radius:50%;margin:0 .48em 0 0;vertical-align:-.01em}
 #fly,#hand{position:absolute;left:0;top:0;pointer-events:none}
 #fly{box-sizing:border-box;border-radius:50%;border-style:solid;display:none}
 #hand{width:clamp(38px,11vw,56px);transform-origin:0 0;filter:drop-shadow(0 6px 8px #000a);opacity:0}

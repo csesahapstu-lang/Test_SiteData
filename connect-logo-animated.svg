@@ -1,35 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" xmlns:c2pa="http://c2pa.org/manifest">
+<svg class="tsplogo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" xmlns:c2pa="http://c2pa.org/manifest">
 <style>
-  .ring{stroke-dasharray:100;stroke-dashoffset:100;animation:draw 2.4s ease-in-out infinite alternate}
-  .t,.node,.dot{transform-box:fill-box;transform-origin:center}
-  .t{opacity:0;animation:pop 2.4s .3s ease-in-out infinite alternate}
-  .node,.dot{opacity:0;animation:pop 2.4s ease-in-out infinite alternate,flash 3s infinite}
-  .dot{animation-delay:.1s,2s}
-  .n1{animation-delay:.6s,3s}
-  .n2{animation-delay:.9s,4s}
-  .pulse{opacity:0;stroke-dasharray:8 92;animation:run 3s 2s linear infinite}
-  .glow{animation:breathe 3s 2s ease-in-out infinite;opacity:.6}
-  @keyframes draw{to{stroke-dashoffset:0}}
-  @keyframes pop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}
-  @keyframes flash{0%{transform:scale(1.3)}20%,100%{transform:scale(1)}}
-  @keyframes run{0%{opacity:1;stroke-dashoffset:8}100%{opacity:1;stroke-dashoffset:-92}}
-  @keyframes breathe{0%,100%{opacity:1}50%{opacity:.4}}
+  .tsplogo-svg .ring{stroke-dasharray:100;stroke-dashoffset:100;animation:tspDraw 2.4s ease-in-out infinite alternate}
+  .tsplogo-svg .t,.tsplogo-svg .node,.tsplogo-svg .dot{transform-box:fill-box;transform-origin:center}
+  .tsplogo-svg .t{opacity:0;animation:tspPop 2.4s .3s ease-in-out infinite alternate}
+  .tsplogo-svg .node,.tsplogo-svg .dot{opacity:0;animation:tspPop 2.4s ease-in-out infinite alternate,tspFlash 3s infinite}
+  .tsplogo-svg .dot{animation-delay:.1s,2s}
+  .tsplogo-svg .n1{animation-delay:.6s,3s}
+  .tsplogo-svg .n2{animation-delay:.9s,4s}
+  .tsplogo-svg .pulse{opacity:0;stroke-dasharray:8 92;animation:tspRun 3s 2s linear infinite}
+  .tsplogo-svg .glow{animation:tspBreathe 3s 2s ease-in-out infinite;opacity:.6}
+  @keyframes tspDraw{to{stroke-dashoffset:0}}
+  @keyframes tspPop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}
+  @keyframes tspFlash{0%{transform:scale(1.3)}20%,100%{transform:scale(1)}}
+  @keyframes tspRun{0%{opacity:1;stroke-dashoffset:8}100%{opacity:1;stroke-dashoffset:-92}}
+  @keyframes tspBreathe{0%,100%{opacity:1}50%{opacity:.4}}
 </style>
 <defs>
-  <radialGradient id="g">
+  <radialGradient id="tspGrad">
     <stop offset="0" stop-color="#eab65a" stop-opacity=".8"/>
     <stop offset="1" stop-color="#eab65a" stop-opacity="0"/>
   </radialGradient>
-  <path id="c" d="M256 90A165 165 0 1 1 255.9 90Z" pathLength="100"/>
+  <path id="tspClip" d="M256 90A165 165 0 1 1 255.9 90Z" pathLength="100"/>
 </defs>
 <rect width="512" height="512" rx="100" fill="#030a17"/>
-<use href="#c" class="ring" fill="none" stroke="#eab65a" stroke-width="10"/>
+<use href="#tspClip" class="ring" fill="none" stroke="#eab65a" stroke-width="10"/>
 <path class="pulse" d="M256 90A165 165 0 1 1 255.9 90Z" pathLength="100" fill="none" stroke="#fff1c2" stroke-width="14" stroke-linecap="round"/>
 <g class="t" fill="#fff">
   <rect x="169" y="175" width="175" height="46" rx="10"/>
   <rect x="233" y="200" width="46" height="145" rx="10"/>
 </g>
-<circle class="glow" cx="256" cy="91" r="85" fill="url(#g)"/>
+<circle class="glow" cx="256" cy="91" r="85" fill="url(#tspGrad)"/>
 <circle class="dot" cx="256" cy="91" r="28" fill="#fff1c2"/>
 <g fill="#030a17" stroke="#eab65a" stroke-width="10">
   <circle class="node n1" cx="399" cy="338" r="24"/>
