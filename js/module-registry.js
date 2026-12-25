@@ -346,7 +346,7 @@ function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v.slice(0,12)))}ca
 function favs(){return lsGet('mrFav')} function recents(){return lsGet('mrRecent')}
 function pushRecent(id){var r=recents().filter(function(x){return x!==id});r.unshift(id);lsSet('mrRecent',r)}
 function cardHtml(e){
- return '<div style="width:100%;max-width:100%;box-sizing:border-box;padding:13px;margin:0 0 8px;'
+ return '<div data-mr-card="'+esc(e.id)+'" role="button" style="cursor:pointer;width:100%;max-width:100%;box-sizing:border-box;padding:13px;margin:0 0 8px;'
  +'border-radius:14px;border:1px solid rgba(232,196,118,.55);background:rgba(232,196,118,.08)">'
  +'<b style="font-size:16px">'+esc(e.icon)+' '+esc(e.title)+'</b>'
  +'<br><span style="opacity:.88;font-size:13.5px;line-height:1.55">'
@@ -458,7 +458,7 @@ function openReal(r,found,cr){
  },120);
 }
 function realCardHtml(r){
- return '<div style="width:100%;max-width:100%;box-sizing:border-box;padding:13px;margin:0 0 8px;'
+ return '<div data-mr-real-card="'+esc(r.id)+'" role="button" style="cursor:pointer;width:100%;max-width:100%;box-sizing:border-box;padding:13px;margin:0 0 8px;'
  +'border-radius:14px;border:1px solid rgba(232,196,118,.55);background:rgba(232,196,118,.08)">'
  +'<b style="font-size:16px">'+esc(r.title)+'</b>'
  +'<br><span style="opacity:.88;font-size:13.5px">'+esc(r.desc)+'</span>'
@@ -500,7 +500,8 @@ function renderAdmin(){
    if(harvesting)return;
    var t=(b.textContent||'').trim();
    activeChipText=chipName(b);
-   selectedCat=/System\s*\d+$/.test(t)?'System':'';
+   var _cats=['System','Access','User','Content','আর্থিক','যোগাযোগ'];
+   selectedCat='';_cats.forEach(function(c){if(new RegExp('^'+c+'\\s*\\d+$').test(t))selectedCat=c});
    lastSig='';setTimeout(renderAdmin,30);
   });
  });
@@ -516,7 +517,7 @@ function renderAdmin(){
   hits.map(function(e){return e.id})]);
  var box=document.getElementById('mrResults');
  if(!box){box=document.createElement('div');box.id='mrResults';
-  box.style.cssText='width:100%;max-width:100%;box-sizing:border-box;margin:10px 0';}
+  box.style.cssText='width:100%;max-width:100%;box-sizing:border-box;margin:10px 0;padding-bottom:150px';}
  if(box.parentElement!==cr.row.parentElement)
   cr.row.parentElement.insertBefore(box,cr.row.nextSibling);
  if(sig!==lastSig||box.dataset.mrSig!==sig){
@@ -530,6 +531,22 @@ function renderAdmin(){
   box.querySelectorAll('[data-mr-open]').forEach(function(b){
    b.onclick=function(){var e=byId[b.getAttribute('data-mr-open')];
     if(e){pushRecent(e.id);openEntry(e)}};
+  });
+  /* z265: পুরো card-এ tap-এই option খুলবে — শুধু ছোট খুলুন button নয়,
+     যেটা Data OFF badge-এর নিচে ঢাকা পড়তে পারে। Button-এ tap হলে
+     card handler চলবে না (User control আলাদা থাকবে)। */
+  box.querySelectorAll('[data-mr-card]').forEach(function(c){
+   c.onclick=function(ev){
+    if(ev.target.closest&&ev.target.closest('button'))return;
+    var e=byId[c.getAttribute('data-mr-card')];
+    if(e){pushRecent(e.id);openEntry(e)}};
+  });
+  box.querySelectorAll('[data-mr-real-card]').forEach(function(c){
+   c.onclick=function(ev){
+    if(ev.target.closest&&ev.target.closest('button'))return;
+    var r=realIndex.filter(function(x){return x.id===c.getAttribute('data-mr-real-card')})[0];
+    if(r)openReal(r,found,cr);
+   };
   });
   box.querySelectorAll('[data-mr-ctl]').forEach(function(b){
    b.onclick=function(){pushRecent(b.getAttribute('data-mr-ctl'));
