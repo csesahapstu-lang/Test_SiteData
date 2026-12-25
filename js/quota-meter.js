@@ -4,15 +4,16 @@
    Guard-blocked (data OFF / quota dead) requests never reach server
    and are NOT counted. Exact doc units only in Firebase console. */
 (function(){try{
- var KEY='turingFsMeter2';
+ var KEY='turingFsMeter3';try{localStorage.removeItem('turingFsMeter2');localStorage.removeItem('turingFsMeter1')}catch(e){}
  function quotaDay(){try{return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles'}).format(new Date())}catch(e){return new Date().toISOString().slice(0,10)}}
  function load(){try{var o=JSON.parse(localStorage.getItem(KEY)||'{}');if(o.d!==quotaDay())o={d:quotaDay(),r:0,w:0,x:0};return o}catch(e){return{d:quotaDay(),r:0,w:0,x:0}}}
- function classify(u,m){
+ function classify(u,m,body){
   u=String(u||'');if(u.indexOf('firestore.googleapis.com')<0)return null;
   var p;try{p=new URL(u,location.href).pathname}catch(e){p=u}
   m=(m||'GET').toUpperCase();
-  if(/\/Listen\/channel$/.test(p))return 'r';
-  if(/\/Write\/channel$/.test(p))return m==='GET'?null:'w';
+  var b='';try{b=typeof body==='string'?body:(body&&body.toString?body.toString():'')}catch(e){}
+  if(/\/Listen\/channel$/.test(p))return /addTarget/.test(b)?'r':null;
+  if(/\/Write\/channel$/.test(p))return (m!=='GET'&&/mutations|\"update\"|\"delete\"|\"create\"/.test(b))?'w':null;
   if(/:(runQuery|runAggregationQuery|batchGet|partitionQuery|listen)$/.test(p))return 'r';
   if(/\/(RunQuery|RunAggregationQuery|BatchGetDocuments|Listen)$/.test(p))return 'r';
   if(/:(commit|batchWrite|write)$/.test(p)||/\/(Commit|BatchWrite|Write)$/.test(p))return 'w';
@@ -22,18 +23,24 @@
    if(m==='POST'||m==='PATCH'||m==='PUT')return 'w';}
   return null;
  }
- function bump(u,m){
+ var seen={};
+ function dataOff(){try{return localStorage.getItem('turingAdminDataLoadOff')==='1'&&localStorage.getItem('turingAdminDataLoadOffAdmin')==='1'}catch(e){return false}}
+ function bump(u,m,body){
+  if(dataOff())return;
   if(window.QuotaOptionsGuard&&QuotaOptionsGuard.blocking&&QuotaOptionsGuard.blocking())return;
-  var k=classify(u,m);if(!k)return;var o=load();o[k]++;
+  var k=classify(u,m,body);if(!k)return;
+  var sig=k+'|'+String(u).split('?')[0]+'|'+String(body||'').slice(0,400);
+  var now=Date.now();if(seen[sig]&&now-seen[sig]<120000)return;seen[sig]=now;
+  var o=load();o[k]++;
   try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}render();
  }
  var of=window.fetch;
- if(of&&!window.__rmHook){window.__rmHook=1;window.fetch=function(a,b){bump(a&&(a.url||a),(b&&b.method)||(a&&a.method));return of.apply(this,arguments)}}
+ if(of&&!window.__rmHook){window.__rmHook=1;window.fetch=function(a,b){bump(a&&(a.url||a),(b&&b.method)||(a&&a.method),b&&b.body);return of.apply(this,arguments)}}
  try{
   var XO=XMLHttpRequest.prototype.open,XS=XMLHttpRequest.prototype.send;
   if(!window.__rmXhr){window.__rmXhr=1;
    XMLHttpRequest.prototype.open=function(m,url){this.__qmM=m;this.__qmU=url;return XO.apply(this,arguments)};
-   XMLHttpRequest.prototype.send=function(){bump(this.__qmU,this.__qmM);return XS.apply(this,arguments)};
+   XMLHttpRequest.prototype.send=function(body){bump(this.__qmU,this.__qmM,body);return XS.apply(this,arguments)};
   }
  }catch(e){}
  function line(label,n,lim){var p=Math.min(100,Math.round(n/lim*100));return label+' '+n.toLocaleString()+'/'+lim.toLocaleString()+' ('+p+'%)'+(p>=90?' 🔴':p>=70?' 🟠':'')}
