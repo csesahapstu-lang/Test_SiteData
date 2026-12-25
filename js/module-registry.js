@@ -221,7 +221,7 @@ function loadUsers(q){
  if(box)box.innerHTML='<p>আনা হচ্ছে…</p>';
  if(q&&q.length>=20&&q.indexOf(' ')<0){selectUser(q,'');return}
  var fs=C.M.fs;
- fs.getDocs(fs.collection(C.fdb,'users')).then(function(snap){
+ (ctl._uCache&&Date.now()-ctl._uCache.at<300000?Promise.resolve(ctl._uCache.snap):fs.getDocs(fs.collection(C.fdb,'users')).then(function(sn){ctl._uCache={at:Date.now(),snap:sn};return sn})).then(function(snap){
   ctl.users=[];
   snap.forEach(function(d){
    var x=d.data()||{},name=x.username||x.displayName||x.name||'';
