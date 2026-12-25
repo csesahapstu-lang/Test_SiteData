@@ -11,7 +11,10 @@ function off(){return ls(KEY)==='1'&&ls(KEY+'Admin')==='1'}
 function quotaDead(){
   try{var t=+sessionStorage.getItem('turingQuotaDeadUntil')||0;return t>Date.now()}catch(e){return false}
 }
+var allowUntil=0;
 function blocking(){return off()||quotaDead()}
+function allowKeyFetch(ms){allowUntil=Date.now()+(ms||15000)}
+function keyAllowed(){return Date.now()<allowUntil}
 function markQuotaDead(until){
   try{sessionStorage.setItem('turingQuotaDeadUntil',String(until||(Date.now()+1800000)))}catch(e){}
   banner();
@@ -22,7 +25,7 @@ var origFetch=window.fetch;
 if(origFetch){
   window.fetch=function(input,init){
     var url=String((input&&input.url)||input||'');
-    if(blocking()&&isData(url)){
+    if(blocking()&&isData(url)&&!(keyAllowed()&&/firestore/i.test(url))){
       if(/firestore/i.test(url)){
         var e=new Error('Firestore quota শেষ / data OFF — fetch বন্ধ রাখা হয়েছে');
         e.code='resource-exhausted';e.quota=true;
@@ -39,7 +42,7 @@ try{
   var XO=XMLHttpRequest.prototype.open,XS=XMLHttpRequest.prototype.send;
   XMLHttpRequest.prototype.open=function(m,url){this.__qgUrl=String(url||'');return XO.apply(this,arguments)};
   XMLHttpRequest.prototype.send=function(){
-    if(blocking()&&isData(this.__qgUrl)){
+    if(blocking()&&isData(this.__qgUrl)&&!(keyAllowed()&&/firestore/i.test(this.__qgUrl))){
       var self=this;
       setTimeout(function(){
         try{Object.defineProperty(self,'readyState',{value:4});Object.defineProperty(self,'status',{value:429})}catch(e){}
@@ -68,5 +71,5 @@ function banner(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',banner);else banner();
 setInterval(banner,5000);
-window.QuotaOptionsGuard={blocking:blocking,off:off,quotaDead:quotaDead,markQuotaDead:markQuotaDead};
+window.QuotaOptionsGuard={blocking:blocking,off:off,quotaDead:quotaDead,markQuotaDead:markQuotaDead,allowKeyFetch:allowKeyFetch};
 })();

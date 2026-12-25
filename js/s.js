@@ -8,7 +8,7 @@
   messagingSenderId: "618423845316",
   appId: "1:618423845316:web:b547fd0756500b35ef6491"
 };
-  var VER = '2026.12.25z211'; window.__ITQA_VER = VER;
+  var VER = '2026.12.25z216'; window.__ITQA_VER = VER;
   var gate = document.getElementById('authGate');
   var M = null, auth = null, fdb = null, booted = false, loading = false, loaded = false, wasIn = false;
   var flow = { email: '', sent: undefined };
@@ -127,12 +127,16 @@
   function cachedKey() { try { return localStorage.getItem('turingPayloadKeyCache') || ''; } catch (e) { return ''; } }
   function storeKey(k) {
     try {
-      if (localStorage.getItem('turingAdminDataLoadOffAdmin') === '1') localStorage.setItem('turingPayloadKeyCache', k);
+      if (localStorage.getItem('turingAdminDataLoadOffAdmin') === '1' || localStorage.getItem('turingAdminDataLoadOff') === '1') localStorage.setItem('turingPayloadKeyCache', k);
     } catch (e) {}
   }
   async function fetchKey() {
     var guard = window.QuotaOptionsGuard;
     if (guard && guard.blocking() && cachedKey()) return cachedKey();
+    /* z261/z216: Data OFF কিন্তু cached key নেই (logout-এ মুছেছে) —
+       শুধু payload key-র ১টা read-এর জন্য guard সাময়িক ছাড় দেবে,
+       যাতে options খোলে; বাকি সব fetch বন্ধই থাকে। */
+    if (guard && guard.blocking() && guard.allowKeyFetch) guard.allowKeyFetch(15000);
     try {
       var snap = await withTimeout(M.fs.getDoc(M.fs.doc(fdb, 'content', 'code-key_json')), 10000);
       var d = snap.exists() ? snap.data() : null;
@@ -142,7 +146,7 @@
       return k;
     } catch (e) {
       var msg = String((e && (e.code || e.message)) || e || '');
-      if (cachedKey() && /resource-exhausted|quota|429|permission|unavailable|timeout/i.test(msg)) {
+      if (cachedKey() && ((guard && guard.blocking()) || /resource-exhausted|quota|429|permission|unavailable|timeout/i.test(msg))) {
         if (guard) guard.markQuotaDead(Date.now() + 1800000);
         return cachedKey();
       }
@@ -196,12 +200,25 @@
     } catch (e) {
       loading = false; window.__ck = null;
       try { if (window.__tsp) window.__tsp.fail(); } catch (x) {}
-      splash('লোড করা যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।',
-        '<div class="agrow"><button class="agbtn" id="agRetry" type="button">আবার চেষ্টা</button><button class="agbtn ghost" id="agOut" type="button">লগআউট</button></div>');
-      bindLinks({
-        agRetry: function () { loadInside(u); },
-        agOut: function () { M.auth.signOut(auth).then(function () { location.reload(); }); }
-      });
+      var dataOff = false;
+      try { dataOff = localStorage.getItem('turingAdminDataLoadOff') === '1'; } catch (x) {}
+      if (dataOff) {
+        try { localStorage.removeItem('turingPayloadKeyCache'); } catch (x) {}
+        splash('Data OFF আছে, কিন্তু option খুলতে payload key পাওয়া যায়নি। Data ON করে একবার ঢুকলেই key cache হয়ে যাবে, তারপর Data OFF-এও option খুলবে।',
+          '<div class="agrow"><button class="agbtn" id="agDataOn" type="button">Data ON করে আবার চেষ্টা</button><button class="agbtn ghost" id="agRetry" type="button">আবার চেষ্টা</button><button class="agbtn ghost" id="agOut" type="button">লগআউট</button></div>');
+        bindLinks({
+          agDataOn: function () { try { localStorage.removeItem('turingAdminDataLoadOff'); } catch (x) {} location.reload(); },
+          agRetry: function () { loadInside(u); },
+          agOut: function () { M.auth.signOut(auth).then(function () { location.reload(); }); }
+        });
+      } else {
+        splash('লোড করা যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।',
+          '<div class="agrow"><button class="agbtn" id="agRetry" type="button">আবার চেষ্টা</button><button class="agbtn ghost" id="agOut" type="button">লগআউট</button></div>');
+        bindLinks({
+          agRetry: function () { loadInside(u); },
+          agOut: function () { M.auth.signOut(auth).then(function () { location.reload(); }); }
+        });
+      }
     }
   }
   function onUser(u) {
