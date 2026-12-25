@@ -4,7 +4,7 @@
    Guard-blocked (data OFF / quota dead) requests never reach server
    and are NOT counted. Exact doc units only in Firebase console. */
 (function(){try{
- var KEY='turingFsMeter3';try{localStorage.removeItem('turingFsMeter2');localStorage.removeItem('turingFsMeter1')}catch(e){}
+ var KEY='turingFsMeter4';try{localStorage.removeItem('turingFsMeter3');localStorage.removeItem('turingFsMeter2');localStorage.removeItem('turingFsMeter1')}catch(e){}
  function quotaDay(){try{return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles'}).format(new Date())}catch(e){return new Date().toISOString().slice(0,10)}}
  function load(){try{var o=JSON.parse(localStorage.getItem(KEY)||'{}');if(o.d!==quotaDay())o={d:quotaDay(),r:0,w:0,x:0};return o}catch(e){return{d:quotaDay(),r:0,w:0,x:0}}}
  function classify(u,m,body){
