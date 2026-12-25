@@ -1,10 +1,10 @@
 {
- "updatedAt": "2026-12-24T13:49:05.581Z",
+ "updatedAt": "2026-12-25T01:54:47.395Z",
  "feedGeneratedAt": "2026-12-21T15:33:13.678Z",
  "credit": "তথ্যসূত্র: Teletalk Alljobs ও BPSC (bpsc.gov.bd) থেকে সরাসরি সংগৃহীত; Bangladesh Bank e-Recruitment-এর notice board.akibh.dev-এর public feed থেকে। আবেদনের আগে official notice-এ যাচাই করুন।",
  "verification": {
-  "checked": 75,
-  "kept": 75,
+  "checked": 71,
+  "kept": 71,
   "corrected": 0,
   "downgraded": 0,
   "dropped": 0,
@@ -14,87 +14,6 @@
   ]
  },
  "items": [
-  {
-   "id": "teletalk-alljobs:b1dcd540d371",
-   "type": "circular",
-   "title": "Bangladesh Institute of Administration and Management Foundation(BIAM)",
-   "org": "Bangladesh Institute of Administration and Management Foundation",
-   "date": "2026-12-24",
-   "dateKind": "deadline",
-   "keepUntil": "2026-12-24",
-   "publishedAt": "2026-12-01",
-   "link": "https://biam.teletalk.com.bd/biam2026/index.php",
-   "vacancies": 66,
-   "jobs": [
-    "Primary School: Assistant Teacher (English)",
-    "Secondary School: Assistant Teacher Science (Physics)",
-    "Primary School: Assistant Teacher (Arts and Crafts)",
-    "Office Assistant-cum-Computer Operator",
-    "Primary School: Assistant Teacher (Science)",
-    "Primary School: Assistant Teacher (Mathematics)"
-   ],
-   "it": true,
-   "source": "Teletalk Alljobs"
-  },
-  {
-   "id": "teletalk-alljobs:08e66f0c13fe",
-   "type": "circular",
-   "title": "Bangladesh Inland Water Transport Corporation BIWTC",
-   "org": "Bangladesh Inland Water Transport Corporation BIWTC",
-   "date": "2026-12-24",
-   "dateKind": "deadline",
-   "keepUntil": "2026-12-24",
-   "publishedAt": "2026-11-25",
-   "link": "https://biwtc.teletalk.com.bd/",
-   "vacancies": 33,
-   "jobs": [
-    "Linegang Lascar",
-    "2nd Class Master",
-    "1st Class Master",
-    "Deputy Marine Superintendent"
-   ],
-   "it": false,
-   "source": "Teletalk Alljobs"
-  },
-  {
-   "id": "teletalk-alljobs:8b1dbc0a95c5",
-   "type": "circular",
-   "title": "Office of the Divisional Commissioner, Barishal (DIVCOMBSL)",
-   "org": "Office of the Divisional Commissioner, Barishal",
-   "date": "2026-12-24",
-   "dateKind": "deadline",
-   "keepUntil": "2026-12-24",
-   "publishedAt": "2026-11-25",
-   "link": "https://divcombsl.teletalk.com.bd/",
-   "vacancies": 11,
-   "jobs": [
-    "Cleaner",
-    "Security Guard",
-    "Office Assistant",
-    "Office Assistant-cum-Computer Typist"
-   ],
-   "it": true,
-   "source": "Teletalk Alljobs"
-  },
-  {
-   "id": "teletalk-alljobs:96bfc6350a89",
-   "type": "circular",
-   "title": "Bangladesh Export Processing Zones Authority(BEPZA)",
-   "org": "Bangladesh Export Processing Zones Authority",
-   "date": "2026-12-24",
-   "dateKind": "deadline",
-   "keepUntil": "2026-12-24",
-   "publishedAt": "2026-11-24",
-   "link": "https://bepza.teletalk.com.bd/",
-   "vacancies": 332,
-   "jobs": [
-    "Office Sohayok",
-    "Security Guard",
-    "Security Officer"
-   ],
-   "it": false,
-   "source": "Teletalk Alljobs"
-  },
   {
    "id": "teletalk-alljobs:b6a38f1ff4ce",
    "type": "circular",
