@@ -1,10 +1,10 @@
 {
- "updatedAt": "2026-12-25T01:54:47.395Z",
+ "updatedAt": "2026-12-26T01:51:15.290Z",
  "feedGeneratedAt": "2026-12-21T15:33:13.678Z",
  "credit": "তথ্যসূত্র: Teletalk Alljobs ও BPSC (bpsc.gov.bd) থেকে সরাসরি সংগৃহীত; Bangladesh Bank e-Recruitment-এর notice board.akibh.dev-এর public feed থেকে। আবেদনের আগে official notice-এ যাচাই করুন।",
  "verification": {
-  "checked": 71,
-  "kept": 71,
+  "checked": 70,
+  "kept": 70,
   "corrected": 0,
   "downgraded": 0,
   "dropped": 0,
@@ -14,28 +14,6 @@
   ]
  },
  "items": [
-  {
-   "id": "teletalk-alljobs:b6a38f1ff4ce",
-   "type": "circular",
-   "title": "Civil Surgeon Office, Sylhet (CSSYLHET)",
-   "org": "Civil Surgeon Office, Sylhet",
-   "date": "2026-12-25",
-   "dateKind": "deadline",
-   "keepUntil": "2026-12-25",
-   "publishedAt": "2026-11-26",
-   "link": "https://cssylhet.teletalk.com.bd/cssylhet2026/",
-   "vacancies": 178,
-   "jobs": [
-    "Office Support Staff",
-    "Health Assistant",
-    "Store Keeper",
-    "Ward Master",
-    "Entomological Technician",
-    "Cold Chain Technician"
-   ],
-   "it": true,
-   "source": "Teletalk Alljobs"
-  },
   {
    "id": "bb-erecruitment:56bcb833b113",
    "type": "viva",
