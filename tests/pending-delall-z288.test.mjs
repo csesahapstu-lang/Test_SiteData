@@ -1,0 +1,10 @@
+import fs from 'node:fs'; import crypto from 'node:crypto'; import zlib from 'node:zlib'; import test from 'node:test'; import assert from 'node:assert';
+const z133=fs.readFileSync('/home/hatch/workspace/github-push/z133-build.mjs','utf8');
+const kp=z133.match(/readFileSync\('([^']+)','utf8'\)\)\.key/)[1];
+const key=Buffer.from(JSON.parse(fs.readFileSync(kp,'utf8')).key,'base64');
+const dec=s=>{const r=Buffer.from(s.trim(),'base64');const d=crypto.createDecipheriv('aes-256-gcm',key,r.subarray(0,12));d.setAuthTag(r.subarray(r.length-16));return Buffer.concat([d.update(r.subarray(12,r.length-16)),d.final()])};
+const t=zlib.gunzipSync(dec(fs.readFileSync(new URL('../js/bundle.dat',import.meta.url),'utf8'))).toString('utf8');
+test('সব pending মুছুন বাটন আছে',()=>{assert.ok(t.includes('id="rexDelAll"'));assert.ok(t.includes('সব pending মুছুন'));});
+test('password reauth + confirm আছে',()=>{assert.ok(t.includes("querySelector('#rexDelAll')"));assert.ok(t.includes('reauthenticateWithCredential'));assert.ok(t.includes('recent-pending-delete-all'));});
+test('batch delete 400 করে',()=>{assert.ok(t.includes('i+=400'));assert.ok(t.includes("b.delete(fs.doc(c.fdb,'recentExamPending',e.id))"));});
+test('version z229',()=>{assert.equal(fs.readFileSync(new URL('../js/ver.txt',import.meta.url),'utf8').trim(),'2026.12.26z229');});

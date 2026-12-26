@@ -1,0 +1,12 @@
+import fs from 'node:fs'; import crypto from 'node:crypto'; import zlib from 'node:zlib'; import test from 'node:test'; import assert from 'node:assert';
+const z133=fs.readFileSync('/home/hatch/workspace/github-push/z133-build.mjs','utf8');
+const kp=z133.match(/readFileSync\('([^']+)','utf8'\)\)\.key/)[1];
+const key=Buffer.from(JSON.parse(fs.readFileSync(kp,'utf8')).key,'base64');
+const dec=s=>{const r=Buffer.from(s.trim(),'base64');const d=crypto.createDecipheriv('aes-256-gcm',key,r.subarray(0,12));d.setAuthTag(r.subarray(r.length-16));return Buffer.concat([d.update(r.subarray(12,r.length-16)),d.final()])};
+const t=zlib.gunzipSync(dec(fs.readFileSync(new URL('../js/bundle.dat',import.meta.url),'utf8'))).toString('utf8');
+test('Published Revert পাতায় সব published মুছুন বাটন আছে',()=>{assert.ok(t.includes('id="rexRevDelAll"'));assert.ok(t.includes('সব published মুছুন'));assert.ok(t.includes('id="rexRevDelAllConfirm"'));});
+test('inline confirm + password input + reauth আছে',()=>{assert.ok(t.includes('id="rexRevDelAllPw"'));assert.ok(t.includes('type="password"'));assert.ok(t.includes('doDeleteAllPublished'));assert.ok(t.includes('reauthenticateWithCredential'));assert.ok(t.includes('Password ভুল — কিছুই মোছা হয়নি'));});
+test('batch delete 400 করে recentExamPublished থেকে',()=>{assert.ok(t.includes("b.delete(fs.doc(c.fdb,'recentExamPublished',e.id))"));assert.ok(t.includes('recent-published-delete-all'));});
+test('delete-এর পর cache খালি, পুরনো তালিকা ফেরে না',()=>{assert.ok(t.includes('pubCache=[];collCache.recentExamPublished={at:Date.now(),list:[]}'));});
+test('pending delete-all আগের মতোই আছে',()=>{assert.ok(t.includes('id="rexDelAll"'));assert.ok(t.includes('সব pending মুছুন'));});
+test('version z229',()=>{assert.equal(fs.readFileSync(new URL('../js/ver.txt',import.meta.url),'utf8').trim(),'2026.12.26z229');});
