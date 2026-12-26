@@ -6,8 +6,8 @@ const splash=fs.readFileSync(DIR+'turing-splash.html','utf8');
 const loader=fs.readFileSync(DIR+'turing-splash.js','utf8');
 
 test('version z232',()=>{
- assert.equal(fs.readFileSync(DIR+'js/ver.txt','utf8').trim(),'2026.12.26z232');
- assert(idx.includes('2026.12.26z232'));
+ assert.equal(fs.readFileSync(DIR+'js/ver.txt','utf8').trim(),'2026.12.26z233');
+ assert(idx.includes('2026.12.26z233'));
 });
 
 test('splash logo capped responsive, centered, loading visible',()=>{
@@ -48,7 +48,7 @@ test('desktop wordmark animation runs despite reduced-motion, font cannot stall 
  assert(splash.includes('const still=false'),'reduced-motion no longer kills animation');
  assert(!splash.includes("matchMedia('(prefers-reduced-motion: reduce)').matches"),'old reduced-motion gate gone');
  assert(splash.includes('setTimeout(playOnce,600)'),'font-ready fallback starts animation');
- assert(loader.includes('turingSplashZ232'),'new session key: fixed splash retests on reload');
- assert(loader.includes('turing-splash.html?v=2026.12.26z232'),'iframe cache-busted');
- assert(idx.includes('turing-splash.js?v=2026.12.26z232'),'loader cache-busted');
+ assert(loader.includes('turingSplashZ233'),'new session key: fixed splash retests on reload');
+ assert(loader.includes('turing-splash.html?v=2026.12.26z233'),'iframe cache-busted');
+ assert(idx.includes('turing-splash.js?v=2026.12.26z233'),'loader cache-busted');
 });

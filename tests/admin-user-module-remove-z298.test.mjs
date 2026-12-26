@@ -25,5 +25,5 @@ test('z298: user module entry register থাকে (Guide/voice catalog অক�
 
 test('version z230 everywhere', () => {
   for (const f of ['../js/ver.txt', '../js/s.js', '../index.html'])
-    assert.match(fs.readFileSync(new URL(f, import.meta.url), 'utf8'), /2026\.12\.26z232/);
+    assert.match(fs.readFileSync(new URL(f, import.meta.url), 'utf8'), /2026\.12\.26z233/);
 });

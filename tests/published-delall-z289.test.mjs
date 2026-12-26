@@ -9,4 +9,4 @@ test('inline confirm + password input + reauth আছে',()=>{assert.ok(t.inclu
 test('batch delete 400 করে recentExamPublished থেকে',()=>{assert.ok(t.includes("b.delete(fs.doc(c.fdb,'recentExamPublished',e.id))"));assert.ok(t.includes('recent-published-delete-all'));});
 test('delete-এর পর cache খালি, পুরনো তালিকা ফেরে না',()=>{assert.ok(t.includes('pubCache=[];collCache.recentExamPublished={at:Date.now(),list:[]}'));});
 test('pending delete-all আগের মতোই আছে',()=>{assert.ok(t.includes('id="rexDelAll"'));assert.ok(t.includes('সব pending মুছুন'));});
-test('version z232',()=>{assert.equal(fs.readFileSync(new URL('../js/ver.txt',import.meta.url),'utf8').trim(),'2026.12.26z232');});
+test('version z232',()=>{assert.equal(fs.readFileSync(new URL('../js/ver.txt',import.meta.url),'utf8').trim(),'2026.12.26z233');});
