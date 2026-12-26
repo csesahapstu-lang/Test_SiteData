@@ -24,5 +24,5 @@ test('z306: title and hint max 2 lines', () => {
 test('z306: syntax + version markers', () => {
   new Function(src);
   for (const f of ['../js/ver.txt', '../js/s.js', '../index.html'])
-    assert.match(fs.readFileSync(new URL(f, import.meta.url), 'utf8'), /2026\.12\.26z230/);
+    assert.match(fs.readFileSync(new URL(f, import.meta.url), 'utf8'), /2026\.12\.26z231/);
 });

@@ -6,7 +6,7 @@ import fs from 'node:fs';
 // নেই, তাই version marker + একই filter logic-এর mock যাচাই।
 test('version z230 markers match', () => {
   const ver = fs.readFileSync('js/ver.txt', 'utf8').trim();
-  assert.equal(ver, '2026.12.26z230');
+  assert.equal(ver, '2026.12.26z231');
   assert.ok(fs.readFileSync('index.html', 'utf8').includes(ver));
   assert.ok(fs.readFileSync('js/s.js', 'utf8').includes(ver));
 });

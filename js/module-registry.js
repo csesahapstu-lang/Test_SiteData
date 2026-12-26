@@ -380,7 +380,7 @@ var MR_TITLE='display:-webkit-box;-webkit-box-orient:vertical;'
 var MR_HINT='display:-webkit-box;-webkit-box-orient:vertical;'
  +'-webkit-line-clamp:2;line-clamp:2;overflow:hidden';
 function favBtn(attr,id,on){
- return '<button type="button" class="apstar" '+attr+'="'+esc(id)+'" '
+ return '<button type="button" class="apstar" style="flex:0 0 auto;width:auto;max-width:44px" '+attr+'="'+esc(id)+'" '
  +'title="প্রিয়তে রাখুন/সরান" aria-label="প্রিয়">'+(on?'⭐':'☆')+'</button>';
 }
 function cardHtml(e){
