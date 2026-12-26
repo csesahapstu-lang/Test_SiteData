@@ -1,5 +1,5 @@
 /* Central Module Registry + Auto Admin Controls (z189, test) — Admin search fix: আসল option সব category থেকে index, panel re-render-এ results হারায় না। (z188) — Admin Panel সহজ সাজানো:
-   শুধু সহজ category (User/Access/আর্থিক/Content/যোগাযোগ/Game/System) + search।
+   শুধু সহজ category (User/Access ও নিরাপত্তা/Content/যোগাযোগ/আর্থিক/পর্যবেক্ষণ/System/Game) + search।
    Voice/Roadmap/Admin guide System-এর ভেতরে। Duplicate map/breadcrumb নেই।
    (z184) — SUBRATA-এর standing rule:
    নতুন যত module open হয়েছে/হবে, সব Admin Panel-এর সকল জায়গায় থাকবে,
@@ -29,11 +29,15 @@ function isAdmin(){
  var C=window.ITQA_CLOUD,adm=(window.ITQA_ADMINS||[]).map(function(x){return String(x).toLowerCase()});
  return !!(C&&C.ready&&C.email&&adm.indexOf(String(C.email).toLowerCase())>=0);
 }
-var ALLOWED_CATS=['প্রিয়','সম্প্রতি','User','Access','আর্থিক','Content','যোগাযোগ','🎮 Game','System'];
+var ALLOWED_CATS=['প্রিয়','সম্প্রতি','User','Access ও নিরাপত্তা','আর্থিক','Content','যোগাযোগ','পর্যবেক্ষণ','🎮 Game','System'];
+/* z303: পুরনো 'Access' category declare করা entry (device binding/2FA)
+   নতুন নামের segment-এই আসবে — আলাদা chip/duplicate হবে না */
+var CAT_REMAP={'Access':'Access ও নিরাপত্তা'};
 function register(e){
  if(!e||!e.id||byId[e.id])return;
  e.icon=e.icon||'🛠️';
  /* শুধু আসল admin category — user module-এর নামে category হবে না (z187) */
+ if(CAT_REMAP[e.category])e.category=CAT_REMAP[e.category];
  if(ALLOWED_CATS.indexOf(e.category)<0)e.category='System';
  e.aliases=(e.title+' '+(e.aliases||'')).toLowerCase();
  entries.push(e);byId[e.id]=e;
@@ -42,6 +46,24 @@ function register(e){
  }
  renderAdmin();
 }
+/* z298: Admin Panel-এ user module-এর কার্ড নয় — শুধু user control
+   আর admin option। যেই entry adminOnly নয় আর controls-ও declare
+   করেনি (Game Section/ভয়েস সার্চ/রোডম্যাপ), সেটা user-এর module,
+   Admin-এ তার কার্ড/search/count আসবে না। Entry register থাকেই,
+   তাই user Guide আর voice/module search catalog আগের মতোই থাকে।
+   controls declare করা user feature (Event) Admin-এ শুধু তার
+   User control হিসেবেই থাকে — কার্ড tap-এ user module খুলবে না। */
+/* z301 duplicate audit: panel-এর নিজের option-এর সঙ্গে একই নাম+একই
+   কাজের registry কার্ড Admin-এ আসবে না (Voice search শেখা alias panel-এ
+   'valias' হিসেবেই আছে, একই openAdminAlias খোলে)। Entry register
+   থাকে, search-এ panel কার্ডটাই ফল আসে। নাম কাছাকাছি কিন্তু কাজ
+   আলাদা হলে merge/আলাদা নাম — কাজ হারাবে না (নিচে MERGE_TITLE)। */
+var PANEL_DUP={'voice-alias-admin':1};
+var MERGE_TITLE={
+ 'two-factor-admin':['🔐 দুই ধাপ যাচাই (2FA)','নিজের 2FA চালু/বন্ধ + per-user force on/off/reset — এক পাতায় দুই কাজ'],
+ 'admin-auto-controls-guide':['🛠️ নতুন feature যোগের নিয়ম','নতুন feature যোগ হলেই user control automatic — কীভাবে declare করতে হয়']
+};
+function adminVisible(e){return !PANEL_DUP[e.id]&&!!(e.adminOnly||e.controls)}
 function openEntry(e){
  if(typeof e.open==='function'){e.open();return}
  if(e.api&&window[e.api]&&window[e.api].open){window[e.api].open();return}
@@ -303,12 +325,13 @@ function openAdminGuide(){
  +'<b>সাথে সাথেই</b> তার সব user control Admin Panel-এ automatic তৈরি হয়ে যাবে। '
  +'পরে আলাদা করে control panel বানাতে হবে না, ধর্ণা দিতে হবে না।</p>'
  +'<p style="line-height:1.7;font-size:14px">Feature-এর code-এ শুধু এক জায়গায় '
- +'declare করতে হয়: নাম, সহজ category-র একটা (User/Access/আর্থিক/Content/যোগাযোগ/Game/System), '
+ +'declare করতে হয়: নাম, সহজ category-র একটা (User/Access ও নিরাপত্তা/Content/যোগাযোগ/আর্থিক/পর্যবেক্ষণ/System/Game), '
  +'bn+en alias, Guide, আর <b>controls</b> তালিকা (state/progress দেখা, সংখ্যা '
  +'বাড়ানো, চালু/বন্ধ, reset, 🔒 locked)। তাহলেই Admin Panel search, category '
  +'chip, voice search, Guide আর per-user control panel — সব তৈরি।</p>'
- +'<p style="line-height:1.7;font-size:14px">controls declare না করলেও default '
- +'control আসে: user ধরে চালু/বন্ধ, progress reset, state দেখা। Game Control এই '
+ +'<p style="line-height:1.7;font-size:14px">controls declare না করলে সেই '
+ +'user module Admin Panel-এ আসে না — Admin-এ শুধু User control আর admin option থাকে, '
+ +'user module-এর কার্ড নয় (z298)। Game Control এই '
  +'generic system দিয়েই চলে — energy শুধু বাড়ানো, life 🔒।</p>'
  +'<p><button id="mrcGuideClose" style="padding:9px 16px;border-radius:10px;'
  +'font:inherit">✕ বন্ধ করুন</button></p>';
@@ -345,31 +368,49 @@ function lsGet(k){try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(x){
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v.slice(0,12)))}catch(x){}}
 function favs(){return lsGet('mrFav')} function recents(){return lsGet('mrRecent')}
 function pushRecent(id){var r=recents().filter(function(x){return x!==id});r.unshift(id);lsSet('mrRecent',r)}
+/* z305: প্রতিটা module/category-র extra (registry) কার্ড panel-এর
+   নিজের option কার্ডের হুবহু একই design — একই apitem/apcard markup,
+   একই apgrid, পাশে একই apstar ☆ বাটন। আলাদা inline card design,
+   extra border বা 🎛️ কোণার চিহ্ন নয় (user preview ok করেছেন,
+   teal দাগ শুধু preview-তে ছিল)। কার্ড tap-এ option/User control
+   খোলে, ☆ tap-এ প্রিয়তে থাকে — panel কার্ডের মতোই। Search-এর
+   real option কার্ডও একই markup। */
+var MR_TITLE='display:-webkit-box;-webkit-box-orient:vertical;'
+ +'-webkit-line-clamp:2;line-clamp:2;overflow:hidden';
+var MR_HINT='display:-webkit-box;-webkit-box-orient:vertical;'
+ +'-webkit-line-clamp:2;line-clamp:2;overflow:hidden';
+function favBtn(attr,id,on){
+ return '<button type="button" class="apstar" '+attr+'="'+esc(id)+'" '
+ +'title="প্রিয়তে রাখুন/সরান" aria-label="প্রিয়">'+(on?'⭐':'☆')+'</button>';
+}
 function cardHtml(e){
- return '<div data-mr-card="'+esc(e.id)+'" role="button" style="cursor:pointer;width:100%;max-width:100%;box-sizing:border-box;padding:13px;margin:0 0 8px;'
- +'border-radius:14px;border:1px solid rgba(232,196,118,.55);background:rgba(232,196,118,.08)">'
- +'<b style="font-size:16px">'+esc(e.icon)+' '+esc(e.title)+'</b>'
- +'<br><span style="opacity:.88;font-size:13.5px;line-height:1.55">'
- +esc(e.desc||'')+'</span>'
- +'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:9px">'
- +'<button data-mr-open="'+esc(e.id)+'" style="padding:8px 14px;border-radius:9px;font:inherit;font-weight:700;cursor:pointer">খুলুন</button>'
- +'<button data-mr-ctl="'+esc(e.id)+'" style="padding:8px 12px;border-radius:9px;font:inherit;font-weight:700;cursor:pointer">🎛️ User control</button>'
- +'</div></div>';
+ var mt=MERGE_TITLE[e.id];
+ return '<span class="apitem apcard">'
+ +'<button type="button" data-mr-card="'+esc(e.id)+'">'
+ +'<span style="'+MR_TITLE+'">'+esc(mt?mt[0]:(e.icon+' '+e.title))
+ +(e.adminOnly?'':' — User control')+'</span>'
+ +'<span class="aphint" style="'+MR_HINT+'">'
+ +esc(mt?mt[1]:(e.desc||''))+'</span></button>'
+ +favBtn('data-mr-fav',e.id,favs().indexOf(e.id)>=0)
+ +'</span>';
 }
 function visible(el){if(!el)return false;if(el.getClientRects&&el.getClientRects().length>0)return true;
  if(el.offsetParent!==null)return true;
  try{var cs=getComputedStyle(el);return cs.display!=='none'&&cs.visibility!=='hidden'}catch(x){return false}}
+/* z304 freeze fix: আগে প্রতি ১.২ সেকেন্ডে document-এর সব input scan
+   করে প্রতিটার ancestor-এর পুরো textContent পড়া হতো, আর render-এ
+   chip-এর textContent/style একই মান হলেও আবার লেখা হতো। সেই DOM
+   mutation-এ logo observer (সব img scan) আর event observer (সব
+   card scan) বারবার চলত — Admin-এ কিছু press করলেই re-render-এর
+   ঝাঁকে main thread আটকে freeze দেখাত। এখন সরাসরি #apSearch,
+   host শুধু .apov, আর কিছু না বদলালে render-ই হয় না (DOM লেখা
+   শূন্য), তাই observer-ও জাগে না। */
 function findSearch(){
- var inputs=document.querySelectorAll('input[type="search"],input[type="text"],input:not([type])');
- for(var i=0;i<inputs.length;i++){
-  var inp=inputs[i];if(!visible(inp)||inp.id==='mrcQ')continue;
-  var node=inp;
-  for(var d=0;d<7&&node;d++){node=node.parentElement;if(!node)break;
-   var txt=node.textContent||'';
-   if(txt.indexOf('Admin Panel')>=0&&(txt.indexOf('System')>=0||txt.indexOf('Content')>=0))
-    return {inp:inp,host:node};}
- }
- return null;
+ var inp=document.getElementById('apSearch');
+ if(!inp)return null;
+ var host=inp.closest?inp.closest('.apov'):null;
+ if(!host)return null;
+ return {inp:inp,host:host};
 }
 function findChipRow(host){
  var btns=host.querySelectorAll('button,[role="button"]');
@@ -407,6 +448,7 @@ function harvestCurrent(host,cr,cat){
   var key=norm(t);
   if(realIndex.some(function(r){return norm(r.title)===key}))return;
   realIndex.push({id:'real:'+key,title:t,icon:'',category:cat,
+   key:el.getAttribute?el.getAttribute('data-ap')||'':'',
    aliases:t+' '+cat,desc:'Admin Panel › '+cat,real:true});
  });
 }
@@ -433,7 +475,7 @@ function ensureHarvest(found,cr,done){
    if(orig)orig.click();
    if(savedQ){found.inp.value=savedQ;
     found.inp.dispatchEvent(new Event('input',{bubbles:true}));}
-   setTimeout(function(){renderAdmin();if(done)done()},60);
+   setTimeout(function(){mrForce=true;renderAdmin();if(done)done()},60);
    return;
   }
   var b=chips[i++];
@@ -454,22 +496,32 @@ function openReal(r,found,cr){
    if((el.textContent||'').replace(/\s+/g,' ').trim()===r.title)hit=el;
   });
   if(hit)hit.click();
-  else{inp.value=oldQ;renderAdmin();}
+  else{inp.value=oldQ;mrForce=true;renderAdmin();}
  },120);
 }
 function realCardHtml(r){
- return '<div data-mr-real-card="'+esc(r.id)+'" role="button" style="cursor:pointer;width:100%;max-width:100%;box-sizing:border-box;padding:13px;margin:0 0 8px;'
- +'border-radius:14px;border:1px solid rgba(232,196,118,.55);background:rgba(232,196,118,.08)">'
- +'<b style="font-size:16px">'+esc(r.title)+'</b>'
- +'<br><span style="opacity:.88;font-size:13.5px">'+esc(r.desc)+'</span>'
- +'<div style="margin-top:9px"><button data-mr-real="'+esc(r.id)+'" '
- +'style="padding:8px 14px;border-radius:9px;font:inherit;font-weight:700;cursor:pointer">খুলুন</button>'
- +'</div></div>';
+ var fav=r.key&&lsGet('itqa_ap_favs').indexOf(r.key)>=0;
+ return '<span class="apitem apcard">'
+ +'<button type="button" data-mr-real-card="'+esc(r.id)+'">'
+ +'<span style="'+MR_TITLE+'">'+esc(r.title)+'</span>'
+ +'<span class="aphint" style="'+MR_HINT+'">'+esc(r.desc)+'</span></button>'
+ +(r.key?favBtn('data-mr-real-fav',r.key,fav):'')
+ +'</span>';
 }
-var lastSig='';
+var lastSig='',mrForce=false,mrLastInp=null,mrLastKey='';
 function renderAdmin(){
- if(!isAdmin())return;
+ if(document.hidden||!isAdmin())return;
  var found=findSearch();if(!found)return;
+ /* z304: একই search box, একই লেখা/category/entry সংখ্যা, কার্ড আর
+    Game chip জায়গায় থাকলে কিছুই বদলায়নি — DOM-এ হাতই দেব না।
+    Panel re-render হলে নতুন #apSearch আসে, তখন পুরো render হয়। */
+ var stateKey=found.inp.value+'|'+selectedCat+'|'+activeChipText+'|'
+  +entries.length+'|'+realIndex.length+'|'+harvesting;
+ var boxNow=document.getElementById('mrResults');
+ var chipNow=document.getElementById('mrChip-Game');
+ if(!mrForce&&mrLastInp===found.inp&&mrLastKey===stateKey
+  &&boxNow&&boxNow.isConnected&&chipNow&&chipNow.isConnected)return;
+ mrForce=false;mrLastInp=found.inp;mrLastKey=stateKey;
  var cr=findChipRow(found.host);if(!cr)return;
  /* বড় forgiving search (preview) — শুধু presentation */
  if(!found.inp.dataset.mrBig){found.inp.dataset.mrBig='1';
@@ -477,20 +529,41 @@ function renderAdmin(){
   if(!found.inp.placeholder)found.inp.placeholder='কোন control খুঁজছেন? বাংলা/English যেকোনো নামে লিখুন';}
  /* সহজ category: panel-এর নিজের chip + শুধু 🎮 Game chip যোগ।
     System-এর registry option (Voice/Roadmap/Admin guide) System chip tap-এই আসে। */
- var gameCount=entries.filter(function(e){return e.category==='🎮 Game'}).length;
+ var gameCount=entries.filter(function(e){
+  return e.category==='🎮 Game'&&adminVisible(e)}).length;
  cr.row.querySelectorAll('button[id^="mrChip-"]').forEach(function(b){
   if(b.id!=='mrChip-Game')b.remove();
  });
  var chip=document.getElementById('mrChip-Game');
  if(!chip){
   chip=document.createElement('button');chip.id='mrChip-Game';chip.type='button';
-  chip.className=cr.chip.className;
+  chip.className=(cr.chip.className||'').replace(/\bon\b/g,'').trim();
   chip.onclick=function(ev){ev.preventDefault();ev.stopPropagation();
-   selectedCat=(selectedCat==='🎮 Game'?'':'🎮 Game');lastSig='';renderAdmin();};
+   selectedCat=(selectedCat==='🎮 Game'?'':'🎮 Game');lastSig='';mrForce=true;renderAdmin();};
   cr.row.appendChild(chip);
  }
- chip.textContent='🎮 Game '+gameCount;
- chip.style.outline=(selectedCat==='🎮 Game')?'2px solid #e8c476':'';
+ var _gt='🎮 Game '+gameCount;if(chip.textContent!==_gt)chip.textContent=_gt;
+ /* z295: একবারে একটাই বাছা — Game বাছলে শুধু Game-ই .on, অন্য chip নয়;
+    Game ছাড়লে panel-এর বাছা chip-এ .on ফিরে আসে। আগে Game chip
+    System chip-এর className ('on'সহ) copy করায় দুটোই বাছা দেখাত। */
+ chip.classList.toggle('on',selectedCat==='🎮 Game');
+ chip.style.outline='';
+ /* z299: rail-এ একবারে একটাই chip বাছা (teal)। আগে শুধু বাছা
+    chip-এ .on যোগ হতো, বাকিগুলো থেকে সরত না — panel প্রিয়/
+    সম্প্রতি quick chip আর আগের category (User)-এ .on রেখে
+    দিলে তিনটাই একসঙ্গে teal দেখাত (user-এর screenshot)।
+    এখন বাছা নামটাই একমাত্র .on পায়, বাকি সব chip থেকে .on
+    সরে। প্রথম load-এ activeChipText না থাকলে panel-এর প্রথম
+    .on chip-টাই বাছা ধরা হয়। */
+ var wantOn=(selectedCat==='🎮 Game')?'':activeChipText;
+ if(!wantOn&&selectedCat!=='🎮 Game'){
+  var firstOn=cr.row.querySelector('button.on:not(#mrChip-Game)');
+  if(firstOn)wantOn=chipName(firstOn);
+ }
+ cr.row.querySelectorAll('button').forEach(function(b){
+  if(b.id==='mrChip-Game')return;
+  b.classList.toggle('on',!!wantOn&&chipName(b)===wantOn);
+ });
  /* panel-এর System chip tap করলে System-এর registry option-ও দেখাও;
     অন্য category tap করলে registry list বন্ধ */
  cr.row.querySelectorAll('button').forEach(function(b){
@@ -498,17 +571,48 @@ function renderAdmin(){
   b.dataset.mrHook='1';
   b.addEventListener('click',function(){
    if(harvesting)return;
-   var t=(b.textContent||'').trim();
    activeChipText=chipName(b);
-   var _cats=['System','Access','User','Content','আর্থিক','যোগাযোগ'];
-   selectedCat='';_cats.forEach(function(c){if(new RegExp('^'+c+'\\s*\\d+$').test(t))selectedCat=c});
-   lastSig='';setTimeout(renderAdmin,30);
+   var _cats=['System','Access ও নিরাপত্তা','User','Content','আর্থিক','যোগাযোগ','পর্যবেক্ষণ','প্রিয়','সম্প্রতি'];
+   selectedCat='';_cats.forEach(function(c){if(norm(c)===chipName(b))selectedCat=c});
+   if(chipName(b).indexOf('আজকের কাজ')===0)selectedCat='আজকের কাজ';
+   lastSig='';mrForce=true;setTimeout(renderAdmin,30);
   });
+ });
+ /* z301: chip সংখ্যা = panel option + registry কার্ড মোট, যাতে
+    System 10 লিখে 15টা কার্ড না দেখায় */
+ cr.row.querySelectorAll('button').forEach(function(b){
+  if(b.id==='mrChip-Game')return;
+  var cn=chipName(b);
+  var cat=['System','Access ও নিরাপত্তা','User','Content','আর্থিক','যোগাযোগ','পর্যবেক্ষণ'].filter(function(c){return norm(c)===cn})[0];
+  if(!cat)return;
+  var regN=entries.filter(function(e){return adminVisible(e)&&e.category===cat}).length;
+  if(!regN)return;
+  var m=(b.textContent||'').match(/^(.*?)(\d+)\s*$/);
+  if(!m)return;
+  var cur=parseInt(m[2],10);
+  var base=(b.dataset.mrTotal&&cur===parseInt(b.dataset.mrTotal,10))
+   ?parseInt(b.dataset.mrBase,10):cur;
+  b.dataset.mrBase=base; b.dataset.mrTotal=base+regN;
+  var _ct=m[1]+(base+regN);if(b.textContent!==_ct)b.textContent=_ct;
  });
  var q=found.inp.value;
  if(q.trim()&&!harvesting)ensureHarvest(found,cr);
- var regHits=q.trim()?entries.filter(function(e){return match(e,q)})
-  :(selectedCat?entries.filter(function(e){return e.category===selectedCat}):[]);
+ var regHits=q.trim()?entries.filter(function(e){
+   return adminVisible(e)&&match(e,q)})
+  :(selectedCat==='প্রিয়'?favs().map(function(id){return byId[id]})
+     .filter(function(e){return e&&adminVisible(e)})
+   :selectedCat==='সম্প্রতি'?recents().map(function(id){return byId[id]})
+     .filter(function(e){return e&&adminVisible(e)})
+   :selectedCat?entries.filter(function(e){
+   return adminVisible(e)&&e.category===selectedCat}):[]);
+ /* z301: একই নামের registry কার্ড একবারই; category-তে panel কার্ড
+    থাকলে (realIndex-এ মিললে) registry duplicate বাদ */
+ var _seenT={};
+ regHits=regHits.filter(function(e){
+  var k=norm((MERGE_TITLE[e.id]?MERGE_TITLE[e.id][0]:e.title).replace(/🆕/g,''));
+  if(_seenT[k])return false; _seenT[k]=1;
+  if(!q.trim()&&realIndex.some(function(r){return norm(r.title)===k}))return false;
+  return true;});
  var realHits=q.trim()?realIndex.filter(function(r){
    return match(r,q)&&!regHits.some(function(e){return norm(e.title)===norm(r.title)});
   }):[];
@@ -516,62 +620,138 @@ function renderAdmin(){
  var sig=JSON.stringify([q,selectedCat,entries.length,realIndex.length,
   hits.map(function(e){return e.id})]);
  var box=document.getElementById('mrResults');
- if(!box){box=document.createElement('div');box.id='mrResults';
-  box.style.cssText='width:100%;max-width:100%;box-sizing:border-box;margin:10px 0;padding-bottom:150px';}
- if(box.parentElement!==cr.row.parentElement)
+ if(!box){box=document.createElement('div');box.id='mrResults';}
+ box.style.cssText='width:100%;max-width:100%;box-sizing:border-box;margin:0 0 8px';
+ /* z296: registry কার্ড আলাদা section নয় — .apmain-এর ভেতরে সবার
+    উপরে, panel-এর নিজের category কার্ডের সঙ্গে একই column-এ।
+    z295-এ box .aplayout-এর আগে full width বসায় উপরে registry
+    block, নিচে rail+option — দুটো আলাদা জিনিস দেখাত (user-এর
+    screenshot-এ লাল দাগ)। তার আগে box grid-এর ভেতরে rail-এর
+    পরে থাকায় apmain 215px column-এ সঙ্কুচিত হতো। apmain-এর
+    ভেতরে বসালে grid item শুধু rail|apmain-ই থাকে, কার্ড এক
+    column-এ পরপর আসে। */
+ var apMainEl=found.host.querySelector('.apmain');
+ if(apMainEl){
+  if(box.parentElement!==apMainEl||apMainEl.firstChild!==box)
+   apMainEl.insertBefore(box,apMainEl.firstChild);
+ }else if(box.parentElement!==cr.row.parentElement){
   cr.row.parentElement.insertBefore(box,cr.row.nextSibling);
+ }
  if(sig!==lastSig||box.dataset.mrSig!==sig){
   lastSig=sig;box.dataset.mrSig=sig;
+  /* z296: category বাছা থাকলে আলাদা heading নয় (rail-এ নাম
+     আছেই) — কার্ডগুলো category-র বাকি কার্ডের সঙ্গে মিশে থাকে।
+     Search-এই শুধু heading, ফলাফল বোঝাতে। */
   box.innerHTML=hits.length
-   ?('<div style="font-weight:700;margin:2px 0 8px">'
-     +(q.trim()?'খুঁজে পাওয়া option':esc(selectedCat)+' option')
-     +' ('+bn(hits.length)+'টা)</div>'
-     +regHits.map(cardHtml).join('')+realHits.map(realCardHtml).join(''))
+   ?((q.trim()?'<div style="font-weight:700;margin:2px 0 8px">খুঁজে পাওয়া option'
+     +' ('+bn(hits.length)+'টা)</div>':'')
+     +'<div class="apgrid">'
+     +regHits.map(cardHtml).join('')+realHits.map(realCardHtml).join('')
+     +'</div>')
    :'';
-  box.querySelectorAll('[data-mr-open]').forEach(function(b){
-   b.onclick=function(){var e=byId[b.getAttribute('data-mr-open')];
-    if(e){pushRecent(e.id);openEntry(e)}};
-  });
-  /* z265: পুরো card-এ tap-এই option খুলবে — শুধু ছোট খুলুন button নয়,
-     যেটা Data OFF badge-এর নিচে ঢাকা পড়তে পারে। Button-এ tap হলে
-     card handler চলবে না (User control আলাদা থাকবে)। */
+  /* z306: z305-এ কার্ড নিজেই <button data-mr-card> হলো, কিন্তু পুরনো
+     guard "button-এ tap হলে ফিরে যাও" রয়ে গিয়েছিল — কার্ডের যেকোনো
+     জায়গায় tap মানেই button-এ tap, তাই handler সবসময় return করে
+     কোনো extra কার্ডই খুলত না। ☆ বাটন কার্ডের বাইরে আলাদা sibling,
+     তাই guard শুধু ☆-তেই আটকাবে, কার্ডে নয়। */
   box.querySelectorAll('[data-mr-card]').forEach(function(c){
    c.onclick=function(ev){
-    if(ev.target.closest&&ev.target.closest('button'))return;
+    if(ev.target.closest&&ev.target.closest('[data-mr-fav]'))return;
     var e=byId[c.getAttribute('data-mr-card')];
-    if(e){pushRecent(e.id);openEntry(e)}};
+    if(e){pushRecent(e.id);
+     /* z298: user feature-এর কার্ড Admin-এ শুধু User control —
+        tap-এ user module নয়, per-user control panel খুলবে।
+        adminOnly option আগের মতোই নিজের admin পাতা খোলে। */
+     if(e.adminOnly)openEntry(e);else openControls(e.id)}};
   });
   box.querySelectorAll('[data-mr-real-card]').forEach(function(c){
    c.onclick=function(ev){
-    if(ev.target.closest&&ev.target.closest('button'))return;
+    if(ev.target.closest&&ev.target.closest('[data-mr-real-fav]'))return;
     var r=realIndex.filter(function(x){return x.id===c.getAttribute('data-mr-real-card')})[0];
     if(r)openReal(r,found,cr);
    };
   });
-  box.querySelectorAll('[data-mr-ctl]').forEach(function(b){
-   b.onclick=function(){pushRecent(b.getAttribute('data-mr-ctl'));
-    openControls(b.getAttribute('data-mr-ctl'))};
-  });
-  box.querySelectorAll('[data-mr-real]').forEach(function(b){
+  box.querySelectorAll('[data-mr-fav]').forEach(function(b){
    b.onclick=function(){
-    var r=realIndex.filter(function(x){return x.id===b.getAttribute('data-mr-real')})[0];
-    if(r)openReal(r,found,cr);
-   };
+    var id=b.getAttribute('data-mr-fav'),f=favs(),i=f.indexOf(id);
+    if(i>=0)f.splice(i,1);else f.unshift(id);
+    lsSet('mrFav',f);lastSig='';mrForce=true;renderAdmin();};
+  });
+  box.querySelectorAll('[data-mr-real-fav]').forEach(function(b){
+   b.onclick=function(){
+    var k=b.getAttribute('data-mr-real-fav'),f=lsGet('itqa_ap_favs'),i=f.indexOf(k);
+    if(i>=0)f.splice(i,1);else f.unshift(k);
+    try{localStorage.setItem('itqa_ap_favs',JSON.stringify(f))}catch(x){}
+    lastSig='';mrForce=true;renderAdmin();};
   });
  }
  box.style.display=hits.length?'block':'none';
+ /* z281: duplicate section বন্ধ — বাঁয়ের rail-এ সব category, center-এ
+    আবার প্রিয়/সম্প্রতি chip + সব category accordion আসত। এখন বাছা
+    category-র option শুধু এক জায়গায়: Game হলে registry card-ই
+    (z280), অন্য category হলে শুধু সেই category-র accordion body
+    (head-ও নয়, rail-এ নাম আছেই), প্রিয়/সম্প্রতি হলে শুধু quick
+    chip, আজকের কাজ হলে শুধু today strip। Search-এ hit থাকলে
+    registry ফলই একমাত্র তালিকা, filtered accordion duplicate নয়। */
+ var apMain=found.host.querySelector('.apmain');
+ if(apMain){
+  if(!selectedCat){
+   var onChip=cr.row.querySelector('button.on');
+   if(onChip){
+    var onName=chipName(onChip);
+    ['System','Access','User','Content','আর্থিক','যোগাযোগ','প্রিয়','সম্প্রতি']
+     .forEach(function(c){if(norm(c)===onName)selectedCat=c});
+    if(onName.indexOf('আজকের কাজ')===0)selectedCat='আজকের কাজ';
+   }
+  }
+  var searching=!!q.trim()&&hits.length>0;
+  /* z296: apMain কখনো পুরো লুকানো নয় — registry box এখন এর
+     ভেতরেই। Game/search-এ panel-এর নিজের segment/quick/today
+     লুকিয়ে শুধু registry কার্ড একই column-এ থাকে। */
+  apMain.style.display='';
+  if(selectedCat==='🎮 Game'||searching){
+   apMain.querySelectorAll('.apseg,#apQuick,.aptoday').forEach(function(el){
+    el.style.display='none';});
+  }else if(q.trim()&&!hits.length){
+   /* registry-তে hit নেই — panel-এর নিজের search filter-ই চলুক */
+   apMain.querySelectorAll('.apseg,#apQuick,.aptoday').forEach(function(el){
+    el.style.display='';});
+   apMain.querySelectorAll('.apseghead').forEach(function(h){h.style.display='';});
+  }else if(selectedCat){
+   var quickEl=apMain.querySelector('#apQuick');
+   var todayEl=apMain.querySelector('.aptoday');
+   var isQuick=(selectedCat==='প্রিয়'||selectedCat==='সম্প্রতি');
+   var isToday=(selectedCat==='আজকের কাজ');
+   if(quickEl)quickEl.style.display=isQuick?'':'none';
+   if(todayEl)todayEl.style.display=isToday?'':'none';
+   apMain.querySelectorAll('.apseg').forEach(function(seg){
+    var head=seg.querySelector('.apseghead');
+    var headName=head?norm((head.textContent||'').replace(/\d+\s*টা option.*$/,'')):'';
+    var mine=!isQuick&&!isToday&&headName===norm(selectedCat);
+    seg.style.display=mine?'':'none';
+    if(mine){
+     seg.classList.add('open');
+     if(head)head.style.display='none';
+    }
+   });
+  }
+ }
  /* "কোনো option পাওয়া যায়নি" — registry hit থাকলে লুকানো */
- found.host.querySelectorAll('div,p,span').forEach(function(el){
+ var _grp=found.host.querySelector('#apGroups');
+ (_grp?_grp.querySelectorAll('#apNoHit'):[]).forEach(function(el){
   var t=(el.textContent||'').trim();
   if(t.indexOf('কোনো option পাওয়া যায়নি')===0&&t.length<160){
    if(hits.length){el.dataset.mrHidden='1';el.style.display='none';}
    else if(el.dataset.mrHidden){el.style.display='';delete el.dataset.mrHidden;}
   }
  });
+ /* render-এর ভেতরে selectedCat ঠিক হয়ে গেলে key-ও হালনাগাদ,
+    নইলে পরের interval-এ আরেকবার অকারণ render হতো */
+ mrLastKey=found.inp.value+'|'+selectedCat+'|'+activeChipText+'|'
+  +entries.length+'|'+realIndex.length+'|'+harvesting;
 }
 document.addEventListener('input',function(ev){
- var f=findSearch();
- if(f&&ev.target===f.inp)setTimeout(renderAdmin,30);
+ if(ev.target&&ev.target.id==='apSearch'){mrForce=true;setTimeout(renderAdmin,30);}
 },true);
 setInterval(renderAdmin,1200);
 

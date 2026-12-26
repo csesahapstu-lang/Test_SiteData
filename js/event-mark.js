@@ -266,7 +266,7 @@
   function reg() {
     if (!window.ITQA_MODULES || !window.ITQA_MODULES.register) return false;
     window.ITQA_MODULES.register({
-      id: 'event-mark', title: '📅 Event', icon: '📅', category: 'System', api: 'TuringEvent',
+      id: 'event-mark', title: '📅 Event', icon: '📅', category: 'User', api: 'TuringEvent',
       aliases: 'event ইভেন্ট পরীক্ষা প্রস্তুতি mark মার্ক live exam preparation specific',
       desc: 'নির্দিষ্ট পরীক্ষার জন্য প্রশ্ন mark করে গুছিয়ে রাখা',
       open: open,
