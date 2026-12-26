@@ -7,4 +7,4 @@ const t=zlib.gunzipSync(dec(fs.readFileSync(new URL('../js/bundle.dat',import.me
 test('সব pending মুছুন বাটন আছে',()=>{assert.ok(t.includes('id="rexDelAll"'));assert.ok(t.includes('সব pending মুছুন'));});
 test('password reauth + confirm আছে',()=>{assert.ok(t.includes("querySelector('#rexDelAll')"));assert.ok(t.includes('reauthenticateWithCredential'));assert.ok(t.includes('recent-pending-delete-all'));});
 test('batch delete 400 করে',()=>{assert.ok(t.includes('i+=400'));assert.ok(t.includes("b.delete(fs.doc(c.fdb,'recentExamPending',e.id))"));});
-test('version z229',()=>{assert.equal(fs.readFileSync(new URL('../js/ver.txt',import.meta.url),'utf8').trim(),'2026.12.26z229');});
+test('version z232',()=>{assert.equal(fs.readFileSync(new URL('../js/ver.txt',import.meta.url),'utf8').trim(),'2026.12.26z232');});
