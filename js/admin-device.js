@@ -36,7 +36,7 @@ function isAdmin(){
    download করার জন্য। Binding section/data/server একদম অক্ষত; আবার
    চালু করতে শুধু এই flag false করে push, অথবা z233-তে revert।
    Admin email চেনা আগের মতোই; normal user Admin পাবে না। */
-var BINDING_TEMP_OFF=true;
+var BINDING_TEMP_OFF=false;
 function bindingOff(){return BINDING_TEMP_OFF===true}
 /* z240: bound থাকলেও "bound নেই" — কারণ device id শুধু localStorage-এ
    ছিল, logout-এ localStorage মুছলে নতুন id তৈরি হয়ে server চিনত না।
