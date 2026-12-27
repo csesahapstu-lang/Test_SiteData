@@ -31,6 +31,13 @@ function isAdmin(){
   var C=window.ITQA_CLOUD,adm=(window.ITQA_ADMINS||[]).map(function(x){return String(x).toLowerCase()});
   return !!(C&&C.ready&&C.email&&adm.indexOf(String(C.email).toLowerCase())>=0);
 }
+/* z234 (SUBRATA-র স্পষ্ট নির্দেশ 2026-12-28): সাময়িকভাবে main device
+   binding বন্ধ — এই ফোন থেকে Admin Panel-এ ঢুকে code-key.json ইত্যাদি
+   download করার জন্য। Binding section/data/server একদম অক্ষত; আবার
+   চালু করতে শুধু এই flag false করে push, অথবা z233-তে revert।
+   Admin email চেনা আগের মতোই; normal user Admin পাবে না। */
+var BINDING_TEMP_OFF=true;
+function bindingOff(){return BINDING_TEMP_OFF===true}
 /* z240: bound থাকলেও "bound নেই" — কারণ device id শুধু localStorage-এ
    ছিল, logout-এ localStorage মুছলে নতুন id তৈরি হয়ে server চিনত না।
    এখন id তিন জায়গায় থাকে: localStorage + cookie + IndexedDB।
@@ -223,6 +230,7 @@ function transport(body,allowForm,tmo){
       auto-retry — server requestId dedupe করে, double OTP যাবে না। */
 var lastWarm=0;
 function warmup(){
+  if(bindingOff())return;
   var now=Date.now();
   if(now-lastWarm<60000)return; lastWarm=now;
   var ping={action:'ping'};
@@ -242,6 +250,7 @@ function transportRetry(body,allowForm,tmo){
 }
 
 function call(action,extra){
+  if(bindingOff())return Promise.reject(new Error('Device binding সাময়িকভাবে বন্ধ আছে।'));
   var C=window.ITQA_CLOUD;
   if(!C||!C.user||!C.user.getIdToken)return Promise.reject(new Error('login পাওয়া যায়নি — আবার login করুন।'));
   if(action==='check'){checkStage='login token আনা হচ্ছে';}
@@ -283,6 +292,7 @@ function applyStatus(j){
 }
 var loggingOut=false;
 function forceLogout(){
+  if(bindingOff())return;
   if(loggingOut)return;loggingOut=true;
   draw('⛔ ২টা device ইতিমধ্যে bound। এই device bound নয় — শুধু ID/password দিয়ে Admin Panel খুলবে না। এই session logout হচ্ছে…',true,false);
   setTimeout(function(){
@@ -304,6 +314,7 @@ function checkStatusText(){
     +' · z233';
 }
 function check(force){
+  if(bindingOff()){hide();return Promise.resolve()}
   if(checking||busy){
     var ov0=document.getElementById('adminDeviceRoot');
     if(ov0&&ov0.style.display!=='none')draw(checkStatusText(),false,explicitOpen);
@@ -536,6 +547,7 @@ function sendOtp(m,slot,status){
 }
 function hide(){explicitOpen=false;var ov=document.getElementById('adminDeviceRoot');if(ov)ov.style.display='none';}
 function render(){
+  if(bindingOff()){hide();return}
   if(!isAdmin()){hide();return}
   var vis=adminPanelVisible();
   if(vis)warmup();
@@ -561,6 +573,17 @@ function render(){
 try{new MutationObserver(function(){render()}).observe(document.documentElement,{childList:true,subtree:true});}catch(e){}
 setInterval(render,1500);
 setInterval(function(){if(isAdmin()&&!loggingOut)check()},60000);
+/* z234: binding সাময়িক বন্ধ থাকলে card খুললে শুধু এই বার্তা, OTP/server call নেই */
+function drawOff(){
+  var ov=overlay();ov.style.display='block';
+  ov.innerHTML='<div style="max-width:520px;margin:24px auto">'
+    +'<h2 style="margin:0 0 8px">🔐 Admin device binding</h2>'
+    +'<p>Device binding সাময়িকভাবে বন্ধ রাখা হয়েছে। কাজ শেষ হলে আবার চালু করা হবে — '
+    +'তখন Admin Panel শুধু bound device-এই খুলবে, আগের binding data অক্ষত আছে।</p>'
+    +btn('✕ বন্ধ করুন','adCloseOff',false)+'</div>';
+  var c=document.getElementById('adCloseOff');
+  if(c)c.onclick=function(){suppressed=true;hide()};
+}
 /* Admin Panel-এ section: search/category/Guide (admin-only, user Guide-এ নয়) */
 function register(){
   if(!window.ITQA_MODULES||!window.ITQA_MODULES.register)return false;
@@ -573,6 +596,7 @@ function register(){
            en:'Admin device binding: the Admin Panel opens only on up to 2 bound devices. Adding a device and removing a binding both need a mail OTP within 10 minutes. Binding history at the bottom shows bind/remove/OTP events with Dhaka time and can be exported as a JSON file. A mail alert is sent on every new bind. An unbound device never sees existing device names, the list or history, and cannot remove a binding — removal is only from a bound device with OTP. Device names can be renamed from a bound device. Bindings unused for 90 days are auto-removed (never the current or last device). Repeated suspicious attempts lock the OTP path for 30 minutes with the unlock time shown; bound devices are never blocked.'},
     open:function(){
       suppressed=false;explicitOpen=true;
+      if(bindingOff()){drawOff();return}
       check(true).then(function(){draw('',false,true)});
       draw('আনা হচ্ছে…',false,true);
     }
@@ -581,5 +605,5 @@ function register(){
 }
 if(!register()){var t=setInterval(function(){if(register())clearInterval(t)},1000);
   setTimeout(function(){clearInterval(t)},30000);}
-window.AdminDevice={check:check,open:function(){suppressed=false;explicitOpen=true;draw('',false,true)}};
+window.AdminDevice={check:check,open:function(){suppressed=false;explicitOpen=true;if(bindingOff()){drawOff();return}draw('',false,true)}};
 })();
