@@ -1,15 +1,16 @@
 {
- "updatedAt": "2026-12-26T01:51:15.290Z",
+ "updatedAt": "2026-12-27T13:38:17.779Z",
  "feedGeneratedAt": "2026-12-21T15:33:13.678Z",
  "credit": "তথ্যসূত্র: Teletalk Alljobs ও BPSC (bpsc.gov.bd) থেকে সরাসরি সংগৃহীত; Bangladesh Bank e-Recruitment-এর notice board.akibh.dev-এর public feed থেকে। আবেদনের আগে official notice-এ যাচাই করুন।",
  "verification": {
-  "checked": 70,
-  "kept": 70,
+  "checked": 72,
+  "kept": 72,
   "corrected": 0,
   "downgraded": 0,
   "dropped": 0,
   "restored": [],
   "warnings": [
+   "future publishedAt cleared: Zila Parishad, Joypurhat(ZPJPH)",
    "future publishedAt cleared: Zila Parishad, Naogaon(ZPNGN)"
   ]
  },
@@ -485,22 +486,6 @@
    "source": "Teletalk Alljobs"
   },
   {
-   "id": "bpsc:b7428e25365b",
-   "type": "exam",
-   "title": "স্বাস্থ্য ও পরিবার কল্যাণ মন্ত্রণালয়ের স্বাস্থ্য সেবা বিভাগের অধীন স্বাস্থ্য অধিদপ্তরাধীন এমআইএস এর সিনিয়র কম্পিউটার অপারেটর (৯ম গ্রেড) পদে সরাসরি পন্থায় নিয়োগের লক্ষ্যে প্রার্থীদে",
-   "org": "Bangladesh Public Service Commission",
-   "date": "2027-01-12",
-   "dateKind": "event",
-   "eventEndTime": "16:00",
-   "keepUntil": "2027-01-27",
-   "publishedAt": "2026-12-15",
-   "link": "https://bpsc.gov.bd/pages/notices/স্বাস্থ্য-ও-পরিবার-কল্যাণ-মন্ত্রণালয়ের-স্বাস্থ্য-সেবা-বিভাগের-অধীন-স্বাস্থ্য-অধিদপ্তরাধীন-এমআইএস-এর-সিনিয়র-কম্পিউটার-অপারেটর-৯ম-গ্রেড-পদে-সরাসরি-পন্থায়-নিয়োগের-লক্ষ্যে-প্রার্থীদের-লিখিত-পরীক্ষা-গ্রহণ-uk1cm4-6b21b3738f60e276fe557535",
-   "vacancies": null,
-   "jobs": [],
-   "it": false,
-   "source": "BPSC"
-  },
-  {
    "id": "teletalk-alljobs:da1b43c38df2",
    "type": "circular",
    "title": "Ministry Of Land( MINLANDIR)",
@@ -907,6 +892,47 @@
    "source": "Teletalk Alljobs"
   },
   {
+   "id": "teletalk-alljobs:684222c61df9",
+   "type": "circular",
+   "title": "Mosque Based Child and Mass Literacy Program( MBCMLP)",
+   "org": "Mosque Based Child and Mass Literacy Program( MBCMLP)",
+   "date": "2027-01-27",
+   "dateKind": "deadline",
+   "keepUntil": "2027-01-27",
+   "publishedAt": "2026-12-28",
+   "link": "https://mbcmlp.teletalk.com.bd/",
+   "vacancies": 53,
+   "jobs": [
+    "Computer Typist-cum-Office Assistant",
+    "Cashier",
+    "Field Supervisor",
+    "Computer Operator",
+    "Master Trainer",
+    "Field Officer"
+   ],
+   "it": true,
+   "source": "Teletalk Alljobs"
+  },
+  {
+   "id": "teletalk-alljobs:24a39f7eb648",
+   "type": "circular",
+   "title": "Zila Parishad, Joypurhat(ZPJPH)",
+   "org": "Zila Parishad, Joypurhat",
+   "date": "2027-01-31",
+   "dateKind": "deadline",
+   "keepUntil": "2027-01-31",
+   "publishedAt": "",
+   "link": "https://zpjph.teletalk.com.bd/",
+   "vacancies": 3,
+   "jobs": [
+    "Messenger",
+    "Office Assistant-Cum-Computer Typist",
+    "Accountant"
+   ],
+   "it": true,
+   "source": "Teletalk Alljobs"
+  },
+  {
    "id": "teletalk-alljobs:501a3f4648d8",
    "type": "circular",
    "title": "Zila Parishad, Naogaon(ZPNGN)",
@@ -923,6 +949,21 @@
    ],
    "it": false,
    "source": "Teletalk Alljobs"
+  },
+  {
+   "id": "bpsc:11b71e7e97c5",
+   "type": "exam",
+   "title": "সাধারণ পুলের আওতায় নিয়োগযোগ্য বিভিন্ন মন্ত্রণালয়/বিভাগ/দপ্তর/অধিদপ্তর/পরিদপ্তরের উপসহকারী প্রকৌশলী (সিভিল) পদের ০৩ জন প্রার্থীর মৌখিক পরীক্ষার তারিখ পুনঃনির্ধারণ।",
+   "org": "Bangladesh Public Service Commission",
+   "date": "2026-12-27",
+   "dateKind": "published",
+   "keepUntil": "2027-01-10",
+   "publishedAt": "2026-12-27",
+   "link": "https://bpsc.gov.bd/pages/notices/সাধারণ-পুলের-আওতায়-নিয়োগযোগ্য-বিভিন্ন-মন্ত্রণালয়বিভাগদপ্তরঅধিদপ্তরপরিদপ্তরের-উপসহকারী-প্রকৌশলী-সিভিল-পদের-০৩-জন-প্রার্থীর-মৌখিক-পরীক্ষার-তারিখ-পুনঃনির্ধারণ-r0t8vz-6b30f23ba3811bf3614ec434",
+   "vacancies": null,
+   "jobs": [],
+   "it": false,
+   "source": "BPSC"
   },
   {
    "id": "bpsc:1f34741f246c",
