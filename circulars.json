@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-27T13:38:17.779Z",
+ "updatedAt": "2026-12-28T01:59:45.906Z",
  "feedGeneratedAt": "2026-12-21T15:33:13.678Z",
  "credit": "তথ্যসূত্র: Teletalk Alljobs ও BPSC (bpsc.gov.bd) থেকে সরাসরি সংগৃহীত; Bangladesh Bank e-Recruitment-এর notice board.akibh.dev-এর public feed থেকে। আবেদনের আগে official notice-এ যাচাই করুন।",
  "verification": {
@@ -15,36 +15,6 @@
   ]
  },
  "items": [
-  {
-   "id": "bb-erecruitment:56bcb833b113",
-   "type": "viva",
-   "title": "List of primarily selected candidates For Viva Voce & Schedule of Viva Voce for the post of Senior Officer (Audit) (Grade- 09) (Job ID: 25118) of Agrani Bank PLC.",
-   "org": "Bangladesh Bank",
-   "date": "2026-12-27",
-   "dateKind": "event",
-   "keepUntil": "2027-01-11",
-   "publishedAt": "2026-12-17",
-   "link": "https://erecruitment.bb.org.bd/career/20261217_bscs_388_1797501383.pdf",
-   "vacancies": null,
-   "jobs": [],
-   "it": false,
-   "source": "Bangladesh Bank e-Recruitment"
-  },
-  {
-   "id": "bb-erecruitment:904fd427f6db",
-   "type": "circular",
-   "title": "Circular for the post of Assistant Director of Bangladesh Bank.",
-   "org": "Bangladesh Bank",
-   "date": "2026-12-27",
-   "dateKind": "deadline",
-   "keepUntil": "2026-12-30",
-   "publishedAt": "2026-11-26",
-   "link": "https://erecruitment.bb.org.bd/career/20261126_bb_90_1795696310.pdf",
-   "vacancies": null,
-   "jobs": [],
-   "it": false,
-   "source": "Bangladesh Bank e-Recruitment"
-  },
   {
    "id": "teletalk-alljobs:58d97c8ca5bf",
    "type": "circular",
@@ -1293,6 +1263,36 @@
    "vacancies": null,
    "jobs": [],
    "it": true,
+   "source": "Bangladesh Bank e-Recruitment"
+  },
+  {
+   "id": "bb-erecruitment:56bcb833b113",
+   "type": "viva",
+   "title": "List of primarily selected candidates For Viva Voce & Schedule of Viva Voce for the post of Senior Officer (Audit) (Grade- 09) (Job ID: 25118) of Agrani Bank PLC.",
+   "org": "Bangladesh Bank",
+   "date": "2026-12-27",
+   "dateKind": "event",
+   "keepUntil": "2027-01-11",
+   "publishedAt": "2026-12-17",
+   "link": "https://erecruitment.bb.org.bd/career/20261217_bscs_388_1797501383.pdf",
+   "vacancies": null,
+   "jobs": [],
+   "it": false,
+   "source": "Bangladesh Bank e-Recruitment"
+  },
+  {
+   "id": "bb-erecruitment:904fd427f6db",
+   "type": "circular",
+   "title": "Circular for the post of Assistant Director of Bangladesh Bank.",
+   "org": "Bangladesh Bank",
+   "date": "2026-12-27",
+   "dateKind": "deadline",
+   "keepUntil": "2026-12-30",
+   "publishedAt": "2026-11-26",
+   "link": "https://erecruitment.bb.org.bd/career/20261126_bb_90_1795696310.pdf",
+   "vacancies": null,
+   "jobs": [],
+   "it": false,
    "source": "Bangladesh Bank e-Recruitment"
   },
   {
