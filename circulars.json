@@ -1,10 +1,10 @@
 {
- "updatedAt": "2026-12-28T13:54:13.365Z",
+ "updatedAt": "2026-12-29T03:04:16.349Z",
  "feedGeneratedAt": "2026-12-28T13:47:22.535Z",
  "credit": "তথ্যসূত্র: Teletalk Alljobs ও BPSC (bpsc.gov.bd) থেকে সরাসরি সংগৃহীত; Bangladesh Bank e-Recruitment-এর notice board.akibh.dev-এর public feed থেকে। আবেদনের আগে official notice-এ যাচাই করুন।",
  "verification": {
-  "checked": 78,
-  "kept": 78,
+  "checked": 77,
+  "kept": 77,
   "corrected": 0,
   "downgraded": 2,
   "dropped": 0,
@@ -17,24 +17,6 @@
   ]
  },
  "items": [
-  {
-   "id": "teletalk-alljobs:58d97c8ca5bf",
-   "type": "circular",
-   "title": "Customs, Excise & VAT Commissionerate, Sylhet(SYLVAT)",
-   "org": "Customs, Excise & VAT Commissionerate, Sylhet",
-   "date": "2026-12-28",
-   "dateKind": "deadline",
-   "keepUntil": "2026-12-28",
-   "publishedAt": "2026-12-06",
-   "link": "https://sylvat.teletalk.com.bd/",
-   "vacancies": 2,
-   "jobs": [
-    "Office Assistant Cum Computer Typist",
-    "Computer Operator"
-   ],
-   "it": true,
-   "source": "Teletalk Alljobs"
-  },
   {
    "id": "teletalk-alljobs:f23dbb419e82",
    "type": "circular",
