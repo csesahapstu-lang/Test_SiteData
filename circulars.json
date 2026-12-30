@@ -1,10 +1,10 @@
 {
- "updatedAt": "2026-12-30T01:54:56.986Z",
+ "updatedAt": "2026-12-30T13:48:37.776Z",
  "feedGeneratedAt": "2026-12-29T14:09:22.139Z",
  "credit": "তথ্যসূত্র: Teletalk Alljobs ও BPSC (bpsc.gov.bd) থেকে সরাসরি সংগৃহীত; Bangladesh Bank e-Recruitment-এর notice board.akibh.dev-এর public feed থেকে। আবেদনের আগে official notice-এ যাচাই করুন।",
  "verification": {
-  "checked": 80,
-  "kept": 80,
+  "checked": 81,
+  "kept": 81,
   "corrected": 0,
   "downgraded": 2,
   "dropped": 0,
@@ -977,6 +977,21 @@
    "source": "Teletalk Alljobs"
   },
   {
+   "id": "bpsc:cfb6a3218928",
+   "type": "exam",
+   "title": "জনাব মোঃ মাইদুল ইসলাম (অফিস সহায়ক) কে চাকুরি হতে অপসারণ প্রসঙ্গে।",
+   "org": "Bangladesh Public Service Commission",
+   "date": "2026-12-30",
+   "dateKind": "published",
+   "keepUntil": "2027-01-13",
+   "publishedAt": "2026-12-30",
+   "link": "https://bpsc.gov.bd/pages/notices/জনাব-মোঃ-মাইদুল-ইসলাম-অফিস-সহায়ক-কে-চাকুরি-হতে-অপসারণ-প্রসঙ্গে-pibr4t-6b348ffb48a6d294c9205dbc",
+   "vacancies": null,
+   "jobs": [],
+   "it": false,
+   "source": "BPSC"
+  },
+  {
    "id": "bb-erecruitment:38b426cdfbb7",
    "type": "result",
    "title": "Circular regarding Result of Preliminary Test and Schedule of Written Exam for the post of \"Assistant Director (ICT)\", Bangladesh Bank",
@@ -1421,22 +1436,6 @@
    "keepUntil": "2026-12-30",
    "publishedAt": "2026-11-26",
    "link": "https://erecruitment.bb.org.bd/career/20261126_bb_90_1795696310.pdf",
-   "vacancies": null,
-   "jobs": [],
-   "it": false,
-   "source": "Bangladesh Bank e-Recruitment"
-  },
-  {
-   "id": "bb-erecruitment:6f447bc29a85",
-   "type": "exam",
-   "title": "Schedule of MCQ Test and Exam Content with Mark Distribution for the Post of Officer (General) (Grade-10) (Job ID: 26102) of 07 Banks & 2 FIs",
-   "org": "Bangladesh Bank",
-   "date": "2026-12-18",
-   "dateKind": "event",
-   "eventEndTime": "11:00",
-   "keepUntil": "2027-01-02",
-   "publishedAt": "2026-12-10",
-   "link": "https://erecruitment.bb.org.bd/career/20261210_bscs_384_1796880349.pdf",
    "vacancies": null,
    "jobs": [],
    "it": false,
