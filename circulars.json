@@ -1,15 +1,16 @@
 {
- "updatedAt": "2026-12-31T01:53:20.701Z",
+ "updatedAt": "2026-12-31T13:51:04.480Z",
  "feedGeneratedAt": "2026-12-29T14:09:22.139Z",
  "credit": "তথ্যসূত্র: Teletalk Alljobs ও BPSC (bpsc.gov.bd) থেকে সরাসরি সংগৃহীত; Bangladesh Bank e-Recruitment-এর notice board.akibh.dev-এর public feed থেকে। আবেদনের আগে official notice-এ যাচাই করুন।",
  "verification": {
-  "checked": 79,
-  "kept": 79,
+  "checked": 83,
+  "kept": 83,
   "corrected": 0,
   "downgraded": 2,
   "dropped": 0,
   "restored": [],
   "warnings": [
+   "future publishedAt cleared: Chattogram Division (DIVCTG)",
    "future publishedAt cleared: Zila Parishad, Joypurhat(ZPJPH)",
    "future publishedAt cleared: Zila Parishad, Naogaon(ZPNGN)",
    "downgraded to published (event before notice published): Regarding expelled candidates for carrying mobile phone in the exam hall for the Post of Officer (General) (Job ID: 26102) of 07 Banks and 2 FIs",
@@ -734,6 +735,27 @@
    "source": "Teletalk Alljobs"
   },
   {
+   "id": "teletalk-alljobs:848f00f60be9",
+   "type": "circular",
+   "title": "Chattogram Division (DIVCTG)",
+   "org": "Chattogram Division",
+   "date": "2027-01-18",
+   "dateKind": "deadline",
+   "keepUntil": "2027-01-18",
+   "publishedAt": "",
+   "link": "https://divctg.teletalk.com.bd/",
+   "vacancies": 19,
+   "jobs": [
+    "Cleaner",
+    "Office Support Staff",
+    "Driver",
+    "Data Entry Control Operator",
+    "Office Assistant cum Computer Typist"
+   ],
+   "it": true,
+   "source": "Teletalk Alljobs"
+  },
+  {
    "id": "teletalk-alljobs:1893114d097d",
    "type": "circular",
    "title": "Customs Intelligence & Investigation Directorate(CIID)",
@@ -785,6 +807,27 @@
    "vacancies": 2,
    "jobs": [
     "Office Assistant Cum-Computer Typist"
+   ],
+   "it": true,
+   "source": "Teletalk Alljobs"
+  },
+  {
+   "id": "teletalk-alljobs:bd5d6dc2266f",
+   "type": "circular",
+   "title": "Civil Surgeon Office, Munshiganj(CSMUN)",
+   "org": "Civil Surgeon Office, Munshiganj",
+   "date": "2027-01-20",
+   "dateKind": "deadline",
+   "keepUntil": "2027-01-20",
+   "publishedAt": "2026-12-31",
+   "link": "https://csmun.teletalk.com.bd/",
+   "vacancies": 139,
+   "jobs": [
+    "Driver",
+    "Health Assistant",
+    "Store Keeper",
+    "Office Assistant-cum-Computer Typist",
+    "Statistician"
    ],
    "it": true,
    "source": "Teletalk Alljobs"
@@ -856,6 +899,25 @@
    "source": "Teletalk Alljobs"
   },
   {
+   "id": "teletalk-alljobs:778eb41a03ba",
+   "type": "circular",
+   "title": "Bangladesh Parjatan Corporation(PARJATAN)",
+   "org": "Bangladesh Parjatan Corporation",
+   "date": "2027-01-21",
+   "dateKind": "deadline",
+   "keepUntil": "2027-01-21",
+   "publishedAt": "2026-12-31",
+   "link": "https://parjatan.teletalk.com.bd/",
+   "vacancies": 13,
+   "jobs": [
+    "Dishwasher-cum-Masalchi",
+    "Junior Accounts Assistant cum-Cashier",
+    "Senior Receptionist"
+   ],
+   "it": false,
+   "source": "Teletalk Alljobs"
+  },
+  {
    "id": "teletalk-alljobs:684222c61df9",
    "type": "circular",
    "title": "Mosque Based Child and Mass Literacy Program( MBCMLP)",
@@ -893,6 +955,27 @@
     "Driver"
    ],
    "it": false,
+   "source": "Teletalk Alljobs"
+  },
+  {
+   "id": "teletalk-alljobs:43c03dd2879b",
+   "type": "circular",
+   "title": "Directorate of Government Accommodation(DGA)",
+   "org": "Directorate of Government Accommodation",
+   "date": "2027-01-31",
+   "dateKind": "deadline",
+   "keepUntil": "2027-01-31",
+   "publishedAt": "2026-12-31",
+   "link": "https://dga.teletalk.com.bd/",
+   "vacancies": 66,
+   "jobs": [
+    "Office Support Staff",
+    "Driver",
+    "Assistant Accountant",
+    "Office Assistant-cum-Computer Typist",
+    "Upper Division Assistant"
+   ],
+   "it": true,
    "source": "Teletalk Alljobs"
   },
   {
@@ -1365,52 +1448,6 @@
    "vacancies": null,
    "jobs": [],
    "it": true,
-   "source": "Bangladesh Bank e-Recruitment"
-  },
-  {
-   "id": "bb-erecruitment:56bcb833b113",
-   "type": "viva",
-   "title": "List of primarily selected candidates For Viva Voce & Schedule of Viva Voce for the post of Senior Officer (Audit) (Grade- 09) (Job ID: 25118) of Agrani Bank PLC.",
-   "org": "Bangladesh Bank",
-   "date": "2026-12-27",
-   "dateKind": "event",
-   "keepUntil": "2027-01-11",
-   "publishedAt": "2026-12-17",
-   "link": "https://erecruitment.bb.org.bd/career/20261217_bscs_388_1797501383.pdf",
-   "vacancies": null,
-   "jobs": [],
-   "it": false,
-   "source": "Bangladesh Bank e-Recruitment"
-  },
-  {
-   "id": "bb-erecruitment:904fd427f6db",
-   "type": "circular",
-   "title": "Circular for the post of Assistant Director of Bangladesh Bank.",
-   "org": "Bangladesh Bank",
-   "date": "2026-12-27",
-   "dateKind": "deadline",
-   "keepUntil": "2026-12-30",
-   "publishedAt": "2026-11-26",
-   "link": "https://erecruitment.bb.org.bd/career/20261126_bb_90_1795696310.pdf",
-   "vacancies": null,
-   "jobs": [],
-   "it": false,
-   "source": "Bangladesh Bank e-Recruitment"
-  },
-  {
-   "id": "bb-erecruitment:6f447bc29a85",
-   "type": "exam",
-   "title": "Schedule of MCQ Test and Exam Content with Mark Distribution for the Post of Officer (General) (Grade-10) (Job ID: 26102) of 07 Banks & 2 FIs",
-   "org": "Bangladesh Bank",
-   "date": "2026-12-18",
-   "dateKind": "event",
-   "eventEndTime": "11:00",
-   "keepUntil": "2027-01-02",
-   "publishedAt": "2026-12-10",
-   "link": "https://erecruitment.bb.org.bd/career/20261210_bscs_384_1796880349.pdf",
-   "vacancies": null,
-   "jobs": [],
-   "it": false,
    "source": "Bangladesh Bank e-Recruitment"
   }
  ]
