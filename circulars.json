@@ -1,10 +1,10 @@
 {
- "updatedAt": "2026-12-31T13:51:04.480Z",
+ "updatedAt": "2027-01-01T01:58:48.395Z",
  "feedGeneratedAt": "2026-12-29T14:09:22.139Z",
  "credit": "তথ্যসূত্র: Teletalk Alljobs ও BPSC (bpsc.gov.bd) থেকে সরাসরি সংগৃহীত; Bangladesh Bank e-Recruitment-এর notice board.akibh.dev-এর public feed থেকে। আবেদনের আগে official notice-এ যাচাই করুন।",
  "verification": {
-  "checked": 83,
-  "kept": 83,
+  "checked": 75,
+  "kept": 75,
   "corrected": 0,
   "downgraded": 2,
   "dropped": 0,
@@ -18,152 +18,6 @@
   ]
  },
  "items": [
-  {
-   "id": "teletalk-alljobs:ffbb52ed7f9f",
-   "type": "circular",
-   "title": "Civil Surgeon Office, Jashore(CSJASHORE)",
-   "org": "Civil Surgeon Office, Jashore",
-   "date": "2026-12-31",
-   "dateKind": "deadline",
-   "keepUntil": "2026-12-31",
-   "publishedAt": "2026-12-17",
-   "link": "https://csjashore.teletalk.com.bd/",
-   "vacancies": 199,
-   "jobs": [
-    "Driver",
-    "Health Assistant",
-    "Store Keeper",
-    "Office Assistant-cum-Computer Typist",
-    "Cold Chain Technician",
-    "Entomology Technician"
-   ],
-   "it": true,
-   "source": "Teletalk Alljobs"
-  },
-  {
-   "id": "teletalk-alljobs:87302d28706d",
-   "type": "circular",
-   "title": "Bangladesh Bureau of Statistics(BBS)",
-   "org": "Bangladesh Bureau of Statistics",
-   "date": "2026-12-31",
-   "dateKind": "deadline",
-   "keepUntil": "2026-12-31",
-   "publishedAt": "2026-12-17",
-   "link": "https://bbs.teletalk.com.bd/",
-   "vacancies": 196,
-   "jobs": [
-    "Office Sohayok",
-    "Chainman",
-    "Machineman-cum-Cleaner",
-    "Driver",
-    "Office Assistant-cum-Computer Typist",
-    "Computer Typist"
-   ],
-   "it": true,
-   "source": "Teletalk Alljobs"
-  },
-  {
-   "id": "teletalk-alljobs:b29bfad83f84",
-   "type": "circular",
-   "title": "Health Engineering Department (HED)",
-   "org": "Health Engineering Department",
-   "date": "2026-12-31",
-   "dateKind": "deadline",
-   "keepUntil": "2026-12-31",
-   "publishedAt": "2026-12-10",
-   "link": "https://hed.teletalk.com.bd/",
-   "vacancies": 112,
-   "jobs": [
-    "Office Assistant",
-    "Driver",
-    "Office Assistant-cum-Computer Typist",
-    "Upper Division Assistant",
-    "Stenographer-cum-Computer Operator",
-    "Computer Operator"
-   ],
-   "it": true,
-   "source": "Teletalk Alljobs"
-  },
-  {
-   "id": "teletalk-alljobs:23a30ad1fedc",
-   "type": "circular",
-   "title": "Directorate of Madrasha Education(DME)",
-   "org": "Directorate of Madrasha Education",
-   "date": "2026-12-31",
-   "dateKind": "deadline",
-   "keepUntil": "2026-12-31",
-   "publishedAt": "2026-12-10",
-   "link": "https://dme.teletalk.com.bd/dme_2026/",
-   "vacancies": 6,
-   "jobs": [
-    "Office Support Staff",
-    "Driver",
-    "Computer Operator Cum Lab Assistant",
-    "Upper Division Assistant",
-    "Administrative Officer"
-   ],
-   "it": true,
-   "source": "Teletalk Alljobs"
-  },
-  {
-   "id": "teletalk-alljobs:1195a9296791",
-   "type": "circular",
-   "title": "Anti-Corruption Commission(ACC)",
-   "org": "Anti-Corruption Commission",
-   "date": "2026-12-31",
-   "dateKind": "deadline",
-   "keepUntil": "2026-12-31",
-   "publishedAt": "2026-12-09",
-   "link": "https://acc.teletalk.com.bd/acc_2026/",
-   "vacancies": 159,
-   "jobs": [
-    "Cashier",
-    "Data Entry/Control Operator",
-    "Stenotypist-Cum-Computer Operator",
-    "Stenographer-Cum-Computer Operator",
-    "Accountant",
-    "Assistant Inspector"
-   ],
-   "it": true,
-   "source": "Teletalk Alljobs"
-  },
-  {
-   "id": "teletalk-alljobs:0b82357a0752",
-   "type": "circular",
-   "title": "DC Office Rajshahi (DCRAJSHAHI)",
-   "org": "DC Office Rajshahi",
-   "date": "2026-12-31",
-   "dateKind": "deadline",
-   "keepUntil": "2026-12-31",
-   "publishedAt": "2026-12-08",
-   "link": "https://dcrajshahi.teletalk.com.bd/",
-   "vacancies": 9,
-   "jobs": [
-    "Security Guard",
-    "Office Support Staff",
-    "Office Assistant Cum Computer Typist"
-   ],
-   "it": true,
-   "source": "Teletalk Alljobs"
-  },
-  {
-   "id": "teletalk-alljobs:34b44444c3b1",
-   "type": "circular",
-   "title": "DC Office Jashore(DCJASHORE)",
-   "org": "DC Office Jashore",
-   "date": "2026-12-31",
-   "dateKind": "deadline",
-   "keepUntil": "2026-12-31",
-   "publishedAt": "2026-12-02",
-   "link": "https://dcjashore.teletalk.com.bd/",
-   "vacancies": 43,
-   "jobs": [
-    "Security Guard",
-    "Office Support Staff"
-   ],
-   "it": false,
-   "source": "Teletalk Alljobs"
-  },
   {
    "id": "teletalk-alljobs:63f78bbd2a1f",
    "type": "circular",
@@ -1301,21 +1155,6 @@
    "source": "Bangladesh Bank e-Recruitment"
   },
   {
-   "id": "bpsc:90caef41908d",
-   "type": "result",
-   "title": "বাংলাদেশ সরকারী কর্ম কমিশন সচিবালয়ের ০৩ (তিন) ক্যাটাগরির পদে অপেক্ষমান তালিকা হতে সুপারিশপ্রাপ্ত প্রার্থীদের ফলাফল প্রকাশ।",
-   "org": "Bangladesh Public Service Commission",
-   "date": "2026-12-17",
-   "dateKind": "published",
-   "keepUntil": "2026-12-31",
-   "publishedAt": "2026-12-17",
-   "link": "https://bpsc.gov.bd/pages/notices/বাংলাদেশ-সরকারী-কর্ম-কমিশন-সচিবালয়ের-০৩-তিন-ক্যাটাগরির-পদে-অপেক্ষমান-তালিকা-হতে-সুপারিশপ্রাপ্ত-প্রার্থীদের-ফলাফল-প্রকাশ-u7sz76-6b23af1199a5e3dc6778b811",
-   "vacancies": null,
-   "jobs": [],
-   "it": false,
-   "source": "BPSC"
-  },
-  {
    "id": "bb-erecruitment:14cfd5ee2495",
    "type": "result",
    "title": "Primarily selected candidates for the post of Assistant Director of Bangladesh Bank. (Job ID- 302)",
@@ -1448,6 +1287,52 @@
    "vacancies": null,
    "jobs": [],
    "it": true,
+   "source": "Bangladesh Bank e-Recruitment"
+  },
+  {
+   "id": "bb-erecruitment:56bcb833b113",
+   "type": "viva",
+   "title": "List of primarily selected candidates For Viva Voce & Schedule of Viva Voce for the post of Senior Officer (Audit) (Grade- 09) (Job ID: 25118) of Agrani Bank PLC.",
+   "org": "Bangladesh Bank",
+   "date": "2026-12-27",
+   "dateKind": "event",
+   "keepUntil": "2027-01-11",
+   "publishedAt": "2026-12-17",
+   "link": "https://erecruitment.bb.org.bd/career/20261217_bscs_388_1797501383.pdf",
+   "vacancies": null,
+   "jobs": [],
+   "it": false,
+   "source": "Bangladesh Bank e-Recruitment"
+  },
+  {
+   "id": "bb-erecruitment:904fd427f6db",
+   "type": "circular",
+   "title": "Circular for the post of Assistant Director of Bangladesh Bank.",
+   "org": "Bangladesh Bank",
+   "date": "2026-12-27",
+   "dateKind": "deadline",
+   "keepUntil": "2026-12-30",
+   "publishedAt": "2026-11-26",
+   "link": "https://erecruitment.bb.org.bd/career/20261126_bb_90_1795696310.pdf",
+   "vacancies": null,
+   "jobs": [],
+   "it": false,
+   "source": "Bangladesh Bank e-Recruitment"
+  },
+  {
+   "id": "bb-erecruitment:6f447bc29a85",
+   "type": "exam",
+   "title": "Schedule of MCQ Test and Exam Content with Mark Distribution for the Post of Officer (General) (Grade-10) (Job ID: 26102) of 07 Banks & 2 FIs",
+   "org": "Bangladesh Bank",
+   "date": "2026-12-18",
+   "dateKind": "event",
+   "eventEndTime": "11:00",
+   "keepUntil": "2027-01-02",
+   "publishedAt": "2026-12-10",
+   "link": "https://erecruitment.bb.org.bd/career/20261210_bscs_384_1796880349.pdf",
+   "vacancies": null,
+   "jobs": [],
+   "it": false,
    "source": "Bangladesh Bank e-Recruitment"
   }
  ]
